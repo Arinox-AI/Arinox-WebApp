@@ -8,6 +8,7 @@ const supabase = require('../config/supabase');
 const { getShell, injectMeta, minimalShell, esc, seoOrigin } = require('../services/metaShell');
 
 const BLOG_DESC = 'Field notes from the AI transformation frontier. Strategy, case studies, technology insights, and research from the Arinox AI team.';
+const SITE_DESC = 'Arinox is an AI transformation company. We help enterprises implement private AI on their own infrastructure through CommandCore and the KOGO agentic layer. Built in India.';
 
 const withTimeout = async (q, ms = 2500) => {
   const sleep = new Promise((resolve) => setTimeout(() => resolve('__timeout__'), ms));
@@ -54,6 +55,21 @@ const blogIndexMeta = async (base) => ({
   image: `${base}/og-image.png`,
   type: 'website',
 });
+
+/* Server-rendered canonicals for every indexable SPA page. React Helmet
+   preserves these after hydration, while crawlers that do not execute
+   JavaScript receive the correct self-referencing URL in the first HTML. */
+const staticPage = (req, res, next) => {
+  const base = seoOrigin();
+  const pathname = req.path === '/' ? '/' : req.path.replace(/\/+$/, '');
+  return sendShell({
+    title: 'Arinox AI | Private AI, Implemented End-to-End',
+    description: SITE_DESC,
+    canonical: `${base}${pathname}`,
+    image: `${base}/og-image.png`,
+    type: 'website',
+  }, res, next);
+};
 
 /* GET /blog */
 const blogIndex = async (req, res, next) => {
@@ -158,4 +174,4 @@ const caseStudySlug = async (req, res, next) => {
   } catch (err) { next(err); }
 };
 
-module.exports = { blogIndex, blogSlug, blogRss, caseStudySlug, publishedSlugs };
+module.exports = { blogIndex, blogSlug, blogRss, caseStudySlug, publishedSlugs, staticPage };

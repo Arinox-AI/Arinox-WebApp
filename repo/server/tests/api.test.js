@@ -38,7 +38,25 @@ describe('SEO endpoints', () => {
     const res = await request(app).get('/robots.txt');
     expect(res.status).toBe(200);
     expect(res.text).toContain('User-agent: *');
+    expect(res.text).toContain('User-agent: GPTBot\nAllow: /\nDisallow: /api/');
+    expect(res.text).toContain('User-agent: ClaudeBot\nAllow: /\nDisallow: /api/');
     expect(res.text).toContain('Sitemap: https://www.arinox.ai/sitemap.xml');
+  });
+
+  it('serves a self-referencing canonical in the first HTML for every static page', async () => {
+    const paths = [
+      '/', '/commandcore', '/case-studies', '/industries',
+      '/industries/marketing', '/industries/fashion-lifestyle',
+      '/industries/industrial', '/industries/secure', '/industries/digital-twin',
+      '/partners', '/people', '/get-started', '/pricing', '/careers',
+      '/privacy', '/terms', '/cookies',
+    ];
+    for (const path of paths) {
+      const res = await request(app).get(path);
+      expect(res.status, path).toBe(200);
+      const canonical = `https://www.arinox.ai${path}`;
+      expect(res.text, path).toContain(`rel="canonical" href="${canonical}"`);
+    }
   });
 });
 

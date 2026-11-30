@@ -79,6 +79,16 @@ app.get('/blog/:slug', seo.blogSlug);
 app.get('/case-studies/:slug', seo.caseStudySlug);
 app.get('/rss.xml', seo.blogRss);
 
+// Indexable SPA routes need server-side canonicals as well as the client-side
+// Helmet tags. This serves correct first-response metadata to non-JS crawlers.
+app.get([
+  '/', '/commandcore', '/case-studies', '/industries',
+  '/industries/marketing', '/industries/fashion-lifestyle',
+  '/industries/industrial', '/industries/secure', '/industries/digital-twin',
+  '/partners', '/people', '/get-started', '/pricing', '/careers',
+  '/privacy', '/terms', '/cookies',
+], seo.staticPage);
+
 // Sitemap XML (SEO) - static page URLs + published blog slugs (best effort).
 app.get('/sitemap.xml', async (req, res) => {
   const base = seoOrigin();
@@ -99,7 +109,7 @@ ${blogSlugs.map((s) => url(`/blog/${s}`, '0.6')).join('\n')}
 
 app.get('/robots.txt', (req, res) => {
   const base = seoOrigin();
-  res.type('text/plain').send(`User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
+  res.type('text/plain').send(`# Arinox AI permits public-site discovery by search and AI crawlers.\nUser-agent: *\nAllow: /\nDisallow: /api/\n\n# OpenAI: ChatGPT search and foundation-model crawling.\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /api/\n\nUser-agent: GPTBot\nAllow: /\nDisallow: /api/\n\n# Anthropic: public-web search and Claude crawling.\nUser-agent: Claude-SearchBot\nAllow: /\nDisallow: /api/\n\nUser-agent: ClaudeBot\nAllow: /\nDisallow: /api/\n\nSitemap: ${base}/sitemap.xml\n`);
 });
 
 app.get('/health', (req, res) => res.json({ status: 'ok', env: process.env.NODE_ENV }));

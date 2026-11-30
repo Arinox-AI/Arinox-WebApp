@@ -113,6 +113,7 @@ const minimalShell = (meta) => `<!DOCTYPE html>
   <meta name="robots" content="noindex" />
   <title>${esc(meta.title)}</title>
   <meta name="description" content="${esc(meta.description)}" />
+  <link rel="canonical" href="${esc(meta.canonical)}" />
   <meta property="og:title" content="${esc(meta.title)}" />
   <meta property="og:description" content="${esc(meta.description)}" />
   <meta property="og:url" content="${esc(meta.canonical)}" />
