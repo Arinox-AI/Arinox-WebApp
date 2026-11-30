@@ -72,7 +72,7 @@ export function Footer() {
       <div className="relative z-10 mx-auto max-w-6xl px-7 pb-12 pt-16">
         <div className="grid grid-cols-2 gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div className="col-span-2 md:col-span-1">
-            <img src="/images/brand/logo-black.webp" alt="Arinox" loading="lazy" className="mb-4 h-[22px] w-auto" />
+            <img src="/images/brand/logo-black.webp" alt="Arinox" loading="lazy" className="mb-4 h-8 w-auto" />
             <p className="max-w-[260px] text-sm text-ink-soft">
               Enterprise AI that runs the work, not the deck.
             </p>
@@ -83,7 +83,7 @@ export function Footer() {
               height={company.inception.h}
               loading="lazy"
               decoding="async"
-              className="mt-6 h-[52px] w-auto"
+              className="mt-6 h-[73px] w-auto"
             />
           </div>
           <div>

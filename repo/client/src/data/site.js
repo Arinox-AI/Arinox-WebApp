@@ -40,12 +40,14 @@ export const company = {
   /* NVIDIA Inception member badge, shown in the footer. Official file from
      NVIDIA's member pack (rgb-for-screen.svg), unaltered: never recolour,
      crop or stretch it. Its 500×216 viewBox carries the required clear space;
-     render it at 120×52 so the protected frame is legible. No link or hover. */
+     render it at 168×73 so the protected frame is legible. No link or hover.
+     NVIDIA rule: the badge must never be bigger than the Arinox logo — the
+     footer wordmark is 32px tall (~181px wide), so keep the badge narrower. */
   inception: {
     src: '/images/logos/nvidia-inception.svg',
     alt: 'NVIDIA Inception Program',
-    w: 120,
-    h: 52,
+    w: 168,
+    h: 73,
   },
   email: 'assist@arinox.ai',
   phone: '+91 79759 39909',
