@@ -37,6 +37,16 @@ export const company = {
   entity: 'Adisen Tech Private Limited',
   entityNote: 'Registered in Bengaluru, Karnataka, India',
   recognition: 'Recognised by Startup India (DPIIT)',
+  /* NVIDIA Inception member badge, shown in the footer. Official file from
+     NVIDIA's member pack (rgb-for-screen.svg), unaltered: never recolour,
+     crop or stretch it. Its 500×216 viewBox carries the required clear space;
+     render it at 120×52 so the protected frame is legible. No link or hover. */
+  inception: {
+    src: '/images/logos/nvidia-inception.svg',
+    alt: 'NVIDIA Inception Program',
+    w: 120,
+    h: 52,
+  },
   email: 'assist@arinox.ai',
   phone: '+91 79759 39909',
   linkedin: 'https://in.linkedin.com/company/arinox-ai',

@@ -76,6 +76,15 @@ export function Footer() {
             <p className="max-w-[260px] text-sm text-ink-soft">
               Enterprise AI that runs the work, not the deck.
             </p>
+            <img
+              src={company.inception.src}
+              alt={company.inception.alt}
+              width={company.inception.w}
+              height={company.inception.h}
+              loading="lazy"
+              decoding="async"
+              className="mt-6 h-[52px] w-auto"
+            />
           </div>
           <div>
             <h5 className="mb-3.5 text-sm font-medium text-ink-faint">Products</h5>

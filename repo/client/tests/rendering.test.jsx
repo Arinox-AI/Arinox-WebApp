@@ -72,6 +72,14 @@ describe('every public route renders real content', () => {
   }
 });
 
+describe('footer', () => {
+  it('shows the NVIDIA Inception member badge', async () => {
+    const { container } = renderAt('/');
+    await heading(/ai native/i);
+    expect(container.querySelector('img[alt="NVIDIA Inception Program"]')).toBeTruthy();
+  }, 20000);
+});
+
 describe('partners page', () => {
   it('hero uses the unDraw building-blocks illustration', async () => {
     const { container } = renderAt('/partners');
