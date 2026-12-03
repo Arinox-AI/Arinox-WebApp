@@ -13,6 +13,8 @@ const tierImages = {
   m: '/images/commandcore/commandcore-m1.webp',
   xl: '/images/commandcore/commandcore-xl2.webp',
 };
+/* 800px + 1400px sources (square) so phones don't download the full master. */
+const srcSet = (src) => `${src.replace('.webp', '-800.webp')} 800w, ${src} 1400w`;
 
 const CommandCore = () => (
   <>
@@ -53,7 +55,19 @@ const CommandCore = () => (
         </div>
 
         <div className="product-stage relative mx-auto w-full max-w-[520px] overflow-hidden rounded-2xl border border-line p-8">
-          <img src={tierImages.xl} alt="CommandCore XL" className="mx-auto w-full drop-shadow-[0_34px_54px_rgba(11,11,13,0.25)]" />
+          {/* The LCP element: fetched first, sized so nothing shifts. */}
+          <img
+            src={tierImages.xl}
+            srcSet={srcSet(tierImages.xl)}
+            sizes="(min-width: 1024px) 456px, calc(100vw - 120px)"
+            width="1400"
+            height="1400"
+            // React 18 only passes the lowercase attribute through (the
+            // camelCase prop arrives in React 19); spread keeps lint quiet.
+            {...{ fetchpriority: 'high' }}
+            alt="CommandCore XL"
+            className="mx-auto h-auto w-full drop-shadow-[0_34px_54px_rgba(11,11,13,0.25)]"
+          />
         </div>
       </div>
     </section>
@@ -89,6 +103,10 @@ const CommandCore = () => (
             <div className="product-stage relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl border border-line p-8">
               <img
                 src={tierImages[m.id]}
+                srcSet={srcSet(tierImages[m.id])}
+                sizes="(min-width: 768px) 360px, calc(100vw - 120px)"
+                width="1400"
+                height="1400"
                 alt={m.name}
                 loading="lazy"
                 className="max-h-full w-auto object-contain drop-shadow-[0_18px_30px_rgba(11,11,13,0.18)]"

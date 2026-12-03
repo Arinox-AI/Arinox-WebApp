@@ -25,10 +25,10 @@ const partners = [
   { name: 'Redington', logo: '/images/logos/redington.svg', w: 127, h: 33 },
   { name: 'Informage', logo: '/images/logos/informage.png', w: 133, h: 31 },
   { name: 'Dataquark', logo: '/images/logos/dataquark.png', w: 66, h: 44 },
-  { name: 'LS Digital', logo: '/images/logos/lsdigital.png', w: 52, h: 44 },
+  { name: 'LS Digital', logo: '/images/logos/lsdigital-sm.webp', w: 52, h: 44 },
   { name: 'Coforge', logo: '/images/logos/Coforge.webp', w: 138, h: 30 },
-  { name: 'Celkon', logo: '/images/logos/celkon.webp', w: 147, h: 28 },
-  { name: 'Nikom', logo: '/images/logos/nikom.png', w: 124, h: 34 },
+  { name: 'Celkon', logo: '/images/logos/celkon-sm.webp', w: 147, h: 28 },
+  { name: 'Nikom', logo: '/images/logos/nikom-sm.webp', w: 124, h: 34 },
   { name: 'Langoor', logo: '/images/logos/langoor.png', w: 150, h: 15 },
   { name: 'BloxBitz', logo: '/images/logos/bloxbitz.png', w: 116, h: 36 },
   { name: 'Ai-ERA', logo: '/images/logos/ai-era.png', w: 114, h: 37 },
@@ -124,6 +124,8 @@ const Partners = () => (
               src={p.logo}
               alt={p.name}
               loading="lazy"
+              width={p.w}
+              height={p.h}
               style={{ width: p.w, height: p.h }}
               className="max-w-full shrink-0 object-contain opacity-75 mix-blend-multiply contrast-125 grayscale transition duration-300 group-hover:scale-105 group-hover:opacity-100 group-hover:filter-none group-focus-visible:opacity-100 group-focus-visible:filter-none motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />

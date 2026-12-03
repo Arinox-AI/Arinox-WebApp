@@ -74,7 +74,7 @@ const { seoOrigin } = require('./utils/seoOrigin');
 // Digest-limbo routes (below) like /sitemap.xml stay non-HTML; these are the
 // HTML meta shells social crawlers parse for blog deep links.
 const seo = require('./controllers/seoController');
-const { STATIC_PAGES, CASE_STUDY_SLUGS, CASE_STUDIES_LASTMOD, LEGACY_REDIRECTS } = require('./data/sitemap');
+const { STATIC_PAGES, CASE_STUDY_SLUGS, CASE_STUDIES_LASTMOD, BLOG_POSTS, LEGACY_REDIRECTS } = require('./data/sitemap');
 
 // Moved pages answer with a permanent redirect (vercel.json mirrors this).
 app.get(Object.keys(LEGACY_REDIRECTS), (req, res) => res.redirect(308, LEGACY_REDIRECTS[req.path]));
@@ -116,7 +116,8 @@ app.get('/sitemap.xml', async (req, res) => {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${STATIC_PAGES.map((p) => url(p.path, p.lastmod)).join('\n')}
 ${CASE_STUDY_SLUGS.map((slug) => url(`/case-studies/${slug}`, CASE_STUDIES_LASTMOD)).join('\n')}
-${blogSlugs.map((slug) => url(`/blog/${slug}`)).join('\n')}
+${BLOG_POSTS.map((p) => url(`/blog/${p.slug}`, p.lastmod)).join('\n')}
+${blogSlugs.filter((slug) => !BLOG_POSTS.some((p) => p.slug === slug)).map((slug) => url(`/blog/${slug}`)).join('\n')}
 </urlset>`;
   res.header('Content-Type', 'application/xml').send(xml);
 });

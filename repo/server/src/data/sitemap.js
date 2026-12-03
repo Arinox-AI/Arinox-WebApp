@@ -48,6 +48,24 @@ const CASE_STUDY_SLUGS = [
   'full-stack-ai-marketing-os', 'supply-chain-agent',
 ];
 
+/* Blog posts in client/src/data/blogPosts.js (prerendered at build time);
+   lastmod = publishedAt. Supabase-only posts are added to the sitemap at
+   request time without a lastmod. */
+const BLOG_POSTS = [
+  { slug: 'aks-workshop-global-sovereign-ai', lastmod: '2025-11-09' },
+  { slug: 'ansr-tech-workshop-agentic-ai-gcc', lastmod: '2025-07-04' },
+  { slug: 'nvidia-workshop-h100-enterprise-ai', lastmod: '2025-06-26' },
+  { slug: 'hitachi-shori-2026-industrial-ai', lastmod: '2026-05-07' },
+  { slug: 'nvidia-inception-ai-summit-2025', lastmod: '2026-02-18' },
+  { slug: 'langoor-arinox-sovereign-ai-launch', lastmod: '2026-05-09' },
+  { slug: 'hitachi-systems-india-partnership', lastmod: '2026-05-21' },
+  { slug: 'government-engagement-sovereign-ai-india', lastmod: '2026-04-23' },
+  { slug: 'bharat-digital-summit-bdia', lastmod: '2026-05-28' },
+  { slug: 'beyond-offshoring-ai-shoring', lastmod: '2025-05-01' },
+  { slug: 'edge-to-core-ai', lastmod: '2025-04-20' },
+  { slug: 'bpo-to-autonomous-ops', lastmod: '2025-04-10' },
+];
+
 /* Old paths that moved: permanent redirects (Vercel routes mirror this list). */
 const LEGACY_REDIRECTS = {
   '/solutions': '/commandcore',
@@ -58,4 +76,4 @@ const LEGACY_REDIRECTS = {
   '/industries/apparel': '/industries/fashion-lifestyle',
 };
 
-module.exports = { STATIC_PAGES, CASE_STUDY_SLUGS, CASE_STUDIES_LASTMOD, LEGACY_REDIRECTS };
+module.exports = { STATIC_PAGES, CASE_STUDY_SLUGS, CASE_STUDIES_LASTMOD, BLOG_POSTS, LEGACY_REDIRECTS };

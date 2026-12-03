@@ -12,12 +12,15 @@ const categories = ['All', 'Events', 'AI Strategy', 'Case Study', 'Technology', 
 
 const formatDate = (dateStr) => {
   const d = new Date(dateStr);
-  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  // UTC: the build (prerender) and every visitor's browser print the same date.
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 };
 
 const Blog = () => {
-  const [posts, setPosts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  // The local posts render at once (and in the prerendered HTML); posts that
+  // exist only in Supabase are merged in when the API answers.
+  const [posts, setPosts] = useState(blogPosts);
+  const [loading, setLoading] = useState(false);
   const [category, setCategory] = useState('All');
 
   useEffect(() => {

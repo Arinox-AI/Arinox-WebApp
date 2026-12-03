@@ -7,7 +7,8 @@ import SEO from '../components/ui/SEO';
 import ShareRow from '../components/site/ShareRow';
 import { blogPosts } from '../data/blogPosts';
 
-const formatDate = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+// UTC: the build (prerender) and every visitor's browser print the same date.
+const formatDate = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 const BlogPost = () => {
   const { slug } = useParams();
@@ -76,6 +77,7 @@ const BlogPost = () => {
         title={`${post.title} | Arinox AI`}
         description={post.excerpt}
         canonical={`https://www.arinox.ai/blog/${post.slug}`}
+        breadcrumbs={[{ name: 'Blog', url: 'https://www.arinox.ai/blog' }]}
         type="article"
         image={typeof post.image === 'string' && post.image.startsWith('http') ? post.image : 'https://www.arinox.ai/og-image.png'}
         jsonLd={{

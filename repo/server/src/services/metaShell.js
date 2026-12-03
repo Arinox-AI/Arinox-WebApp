@@ -29,16 +29,14 @@ const esc = (s) => String(s ?? '')
   .replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;');
 
-let originShellCache = null; // { html, fetchedAt }
+const originCache = {}; // file -> { html, fetchedAt }
 
 // server/src/services -> ../../.. = repo/ -> repo/client/dist
 const CLIENT_DIST = path.join(__dirname, '..', '..', '..', 'client', 'dist');
 
-/* The bare SPA template. dist/index.html is the prerendered Home now, so the
-   build also writes the untouched template as dist/shell.html. */
-const localShell = () => {
+const readDist = (file) => {
   try {
-    return fs.readFileSync(path.join(CLIENT_DIST, 'shell.html'), 'utf8');
+    return fs.readFileSync(path.join(CLIENT_DIST, file), 'utf8');
   } catch {
     return null;
   }
@@ -58,34 +56,43 @@ const readPrerendered = (pathname) => {
   }
 };
 
-const originShell = async () => {
-  if (originShellCache && Date.now() - originShellCache.fetchedAt < SHELL_TTL_MS) {
-    return originShellCache.html;
-  }
+/* A build file fetched from the deployed site (Vercel: the static build is
+   not part of the function bundle), cached for 60 s. */
+const originFile = async (file) => {
+  const hit = originCache[file];
+  if (hit && Date.now() - hit.fetchedAt < SHELL_TTL_MS) return hit.html;
   const origin = process.env.SITE_URL || PROD_ORIGIN_FALLBACK;
   if (/localhost|127\.0\.0\.1/.test(origin)) return null; // never loop in dev
   try {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), SHELL_FETCH_TIMEOUT_MS);
-    const res = await fetch(`${origin.replace(/\/+$/, '')}/shell.html`, { signal: ctrl.signal });
+    const res = await fetch(`${origin.replace(/\/+$/, '')}/${file}`, { signal: ctrl.signal });
     clearTimeout(timer);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    // 404.html is itself served with status 404 by the platform fallback.
+    if (!res.ok && !(file === '404.html' && res.status === 404)) throw new Error(`HTTP ${res.status}`);
     const html = await res.text();
-    originShellCache = { html, fetchedAt: Date.now() };
+    originCache[file] = { html, fetchedAt: Date.now() };
     return html;
   } catch (err) {
-    console.warn('[metaShell] origin index.html unavailable:', err.message);
+    console.warn(`[metaShell] origin ${file} unavailable:`, err.message);
     return null;
   }
 };
 
-/* In tests never go to the network — the local dist read covers this repo. */
-const getShell = async () => {
-  const local = localShell();
+/* Local build first; in tests never go to the network. */
+const buildFile = async (file) => {
+  const local = readDist(file);
   if (local) return local;
   if (process.env.VITEST) return null;
-  return originShell();
+  return originFile(file);
 };
+
+/* The bare SPA template. dist/index.html is the prerendered Home now, so the
+   build also writes the untouched template as dist/shell.html. */
+const getShell = () => buildFile('shell.html');
+
+/* The prerendered NotFound page (noindex), for real 404 responses. */
+const getNotFoundPage = () => buildFile('404.html');
 
 /* Rewrite the head of the real index.html for one request. */
 const injectMeta = (html, meta) => {
@@ -144,4 +151,4 @@ const minimalShell = (meta) => `<!DOCTYPE html>
 <body><p>Redirecting to <a href="${esc(meta.canonical)}">Arinox AI</a>&hellip;</p></body>
 </html>`;
 
-module.exports = { getShell, injectMeta, minimalShell, esc, seoOrigin, readPrerendered };
+module.exports = { getShell, getNotFoundPage, injectMeta, minimalShell, esc, seoOrigin, readPrerendered };

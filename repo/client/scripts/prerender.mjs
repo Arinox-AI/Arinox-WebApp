@@ -4,7 +4,7 @@
 
    Outputs
      dist/index.html               Home, prerendered
-     dist/<route>/index.html       every other static route + case studies
+     dist/<route>/index.html       every other static route, case studies, blog posts
      dist/404.html                 NotFound page (served with status 404)
      dist/shell.html               the bare SPA template (blog posts + the
                                    server meta shell still use it)
@@ -30,7 +30,7 @@ const baseHead = template
   .replace(/<title>[\s\S]*?<\/title>\s*/i, '')
   .replace(/[ \t]*<(meta|link) data-rh="true"[^>]*>\s*\n?/gi, '');
 
-const { render, STATIC_ROUTES, CASE_STUDY_ROUTES, NOT_FOUND_ROUTE } = await import(pathToFileURL(ssrEntry).href);
+const { render, STATIC_ROUTES, CASE_STUDY_ROUTES, BLOG_ROUTES, NOT_FOUND_ROUTE } = await import(pathToFileURL(ssrEntry).href);
 
 const page = async (route) => {
   const { html, helmet } = await render(route);
@@ -49,7 +49,7 @@ const outFile = (route) => (route === '/'
   ? path.join(dist, 'index.html')
   : path.join(dist, ...route.split('/').filter(Boolean), 'index.html'));
 
-const routes = [...STATIC_ROUTES, ...CASE_STUDY_ROUTES];
+const routes = [...STATIC_ROUTES, ...CASE_STUDY_ROUTES, ...BLOG_ROUTES];
 for (const route of routes) {
   const file = outFile(route);
   fs.mkdirSync(path.dirname(file), { recursive: true });

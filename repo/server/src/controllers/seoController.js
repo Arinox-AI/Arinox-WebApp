@@ -1,12 +1,12 @@
 /**
  * seoController — server-rendered meta shells + RSS for the blog surfaces,
  * plus the slug list used by /sitemap.xml. Everything degrades gracefully:
- * no Supabase → generic blog metas; DB hiccup/timeout → same; a post that
- * is unknown → canonical points at /blog (never a 404 for crawlers).
+ * no Supabase → generic blog metas; DB hiccup/timeout → same. A post the DB
+ * confirms does not exist (and is not a prerendered local post) → real 404.
  */
 const supabase = require('../config/supabase');
-const { getShell, injectMeta, minimalShell, esc, seoOrigin, readPrerendered } = require('../services/metaShell');
-const { CASE_STUDY_SLUGS } = require('../data/sitemap');
+const { getShell, getNotFoundPage, injectMeta, minimalShell, esc, seoOrigin, readPrerendered } = require('../services/metaShell');
+const { CASE_STUDY_SLUGS, BLOG_POSTS } = require('../data/sitemap');
 
 const BLOG_DESC = 'Field notes from the AI transformation frontier. Strategy, case studies, technology insights, and research from the Arinox AI team.';
 const SITE_DESC = 'Arinox is an AI transformation company. We help enterprises implement private AI on their own infrastructure through CommandCore and the KOGO agentic layer. Built in India.';
@@ -47,6 +47,17 @@ const sendShell = async (meta, res, next) => {
     res.setHeader('Cache-Control', 'no-store');
     res.type('html').send(shell ? injectMeta(shell, meta) : minimalShell(meta));
   } catch (err) { next(err); }
+};
+
+/* The prerendered NotFound page (noindex) with status 404; a plain-text 404
+   if the build output cannot be reached. */
+const sendNotFound = async (res, next) => {
+  try {
+    const html = await getNotFoundPage();
+    res.setHeader('Cache-Control', 'no-store');
+    if (html) return res.status(404).type('html').send(html);
+    return res.status(404).type('text/plain').send('Not found');
+  } catch (err) { return next(err); }
 };
 
 const blogIndexMeta = async (base) => ({
@@ -112,7 +123,11 @@ const blogSlug = async (req, res, next) => {
         jsonLd: articleJsonLd(post, base),
       }, res, next);
     }
-    // Unknown slug / DB unavailable: blog-index metas keep crawlers healthy.
+    // The DB answered and has no such post (and it is not a local post, which
+    // would have been served as a prerendered file): a real 404.
+    const dbAnswered = Boolean(result && !result.error);
+    if (dbAnswered && !BLOG_POSTS.some((p) => p.slug === slug)) return sendNotFound(res, next);
+    // DB unavailable or slow: blog-index metas keep crawlers healthy.
     sendShell(await blogIndexMeta(base), res, next);
   } catch (err) { next(err); }
 };
@@ -177,8 +192,8 @@ const caseStudySlug = async (req, res, next) => {
   try {
     const base = seoOrigin();
     const slug = String(req.params.slug || '').slice(0, 200);
-    // Unknown slugs are not pages: fall through to the real 404.
-    if (!CASE_STUDY_SLUGS.includes(slug)) return next();
+    // Unknown slugs are not pages: the real 404.
+    if (!CASE_STUDY_SLUGS.includes(slug)) return sendNotFound(res, next);
     sendShell({
       title: 'Case Study | Private AI in Production | Arinox AI',
       description: 'Deployed inside the perimeter. Private AI case studies across BFSI, Healthcare, Manufacturing, Defence, Government, FMCG, and Retail, verified where published.',

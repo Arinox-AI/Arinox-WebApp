@@ -120,8 +120,6 @@ const UseCase = ({ index, useCase: c }) => {
 
 const CaseStudies = () => {
   const [active, setActive] = useState(0);
-  const sector = sectorData[active];
-  const hasCases = sector.useCases.length > 0;
 
   return (
     <>
@@ -168,8 +166,10 @@ const CaseStudies = () => {
             return (
               <button
                 key={s.label}
+                id={`sector-tab-${i}`}
                 role="tab"
                 aria-selected={on}
+                aria-controls={`sector-panel-${i}`}
                 onClick={() => setActive(i)}
                 className={`group flex items-center justify-between gap-2 rounded-card border px-3.5 py-2.5 text-left transition-all duration-200 ${
                   on
@@ -186,20 +186,31 @@ const CaseStudies = () => {
           })}
         </div>
 
-        <div key={sector.label} className="tile-in mt-7">
+        {/* Every sector's panel is in the markup (inactive ones `hidden`), so
+            all case-study links exist in the HTML crawlers read; the tabs
+            only toggle which panel shows. */}
+        {sectorData.map((s, si) => (
+        <div
+          key={s.label}
+          id={`sector-panel-${si}`}
+          role="tabpanel"
+          aria-labelledby={`sector-tab-${si}`}
+          hidden={si !== active}
+          className="tile-in mt-7"
+        >
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
             <div>
-              <h2 className="font-display text-[28px] leading-tight tracking-[-0.015em] md:text-[34px]">{sector.label}</h2>
-              <p className="mt-1.5 font-mono text-[12.5px] uppercase tracking-[0.08em] text-ember-deep">{sector.regHook}</p>
+              <h2 className="font-display text-[28px] leading-tight tracking-[-0.015em] md:text-[34px]">{s.label}</h2>
+              <p className="mt-1.5 font-mono text-[12.5px] uppercase tracking-[0.08em] text-ember-deep">{s.regHook}</p>
             </div>
             <p className="num font-mono text-[11.5px] uppercase tracking-[0.08em] text-ink-faint">
-              {hasCases ? `${sector.useCases.length} deployments` : 'Use cases coming soon'}
+              {s.useCases.length > 0 ? `${s.useCases.length} deployments` : 'Use cases coming soon'}
             </p>
           </div>
 
-          {hasCases ? (
+          {s.useCases.length > 0 ? (
             <div className="mt-6">
-              {sector.useCases.map((c, i) => (
+              {s.useCases.map((c, i) => (
                 <UseCase key={c.title} index={i} useCase={c} />
               ))}
             </div>
@@ -215,6 +226,7 @@ const CaseStudies = () => {
             </div>
           )}
         </div>
+        ))}
       </Section>
 
       <Section dark id="anchor" border={false}>

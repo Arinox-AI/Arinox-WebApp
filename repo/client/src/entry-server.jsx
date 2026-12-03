@@ -11,9 +11,9 @@ import { HelmetProvider } from 'react-helmet-async';
 import { Writable } from 'node:stream';
 import App from './App';
 import { AppToaster } from './components/site/AppToaster';
-import { STATIC_ROUTES, CASE_STUDY_ROUTES, NOT_FOUND_ROUTE } from './prerenderRoutes';
+import { STATIC_ROUTES, CASE_STUDY_ROUTES, BLOG_ROUTES, NOT_FOUND_ROUTE } from './prerenderRoutes';
 
-export { STATIC_ROUTES, CASE_STUDY_ROUTES, NOT_FOUND_ROUTE };
+export { STATIC_ROUTES, CASE_STUDY_ROUTES, BLOG_ROUTES, NOT_FOUND_ROUTE };
 
 export function render(url) {
   const helmetContext = {};

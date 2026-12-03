@@ -63,8 +63,10 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-line bg-paper">
       <img
-        src="/images/brand/arinox-a-orange.png"
+        src="/images/brand/arinox-a-orange-sm.webp"
         alt=""
+        width="320"
+        height="316"
         loading="lazy"
         aria-hidden
         className="pointer-events-none absolute -bottom-10 -right-6 h-[clamp(220px,34vw,420px)] w-auto select-none opacity-[0.08]"
@@ -72,7 +74,7 @@ export function Footer() {
       <div className="relative z-10 mx-auto max-w-6xl px-7 pb-12 pt-16">
         <div className="grid grid-cols-2 gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div className="col-span-2 md:col-span-1">
-            <img src="/images/brand/logo-black.webp" alt="Arinox" loading="lazy" className="mb-4 h-8 w-auto" />
+            <img src="/images/brand/logo-black-sm.webp" alt="Arinox" loading="lazy" width="181" height="32" className="mb-4 h-8 w-auto" />
             <p className="max-w-[260px] text-sm text-ink-soft">
               Enterprise AI that runs the work, not the deck.
             </p>
@@ -87,7 +89,7 @@ export function Footer() {
             />
           </div>
           <div>
-            <h5 className="mb-3.5 text-sm font-medium text-ink-faint">Products</h5>
+            <h2 className="mb-3.5 text-sm font-medium text-ink-faint">Products</h2>
             <FooterLink to="/commandcore">CommandCore™</FooterLink>
             <FooterLink to="/industries">All products</FooterLink>
             <FooterLink to="/industries/marketing">Marketing OS</FooterLink>
@@ -97,7 +99,7 @@ export function Footer() {
             <FooterLink to="/industries/digital-twin">Digital Twin++</FooterLink>
           </div>
           <div>
-            <h5 className="mb-3.5 text-sm font-medium text-ink-faint">Resources</h5>
+            <h2 className="mb-3.5 text-sm font-medium text-ink-faint">Resources</h2>
             <FooterLink to="/pricing">Pricing</FooterLink>
             <FooterLink to="/case-studies">Solutions</FooterLink>
             <FooterLink to="/blog">Blog</FooterLink>
@@ -106,7 +108,7 @@ export function Footer() {
             <FooterLink to="/people">People</FooterLink>
           </div>
           <div>
-            <h5 className="mb-3.5 text-sm font-medium text-ink-faint">Contact</h5>
+            <h2 className="mb-3.5 text-sm font-medium text-ink-faint">Contact</h2>
             <FooterLink to="/get-started">Get your AI roadmap</FooterLink>
             <a
               href={company.linkedin}

@@ -28,16 +28,16 @@ const trustedLogos = [
   { src: '/images/logos/Coforge.webp', alt: 'Coforge', w: 138, h: 30 },
   { src: '/images/logos/minera.svg', alt: 'Minera Steel and Power', w: 119, h: 35 },
   { src: '/images/logos/blackberrys.png', alt: 'Blackberrys', w: 150, h: 19 },
-  { src: '/images/logos/lsdigital.png', alt: 'LS Digital', w: 52, h: 44 },
+  { src: '/images/logos/lsdigital-sm.webp', alt: 'LS Digital', w: 52, h: 44 },
   { src: '/images/logos/hul.svg', alt: 'Hindustan Unilever', w: 112, h: 37 },
   { src: '/images/logos/centuryply.svg', alt: 'Century Ply', w: 97, h: 43 },
   { src: '/images/logos/innocean.png', alt: 'Innocean', w: 150, h: 22 },
-  { src: '/images/logos/celkon.webp', alt: 'Celkon Mobile', w: 148, h: 29 },
-  { src: '/images/logos/nikom.png', alt: 'Nikom', w: 124, h: 34 },
+  { src: '/images/logos/celkon-sm.webp', alt: 'Celkon Mobile', w: 148, h: 29 },
+  { src: '/images/logos/nikom-sm.webp', alt: 'Nikom', w: 124, h: 34 },
   { src: '/images/logos/langoor.png', alt: 'Langoor', w: 150, h: 15 },
-  { src: '/images/logos/indian-army.png', alt: 'Indian Army', w: 58, h: 44 },
-  { src: '/images/logos/sunmobility.png', alt: 'Sun Mobility', w: 113, h: 37 },
-  { src: '/images/logos/kosmoderma.png', alt: 'Kosmoderma Clinics', w: 150, h: 27 },
+  { src: '/images/logos/indian-army-sm.webp', alt: 'Indian Army', w: 58, h: 44 },
+  { src: '/images/logos/sunmobility-sm.webp', alt: 'Sun Mobility', w: 113, h: 37 },
+  { src: '/images/logos/kosmoderma-sm.webp', alt: 'Kosmoderma Clinics', w: 150, h: 27 },
   { src: '/images/logos/informage.png', alt: 'Informage', w: 133, h: 31 },
 ]
 
@@ -131,6 +131,8 @@ const Home = () => {
                   src={l.src}
                   alt={l.alt}
                   loading="lazy"
+                  width={l.w}
+                  height={l.h}
                   style={{ width: l.w, height: l.h }}
                   className="shrink-0 object-contain opacity-55 transition-opacity duration-200 hover:opacity-90"
                 />

@@ -16,7 +16,7 @@
   ],
   "routes": [
     {
-      "src": "^/(?!api/|blog/.|sitemap\\.xml$|rss\\.xml$|robots\\.txt$|health$).*",
+      "src": "^/(?!api/|sitemap\\.xml$|rss\\.xml$|robots\\.txt$|health$).*",
       "headers": {
         "X-Frame-Options": "SAMEORIGIN",
         "Content-Security-Policy": "frame-ancestors 'self'",
@@ -43,7 +43,7 @@
     {
       "src": "^/images/(.*)",
       "headers": {
-        "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800"
+        "Cache-Control": "public, max-age=2592000, stale-while-revalidate=604800"
       },
       "continue": true
     },
@@ -117,10 +117,6 @@
       "dest": "/api/index.js"
     },
     {
-      "src": "^/blog/(.+)$",
-      "dest": "/api/index.js"
-    },
-    {
       "src": "^/contact$",
       "dest": "/shell.html"
     },
@@ -131,6 +127,10 @@
       "src": "^/(.+)$",
       "dest": "/$1/index.html",
       "check": true
+    },
+    {
+      "src": "^/blog/(.+)$",
+      "dest": "/api/index.js"
     },
     {
       "src": "/(.*)",

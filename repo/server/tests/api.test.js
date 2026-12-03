@@ -125,12 +125,16 @@ describe('sitemap quality', () => {
   });
 
   it('lists every prerendered route and case study (matches the client route lists)', async () => {
-    const { STATIC_ROUTES, CASE_STUDY_ROUTES } = await import('../../client/src/prerenderRoutes.js');
-    const { STATIC_PAGES, CASE_STUDY_SLUGS } = require('../src/data/sitemap.js');
+    const { STATIC_ROUTES, CASE_STUDY_ROUTES, BLOG_ROUTES } = await import('../../client/src/prerenderRoutes.js');
+    const { blogPosts } = await import('../../client/src/data/blogPosts.js');
+    const { STATIC_PAGES, CASE_STUDY_SLUGS, BLOG_POSTS } = require('../src/data/sitemap.js');
     expect(STATIC_PAGES.map((p) => p.path)).toEqual(STATIC_ROUTES);
     expect(CASE_STUDY_SLUGS.map((s) => `/case-studies/${s}`)).toEqual(CASE_STUDY_ROUTES);
+    expect(BLOG_POSTS.map((p) => `/blog/${p.slug}`)).toEqual(BLOG_ROUTES);
+    // A post's sitemap date is its publish date.
+    expect(BLOG_POSTS.map((p) => p.lastmod)).toEqual(blogPosts.map((p) => p.publishedAt));
     const res = await request(app).get('/sitemap.xml');
-    for (const route of [...STATIC_ROUTES, ...CASE_STUDY_ROUTES]) {
+    for (const route of [...STATIC_ROUTES, ...CASE_STUDY_ROUTES, ...BLOG_ROUTES]) {
       const loc = route === '/' ? 'https://www.arinox.ai/' : `https://www.arinox.ai${route}`;
       expect(res.text, route).toContain(`<loc>${loc}</loc>`);
     }
@@ -151,6 +155,12 @@ describe('redirects and prerendered pages', () => {
       expect(res.status, from).toBe(308);
       expect(res.headers.location, from).toBe(to);
     }
+  });
+
+  it('unknown case-study slugs are a real 404, never an indexable shell', async () => {
+    const res = await request(app).get('/case-studies/not-a-real-case');
+    expect(res.status).toBe(404);
+    expect(res.text).not.toContain('rel="canonical" href="https://www.arinox.ai/case-studies/not-a-real-case"');
   });
 
   it('a trailing slash 308s to the one canonical URL and keeps the query', async () => {
