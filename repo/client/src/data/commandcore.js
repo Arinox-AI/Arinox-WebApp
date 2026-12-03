@@ -237,3 +237,31 @@ export const kogoHome = {
   appsLabel: 'Agents built into your business systems',
   link: { label: 'How KOGO works', to: '/commandcore#kogo' },
 };
+
+/* FAQ for /commandcore: visible on the page and emitted as FAQPage schema.
+   Every answer restates copy already on this site; nothing new is claimed. */
+export const commandCoreFaq = {
+  title: 'Questions buyers ask about CommandCore.',
+  items: [
+    {
+      q: 'What is CommandCore?',
+      a: 'CommandCore is our sovereign AI appliance: a self-contained micro-datacenter that brings compute, models, agentic intelligence and governance inside your perimeter. It is built in India and sits in your server room, branch office or plant floor.',
+    },
+    {
+      q: 'Does CommandCore work without internet?',
+      a: 'Yes. It is air-gapped by design: advanced AI runs with no internet access at any layer, and nothing leaves your perimeter by architecture, not by policy.',
+    },
+    {
+      q: 'What is KOGO OS, and how does it relate to CommandCore?',
+      a: 'KOGO OS is the agentic operating system built into CommandCore. It builds AI agents, orchestrates them as a mesh, manages their memory and tools, and logs every action so each step stays auditable.',
+    },
+    {
+      q: 'Does it have to run on-premises?',
+      a: 'No. The same platform can run in your own public cloud, or in a private cloud that we host for you, and your data stays under your control wherever it runs. CommandCore is the air-gapped option, and government and defence deployments are air-gapped.',
+    },
+    {
+      q: 'How are access and activity controlled and audited?',
+      a: 'Access uses SSO (SAML or OIDC) with MFA and role- and attribute-based controls. Data is protected with TLS 1.2+ in transit and AES-256 at rest, with customer-managed keys through KMS or HSM. Every agent decision is logged, and audit packs can be exported for every run.',
+    },
+  ],
+};

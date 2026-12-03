@@ -9,7 +9,7 @@ import { HalftoneBackground } from '../components/site/HalftoneBackground';
 import { CtaBand } from '../components/site/Shell';
 import { blogPosts } from '../data/blogPosts';
 
-const categories = ['All', 'Events', 'AI Strategy', 'Case Study', 'Technology', 'Industry Insights', 'Research'];
+const categories = ['All', 'Guide', 'Events', 'AI Strategy', 'Case Study', 'Technology', 'Industry Insights', 'Research'];
 
 const formatDate = (dateStr) => {
   const d = new Date(dateStr);

@@ -21,7 +21,7 @@ export const roles = [
         "Ability to understand diverse business domains and translate them into AI-led solutions",
         "Passion for enterprise AI, innovation, and problem-solving",
       ],
-      closing: "Bengaluru (on-site work). Interested? Reach out or send your profile to vandana@arinox.ai",
+      closing: "Bengaluru (on-site work). Interested? Reach out or send your profile to assist@arinox.ai",
     },
   },
   {
@@ -49,7 +49,7 @@ export const roles = [
         "Self-starter who can build pipeline without heavy hand-holding",
         "Genuine interest in enterprise AI and the ability to learn the domain quickly",
       ],
-      closing: "Bengaluru (on-site work). Interested? Reach out or send your profile to vandana@arinox.ai",
+      closing: "Bengaluru (on-site work). Interested? Reach out or send your profile to assist@arinox.ai",
     },
   },
 ];

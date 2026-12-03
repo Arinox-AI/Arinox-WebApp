@@ -38,6 +38,13 @@ Your data stays under your control wherever it runs. The platform and agents are
 - [Digital Twin++](https://www.arinox.ai/industries/digital-twin): AI-assisted monitoring, prediction, and action for large infrastructure.
 - [Case studies](https://www.arinox.ai/case-studies): examples of AI deployed inside the perimeter across enterprise sectors.
 
+## Guides
+
+- [What is sovereign AI, and who needs it?](https://www.arinox.ai/blog/what-is-sovereign-ai)
+- [Air-gapped vs cloud AI: how to choose](https://www.arinox.ai/blog/air-gapped-vs-cloud-ai)
+- [What is KOGO OS?](https://www.arinox.ai/blog/what-is-kogo-os)
+- [What is CommandCore?](https://www.arinox.ai/blog/what-is-commandcore)
+
 ## Useful pages
 
 - [Pricing and engagement](https://www.arinox.ai/pricing)

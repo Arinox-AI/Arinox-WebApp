@@ -376,9 +376,9 @@ const Careers = () => {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Button href="mailto:vandana@arinox.ai" variant="ghost">
+            <Button href="mailto:assist@arinox.ai" variant="ghost">
               <Mail size={17} strokeWidth={2.2} />
-              vandana@arinox.ai
+              assist@arinox.ai
             </Button>
             <span className="text-sm text-ink-faint">No matching role? Send your work anyway.</span>
           </div>
