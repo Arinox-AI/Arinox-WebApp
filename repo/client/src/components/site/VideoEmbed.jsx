@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m as motion, useReducedMotion } from 'framer-motion'
 import { Play, X } from 'lucide-react'
 
 /**
@@ -50,6 +50,8 @@ export function VideoEmbed({ id, title, duration, poster }) {
           <img
             src={thumb}
             alt=""
+            width="1280"
+            height="720"
             loading="eager"
             className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.015]"
           />

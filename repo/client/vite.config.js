@@ -20,6 +20,9 @@ export default defineConfig(({ isSsrBuild }) => ({
   },
   build: {
     chunkSizeWarningLimit: 700,
+    // scripts/prerender.mjs reads dist/.vite/manifest.json to preload each
+    // route's page chunk (browser build only).
+    manifest: !isSsrBuild,
     rollupOptions: isSsrBuild ? {} : {
       output: {
         manualChunks: {

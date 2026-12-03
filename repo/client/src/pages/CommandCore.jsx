@@ -20,11 +20,13 @@ const CommandCore = () => (
   <>
     <SEO
       title="CommandCore™ | Sovereign AI Platform | Arinox AI"
-      description="CommandCore is Arinox's sovereign AI micro-datacenter: compute, models, the KOGO agentic layer, and governance inside your perimeter. 100% AI, 0% internet, fully air-gapped."
+      description="CommandCore is Arinox's sovereign AI micro-datacenter: compute, models, the KOGO agentic layer and governance inside your perimeter. Fully air-gapped."
       canonical="https://www.arinox.ai/commandcore"
       jsonLd={{
         '@context': 'https://schema.org',
         '@type': 'Product',
+        '@id': 'https://www.arinox.ai/commandcore#product',
+        url: 'https://www.arinox.ai/commandcore',
         name: 'CommandCore',
         category: 'Sovereign on-premises AI infrastructure',
         description:

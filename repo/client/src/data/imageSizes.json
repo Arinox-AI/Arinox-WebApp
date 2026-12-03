@@ -1,0 +1,402 @@
+{
+ "/images/brand/arinox-a-orange-sm.webp": {
+  "width": 320,
+  "height": 316
+ },
+ "/images/brand/arinox-a-orange.png": {
+  "width": 320,
+  "height": 316
+ },
+ "/images/brand/logo-black-sm.webp": {
+  "width": 362,
+  "height": 64
+ },
+ "/images/brand/logo-black.png": {
+  "width": 543,
+  "height": 96
+ },
+ "/images/brand/logo-black.webp": {
+  "width": 543,
+  "height": 96
+ },
+ "/images/brand/logo-orange-sm.webp": {
+  "width": 294,
+  "height": 52
+ },
+ "/images/brand/logo-orange.png": {
+  "width": 543,
+  "height": 96
+ },
+ "/images/brand/logo-orange.webp": {
+  "width": 543,
+  "height": 96
+ },
+ "/images/brand/logo-white.png": {
+  "width": 543,
+  "height": 96
+ },
+ "/images/careers/creative.svg": {
+  "width": 557,
+  "height": 401
+ },
+ "/images/careers/growth.svg": {
+  "width": 518,
+  "height": 800
+ },
+ "/images/careers/impact.svg": {
+  "width": 1177,
+  "height": 874
+ },
+ "/images/careers/office.svg": {
+  "width": 774,
+  "height": 670
+ },
+ "/images/commandcore/commandcore-m1-800.webp": {
+  "width": 800,
+  "height": 800
+ },
+ "/images/commandcore/commandcore-m1.webp": {
+  "width": 1400,
+  "height": 1400
+ },
+ "/images/commandcore/commandcore-s1-800.webp": {
+  "width": 800,
+  "height": 800
+ },
+ "/images/commandcore/commandcore-s1.webp": {
+  "width": 1400,
+  "height": 1400
+ },
+ "/images/commandcore/commandcore-xl2-800.webp": {
+  "width": 800,
+  "height": 800
+ },
+ "/images/commandcore/commandcore-xl2.webp": {
+  "width": 1400,
+  "height": 1400
+ },
+ "/images/deploy/commandcore.svg": {
+  "width": 960,
+  "height": 419
+ },
+ "/images/deploy/private-cloud.svg": {
+  "width": 826,
+  "height": 541
+ },
+ "/images/deploy/public-cloud.svg": {
+  "width": 960,
+  "height": 645
+ },
+ "/images/events/ai-summit.webp": {
+  "width": 1200,
+  "height": 900
+ },
+ "/images/events/aks-workshop-global.webp": {
+  "width": 1200,
+  "height": 900
+ },
+ "/images/events/ansr-tech-workshop.webp": {
+  "width": 960,
+  "height": 1280
+ },
+ "/images/events/bharat-digital-summit.webp": {
+  "width": 1200,
+  "height": 426
+ },
+ "/images/events/hitachi-2026.webp": {
+  "width": 1200,
+  "height": 800
+ },
+ "/images/events/hitachi-shori-2026.webp": {
+  "width": 1200,
+  "height": 800
+ },
+ "/images/events/hitachi-systems-event.webp": {
+  "width": 1200,
+  "height": 900
+ },
+ "/images/events/indian-government.webp": {
+  "width": 1200,
+  "height": 900
+ },
+ "/images/events/nvidia-workshop.webp": {
+  "width": 1200,
+  "height": 900
+ },
+ "/images/events/sovereign-launch.webp": {
+  "width": 1200,
+  "height": 653
+ },
+ "/images/industries/banking.webp": {
+  "width": 1200,
+  "height": 1600
+ },
+ "/images/industries/digital-twin.svg": {
+  "width": 720,
+  "height": 640
+ },
+ "/images/industries/fashion-lifestyle-control.svg": {
+  "width": 960,
+  "height": 828
+ },
+ "/images/industries/industrial-line.svg": {
+  "width": 888,
+  "height": 461
+ },
+ "/images/industries/marketing-signals.svg": {
+  "width": 960,
+  "height": 637
+ },
+ "/images/industries/partners-hero.svg": {
+  "width": 751,
+  "height": 669
+ },
+ "/images/industries/pricing-budget.svg": {
+  "width": 960,
+  "height": 832
+ },
+ "/images/industries/secure-os.svg": {
+  "width": 826,
+  "height": 541
+ },
+ "/images/industries/technology.webp": {
+  "width": 1200,
+  "height": 799
+ },
+ "/images/logos/Coforge.webp": {
+  "width": 200,
+  "height": 44
+ },
+ "/images/logos/NVIDIA_logo.svg": {
+  "width": 656,
+  "height": 120
+ },
+ "/images/logos/ai-era.png": {
+  "width": 434,
+  "height": 141
+ },
+ "/images/logos/altos.svg": {
+  "width": 163,
+  "height": 44
+ },
+ "/images/logos/apps/gmail.svg": {
+  "width": 24,
+  "height": 24
+ },
+ "/images/logos/apps/google.svg": {
+  "width": 24,
+  "height": 24
+ },
+ "/images/logos/apps/hubspot.svg": {
+  "width": 24,
+  "height": 24
+ },
+ "/images/logos/apps/salesforce.svg": {
+  "width": 273,
+  "height": 191
+ },
+ "/images/logos/apps/sap.svg": {
+  "width": 24,
+  "height": 24
+ },
+ "/images/logos/blackberrys.png": {
+  "width": 790,
+  "height": 100
+ },
+ "/images/logos/bloxbitz.png": {
+  "width": 318,
+  "height": 100
+ },
+ "/images/logos/celkon-sm.webp": {
+  "width": 300,
+  "height": 58
+ },
+ "/images/logos/celkon.webp": {
+  "width": 1036,
+  "height": 200
+ },
+ "/images/logos/centuryply.svg": {
+  "width": 202,
+  "height": 90
+ },
+ "/images/logos/dataquark.png": {
+  "width": 299,
+  "height": 200
+ },
+ "/images/logos/e2e-networks.png": {
+  "width": 295,
+  "height": 200
+ },
+ "/images/logos/hcltech.svg": {
+  "width": 153,
+  "height": 28
+ },
+ "/images/logos/hitachi.svg": {
+  "width": 207,
+  "height": 32
+ },
+ "/images/logos/hp.svg": {
+  "width": 24,
+  "height": 24
+ },
+ "/images/logos/hpe.svg": {
+  "width": 531,
+  "height": 222
+ },
+ "/images/logos/hul.svg": {
+  "width": 548,
+  "height": 182
+ },
+ "/images/logos/ibm.svg": {
+  "width": 1075,
+  "height": 401
+ },
+ "/images/logos/indian-army-sm.webp": {
+  "width": 116,
+  "height": 88
+ },
+ "/images/logos/indian-army.png": {
+  "width": 263,
+  "height": 200
+ },
+ "/images/logos/informage.png": {
+  "width": 708,
+  "height": 167
+ },
+ "/images/logos/innocean.png": {
+  "width": 320,
+  "height": 47
+ },
+ "/images/logos/kogo.png": {
+  "width": 644,
+  "height": 158
+ },
+ "/images/logos/kosmoderma-sm.webp": {
+  "width": 272,
+  "height": 49
+ },
+ "/images/logos/kosmoderma.png": {
+  "width": 272,
+  "height": 49
+ },
+ "/images/logos/langoor.png": {
+  "width": 789,
+  "height": 81
+ },
+ "/images/logos/lsdigital-sm.webp": {
+  "width": 103,
+  "height": 88
+ },
+ "/images/logos/lsdigital.png": {
+  "width": 1300,
+  "height": 1108
+ },
+ "/images/logos/minera.svg": {
+  "width": 179,
+  "height": 53
+ },
+ "/images/logos/nikom-sm.webp": {
+  "width": 215,
+  "height": 59
+ },
+ "/images/logos/nikom.png": {
+  "width": 215,
+  "height": 59
+ },
+ "/images/logos/nvidia-inception.svg": {
+  "width": 500,
+  "height": 216
+ },
+ "/images/logos/phygital-studio.png": {
+  "width": 6338,
+  "height": 2884
+ },
+ "/images/logos/qualcomm.svg": {
+  "width": 784,
+  "height": 144
+ },
+ "/images/logos/redington.svg": {
+  "width": 251,
+  "height": 65
+ },
+ "/images/logos/sunmobility-sm.webp": {
+  "width": 224,
+  "height": 74
+ },
+ "/images/logos/sunmobility.png": {
+  "width": 1455,
+  "height": 481
+ },
+ "/images/logos/techdata.svg": {
+  "width": 140,
+  "height": 38
+ },
+ "/images/method/build.svg": {
+  "width": 751,
+  "height": 669
+ },
+ "/images/method/map.svg": {
+  "width": 463,
+  "height": 800
+ },
+ "/images/method/run.svg": {
+  "width": 888,
+  "height": 880
+ },
+ "/images/proof/data-processing.svg": {
+  "width": 800,
+  "height": 671
+ },
+ "/images/proof/data-unified.svg": {
+  "width": 960,
+  "height": 601
+ },
+ "/images/proof/live-support.svg": {
+  "width": 803,
+  "height": 800
+ },
+ "/images/sectors/bfsi.svg": {
+  "width": 799,
+  "height": 552
+ },
+ "/images/sectors/government.svg": {
+  "width": 1010,
+  "height": 771
+ },
+ "/images/sectors/industry.svg": {
+  "width": 888,
+  "height": 461
+ },
+ "/images/sectors/security.svg": {
+  "width": 888,
+  "height": 552
+ },
+ "/images/team/ajay.webp": {
+  "width": 800,
+  "height": 955
+ },
+ "/images/team/aniruddha.webp": {
+  "width": 600,
+  "height": 542
+ },
+ "/images/team/anuvesh.jpeg": {
+  "height": 1008,
+  "width": 898
+ },
+ "/images/team/chytra.webp": {
+  "width": 403,
+  "height": 600
+ },
+ "/images/team/michael.webp": {
+  "width": 800,
+  "height": 700
+ },
+ "/images/team/repswal.webp": {
+  "width": 600,
+  "height": 446
+ },
+ "/images/team/venu.webp": {
+  "width": 527,
+  "height": 600
+ }
+}

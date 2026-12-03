@@ -18,12 +18,12 @@ import Illustration from '../components/site/Illustration';
    hairline rules, square corners, no card grids. */
 
 /* One description for the meta tags and the page's Service/VideoObject schema. */
-const PAGE_DESCRIPTION = "Manufacturing OS is one AI-native control plane for manufacturing across industries: steel, garments, automotive, electronics, food and furniture. Planning, production, machines, materials, quality and maintenance read together. Request the deck by email.";
+const PAGE_DESCRIPTION = "Manufacturing OS: one AI-native control plane for steel, garments, automotive, electronics, food and furniture. Planning to quality, read together.";
 
 const IndustrialSuite = () => (
   <>
     <SEO
-      title="Manufacturing OS | The AI way to run manufacturing operations | Arinox AI"
+      title="Manufacturing OS: AI for Manufacturing Ops | Arinox AI"
       description={PAGE_DESCRIPTION}
       canonical="https://www.arinox.ai/industries/industrial"
       breadcrumbs={[{ name: 'Products', url: 'https://www.arinox.ai/industries' }]}

@@ -5,6 +5,7 @@ import { HalftoneBackground } from '../components/site/HalftoneBackground'
 import { CtaBand } from '../components/site/Shell'
 import { team, advisors, gallery, people } from '../data/site'
 import { img } from '../data/images'
+import { imageSize } from '../lib/imageSize'
 
 function PersonGroup({ label, list }) {
   const layout = list.length > 3
@@ -23,6 +24,7 @@ function PersonGroup({ label, list }) {
               <img
                 src={p.photo}
                 alt={p.name}
+                {...imageSize(p.photo)}
                 loading="lazy"
                 className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
@@ -86,7 +88,7 @@ const People = () => (
       <div className="grid gap-x-10 gap-y-8 lg:grid-cols-12">
         <figure className="lg:col-span-8">
           <div className="aspect-[3/2] overflow-hidden bg-paper-2">
-            <img src={img(lead.photo)} alt={`${lead.event}: ${lead.caption}`} loading="lazy" className="h-full w-full object-cover" />
+            <img src={img(lead.photo)} alt={`${lead.event}: ${lead.caption}`} {...imageSize(img(lead.photo))} loading="lazy" className="h-full w-full object-cover" />
           </div>
         </figure>
         <div className="border-t border-ink/80 pt-4 lg:col-span-4 lg:self-end">
@@ -100,7 +102,7 @@ const People = () => (
           return (
             <figure key={g.photo} className={p.fig || undefined}>
               <div className={`aspect-[4/3] overflow-hidden bg-paper-2 ${p.box}`}>
-                <img src={img(g.photo)} alt={`${g.event}: ${g.caption}`} loading="lazy" className="h-full w-full object-cover" />
+                <img src={img(g.photo)} alt={`${g.event}: ${g.caption}`} {...imageSize(img(g.photo))} loading="lazy" className="h-full w-full object-cover" />
               </div>
               <figcaption className="mt-3 border-t border-line pt-3">
                 <span className="block font-mono text-[11.5px] uppercase tracking-[0.1em] text-ink-faint">{g.event}</span>

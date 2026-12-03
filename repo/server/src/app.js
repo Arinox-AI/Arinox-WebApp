@@ -124,7 +124,7 @@ ${blogSlugs.filter((slug) => !BLOG_POSTS.some((p) => p.slug === slug)).map((slug
 
 app.get('/robots.txt', (req, res) => {
   const base = seoOrigin();
-  res.type('text/plain').send(`# Arinox AI permits public-site discovery by search and AI crawlers.\nUser-agent: *\nAllow: /\nDisallow: /api/\n\n# OpenAI: ChatGPT search and foundation-model crawling.\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /api/\n\nUser-agent: GPTBot\nAllow: /\nDisallow: /api/\n\n# Anthropic: public-web search and Claude crawling.\nUser-agent: Claude-SearchBot\nAllow: /\nDisallow: /api/\n\nUser-agent: ClaudeBot\nAllow: /\nDisallow: /api/\n\nSitemap: ${base}/sitemap.xml\n`);
+  res.type('text/plain').send(`# Arinox AI permits public-site discovery by search and AI crawlers.\nUser-agent: *\nAllow: /\nDisallow: /api/\n\n# OpenAI: ChatGPT search and foundation-model crawling.\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /api/\n\nUser-agent: GPTBot\nAllow: /\nDisallow: /api/\n\n# Anthropic: public-web search and Claude crawling.\nUser-agent: Claude-SearchBot\nAllow: /\nDisallow: /api/\n\nUser-agent: ClaudeBot\nAllow: /\nDisallow: /api/\n\n# Perplexity: answer-engine search crawler.\nUser-agent: PerplexityBot\nAllow: /\nDisallow: /api/\n\nSitemap: ${base}/sitemap.xml\n`);
 });
 
 app.get('/health', (req, res) => res.json({ status: 'ok', env: process.env.NODE_ENV }));

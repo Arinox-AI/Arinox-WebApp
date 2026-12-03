@@ -11,8 +11,9 @@ const organization = {
   name: 'Arinox AI',
   legalName: 'Adisen Tech Private Limited',
   url: SITE,
-  logo: `${SITE}/logo.png`,
+  logo: { '@type': 'ImageObject', '@id': `${SITE}/#logo`, url: `${SITE}/logo.png` },
   description: ORG_DESCRIPTION,
+  email: 'assist@arinox.ai',
   foundingDate: '2022',
   sameAs: [
     'https://www.linkedin.com/company/arinox-ai',

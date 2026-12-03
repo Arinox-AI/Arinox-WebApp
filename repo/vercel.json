@@ -48,6 +48,13 @@
       "continue": true
     },
     {
+      "src": "^/index\\.html$",
+      "status": 308,
+      "headers": {
+        "Location": "/"
+      }
+    },
+    {
       "src": "^/solutions/?$",
       "status": 308,
       "headers": {

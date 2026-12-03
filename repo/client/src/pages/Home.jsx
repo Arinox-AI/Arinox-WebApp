@@ -66,7 +66,7 @@ const Home = () => {
     <>
       <SEO
         title="Arinox AI | AI Transformation, Implemented End-to-End"
-        description="Arinox is an AI transformation company. We build, deploy, and run private AI, on our CommandCore appliance or in your own infrastructure, orchestrated by KOGO, with zero data egress. Built in India."
+        description="Private AI implemented end-to-end: CommandCore appliance or your own infrastructure, orchestrated by KOGO, with zero data egress. Built in India."
         canonical="https://www.arinox.ai/"
       />
 

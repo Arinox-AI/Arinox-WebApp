@@ -15,6 +15,8 @@ export const blogPosts = [
   {
     _id: 'aks-workshop-global-sovereign-ai',
     slug: 'aks-workshop-global-sovereign-ai',
+    seoTitle: 'AKS Workshop Global: Sovereign AI on Kubernetes',
+    seoDescription: 'Arinox at the AKS Workshop Global: how Kubernetes-native deployments can reach full data sovereignty without losing performance, with CommandCore on-premises.',
     title: 'AKS Workshop Global: Sovereign AI for Kubernetes-Native Enterprises',
     excerpt: 'Arinox AI joined global CIOs and cloud architects at the AKS Workshop Global to demonstrate how Kubernetes-native deployments can achieve full data sovereignty without giving up performance, with CommandCore™ as the on-premises AI layer.',
     image: img('aks-workshop'),
@@ -30,6 +32,8 @@ export const blogPosts = [
   {
     _id: 'ansr-tech-workshop-agentic-ai-gcc',
     slug: 'ansr-tech-workshop-agentic-ai-gcc',
+    seoTitle: 'ANSR Workshop: Agentic AI for GCC Operations',
+    seoDescription: 'At the ANSR Tech Workshop, Arinox explored how agentic AI is changing Global Capability Centres, from cost arbitrage hubs to autonomous intelligence factories.',
     title: 'ANSR Tech Workshop: Agentic AI Meets Global Capability Centre Operations',
     excerpt: 'At the ANSR Tech Workshop in July, Arinox AI explored how agentic AI is changing the role of Global Capability Centres: from cost arbitrage hubs to autonomous intelligence factories.',
     image: img('ansr-workshop'),
@@ -46,6 +50,8 @@ export const blogPosts = [
   {
     _id: 'nvidia-workshop-h100-enterprise-ai',
     slug: 'nvidia-workshop-h100-enterprise-ai',
+    seoTitle: 'NVIDIA Workshop: H100 for Sovereign AI',
+    seoDescription: 'Arinox and NVIDIA on how CommandCore runs real-time, on-premises AI inference on H100 GPU clusters: hyperscaler performance without hyperscaler dependency.',
     title: 'NVIDIA Workshop: Unlocking H100 Performance for Enterprise Sovereign AI',
     excerpt: 'Arinox AI partnered with NVIDIA to show how CommandCore runs real-time, on-premises AI inference on H100 GPU clusters: hyperscaler performance without hyperscaler dependency.',
     image: img('nvidia-workshop'),
@@ -61,6 +67,8 @@ export const blogPosts = [
   {
     _id: 'hitachi-shori-2026-industrial-ai',
     slug: 'hitachi-shori-2026-industrial-ai',
+    seoTitle: 'Hitachi Shori 2026: Industrial Sovereign AI',
+    seoDescription: 'Arinox at Hitachi Shori 2026: how sovereign AI and agentic automation are changing manufacturing, supply chain and operational technology.',
     title: 'Hitachi Shori 2026: Industrial Intelligence at the Sovereign Edge',
     excerpt: 'Arinox AI was featured at Hitachi Shori 2026, a gathering of industrial leaders, to present how sovereign AI and agentic automation are changing manufacturing, supply chain, and operational technology.',
     image: img('hitachi-shori'),
@@ -77,6 +85,8 @@ export const blogPosts = [
   {
     _id: 'nvidia-inception-ai-summit-2025',
     slug: 'nvidia-inception-ai-summit-2025',
+    seoTitle: 'NVIDIA Inception AI Summit: Sovereign AI',
+    seoDescription: 'At the NVIDIA Inception AI Summit, Arinox showed how CommandCore brings frontier AI to India\'s most security-sensitive environments, alongside defence leadership.',
     title: 'NVIDIA Inception AI Summit: Arinox Showcases Sovereign AI to Indian Defence & Enterprises',
     excerpt: 'At the NVIDIA Inception AI Summit, Arinox AI stood alongside India\'s defence leadership and enterprise innovators to show how CommandCore brings frontier AI to the country\'s most security-sensitive environments.',
     image: img('ai-summit'),
@@ -93,6 +103,8 @@ export const blogPosts = [
   {
     _id: 'langoor-arinox-sovereign-ai-launch',
     slug: 'langoor-arinox-sovereign-ai-launch',
+    seoTitle: 'Langoor and Arinox Launch Sovereign AI Platform',
+    seoDescription: 'Langoor and Arinox announced a joint sovereign AI platform for marketing intelligence: campaign strategy to on-premises AI execution, with no token leaving the enterprise.',
     title: 'Langoor & Arinox Launch Sovereign AI: Marketing Transforms Into Autonomous Execution',
     excerpt: 'On AIM\'s Front Page, Langoor and Arinox AI announced the joint launch of a sovereign AI platform built for marketing intelligence. It turns campaign strategy into autonomous, on-premises AI execution, with no token leaving the enterprise.',
     image: img('sovereign-launch'),
@@ -109,6 +121,8 @@ export const blogPosts = [
   {
     _id: 'hitachi-systems-india-partnership',
     slug: 'hitachi-systems-india-partnership',
+    seoTitle: 'Hitachi Systems India Partnership',
+    seoDescription: 'Arinox formalised a partnership with Hitachi Systems India to extend CommandCore sovereign AI deployments into manufacturing, logistics and government.',
     title: 'Hitachi Systems India: Expanding the Sovereign AI SI Network',
     excerpt: 'Arinox AI formalised a partnership with Hitachi Systems India, extending CommandCore™ sovereign AI deployments into manufacturing, logistics, and government enterprise sectors through one of India\'s most trusted system integration networks.',
     image: img('hitachi-systems'),
@@ -125,6 +139,8 @@ export const blogPosts = [
   {
     _id: 'government-engagement-sovereign-ai-india',
     slug: 'government-engagement-sovereign-ai-india',
+    seoTitle: 'Sovereign AI Briefing for India\'s Public Sector',
+    seoDescription: 'Arinox briefed officials from India\'s central and state agencies on CommandCore as a sovereign AI platform: data localisation, on-premises deployment, agent governance.',
     title: 'Government Engagement: Sovereign AI Briefing for India\'s Public Sector',
     excerpt: 'Arinox AI engaged senior officials from India\'s central and state government agencies to present CommandCore™ as a sovereign AI platform for public sector digital transformation, with full data localisation, on-premises deployment, and compliance-ready agent governance.',
     image: img('indian-gov'),
@@ -140,6 +156,8 @@ export const blogPosts = [
   {
     _id: 'bharat-digital-summit-bdia',
     slug: 'bharat-digital-summit-bdia',
+    seoTitle: 'Arinox at the Bharat Digital Summit (BDIA)',
+    seoDescription: 'Arinox at the Bharat Digital Summit, BDIA\'s Foundation Forum: contributing to the roadmap for India\'s sovereign digital infrastructure and AI-first public services.',
     title: 'Bharat Digital Summit: Arinox at BDIA\'s Foundation Forum for India\'s Digital Future',
     excerpt: 'Arinox AI joined India\'s leading technologists, policymakers, and enterprise leaders at the Bharat Digital Summit (BDIA\'s Foundation Forum), contributing to the roadmap for India\'s sovereign digital infrastructure and AI-first public services.',
     image: img('bharat-digital'),
@@ -156,6 +174,7 @@ export const blogPosts = [
   {
     _id: 'beyond-offshoring-ai-shoring',
     slug: 'beyond-offshoring-ai-shoring',
+    seoTitle: 'Beyond Offshoring: Macroeconomics of AI-Shoring',
     title: 'Beyond Offshoring: The Macroeconomics of AI-Shoring',
     excerpt: 'Why CFOs will reclassify cloud savings as growth CAPEX, and how the 30-30-30 loop turns theory into cashflow in 90 days.',
     image: AI_FINANCE_IMG,
@@ -171,6 +190,7 @@ export const blogPosts = [
   {
     _id: 'edge-to-core-ai',
     slug: 'edge-to-core-ai',
+    seoTitle: 'Edge-to-Core AI: On-Prem HPC as a Profit Center',
     title: 'Edge-to-Core AI: Turning On-Prem HPC Into a Profit Center',
     excerpt: 'Inside a Tier-1 bank that flipped its dormant DGX cluster into an agent farm and paid off hardware amortisation two quarters early.',
     image: SERVER_ROOM_IMG,
@@ -186,8 +206,9 @@ export const blogPosts = [
   {
     _id: 'bpo-to-autonomous-ops',
     slug: 'bpo-to-autonomous-ops',
+    seoTitle: 'From BPO to Autonomous Ops: The Agent Factory',
     title: 'From BPO to Autonomous Ops: Building an Agent Factory',
-    excerpt: 'A step-by-step walkthrough of how Coforge cut 40% ticket resolution time by roboshoring processes back to on-prem KOGO agents.',
+    excerpt: 'A step-by-step walkthrough of how Coforge cut Tier 2 ticket resolution time by 40% by roboshoring processes back to on-prem KOGO agents.',
     image: FACTORY_AUTO_IMG,
     author: { name: 'Nikhil Arora', role: 'SVP AI & Automation, Coforge' },
     category: 'Case Study', domain: 'Technology', publishedAt: '2025-04-10', readTime: 8,

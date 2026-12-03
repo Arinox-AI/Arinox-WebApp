@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { m as motion, useReducedMotion } from 'framer-motion';
 
 /* Gentle reveal-on-scroll: fade + small translate, ~280ms, fires once.
  * Honours prefers-reduced-motion (renders statically instead). */

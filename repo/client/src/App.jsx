@@ -1,6 +1,6 @@
 import { useEffect, Suspense, lazy } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m as motion, LazyMotion, domAnimation } from 'framer-motion';
 import { Analytics } from '@vercel/analytics/react';
 import { Nav } from './components/site/Nav';
 import { HalftoneBackground } from './components/site/HalftoneBackground';
@@ -90,7 +90,7 @@ const AppInner = () => {
   const location = useLocation();
   useEffect(() => { markPainted(); }, []);
   return (
-    <>
+    <LazyMotion features={domAnimation} strict>
       <ScrollReset />
       <ScrollProgress />
       <Nav />
@@ -137,7 +137,7 @@ const AppInner = () => {
       <Footer />
       <CookieBanner />
       <Analytics route={location.pathname} path={location.pathname} />
-    </>
+    </LazyMotion>
   );
 };
 

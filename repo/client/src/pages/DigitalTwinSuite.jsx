@@ -18,12 +18,12 @@ import { digitalTwinSuite } from '../data/digitalTwinSuite';
    hairline rules, square corners, no card grids. */
 
 /* One description for the meta tags and the page's Service/VideoObject schema. */
-const PAGE_DESCRIPTION = "Arinox Digital Twin++ is a sovereign, AI-native digital twin for critical sites: one live picture that predicts what happens next and acts on it with a human approving every step, air-gapped on hardware you own. Built for airports, defence bases, ports, rail, power and secure campuses. Request the brief by email.";
+const PAGE_DESCRIPTION = "Sovereign, AI-native digital twin for critical sites: one live picture that predicts what happens next, human-approved at every step. Air-gapped, on your hardware.";
 
 const DigitalTwinSuite = () => (
   <>
     <SEO
-      title="Digital Twin++ | The sovereign AI digital twin for government and defence | Arinox AI"
+      title="Digital Twin++: Sovereign AI Digital Twin | Arinox AI"
       description={PAGE_DESCRIPTION}
       canonical="https://www.arinox.ai/industries/digital-twin"
       breadcrumbs={[{ name: 'Products', url: 'https://www.arinox.ai/industries' }]}

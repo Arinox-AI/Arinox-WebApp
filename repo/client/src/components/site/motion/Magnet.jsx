@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
+import { m as motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 
 /* Magnet — the element is gently pulled toward the cursor.
    Technique: ReactBits "Magnet" (MIT), kept on framer-motion only.

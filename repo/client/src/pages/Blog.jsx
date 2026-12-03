@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { ArrowUpRight } from 'lucide-react';
 import SEO from '../components/ui/SEO';
+import { imageSize } from '../lib/imageSize';
 import { Label } from '../components/site/Layout';
 import { HalftoneBackground } from '../components/site/HalftoneBackground';
 import { CtaBand } from '../components/site/Shell';
@@ -99,6 +100,7 @@ const Blog = () => {
                       <img
                         src={post.image ?? post.coverImage}
                         alt={post.title}
+                        {...imageSize(post.image ?? post.coverImage)}
                         loading="lazy"
                         style={post.imagePosition ? { objectPosition: post.imagePosition } : undefined}
                         className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"

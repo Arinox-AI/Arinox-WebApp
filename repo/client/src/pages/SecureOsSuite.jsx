@@ -18,12 +18,12 @@ import Illustration from '../components/site/Illustration';
    hairline rules, square corners, no card grids. */
 
 /* One description for the meta tags and the page's Service/VideoObject schema. */
-const PAGE_DESCRIPTION = "Secure OS is one AI-native control plane for security operations: autonomous attack and defense agents on the standard pentest toolkit, honeypot intelligence, real-time data-loss prevention on local models and compliance monitoring in seconds. Request the deck by email.";
+const PAGE_DESCRIPTION = "Secure OS: one AI-native control plane for security operations, with attack and defense agents, honeypot intelligence and local-model DLP.";
 
 const SecureOsSuite = () => (
   <>
     <SEO
-      title="Secure OS | The AI way to run security operations | Arinox AI"
+      title="Secure OS: AI for Security Operations | Arinox AI"
       description={PAGE_DESCRIPTION}
       canonical="https://www.arinox.ai/industries/secure"
       breadcrumbs={[{ name: 'Products', url: 'https://www.arinox.ai/industries' }]}

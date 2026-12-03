@@ -68,6 +68,7 @@ const BLOG_POSTS = [
 
 /* Old paths that moved: permanent redirects (Vercel routes mirror this list). */
 const LEGACY_REDIRECTS = {
+  '/index.html': '/',
   '/solutions': '/commandcore',
   '/about': '/',
   '/company': '/',

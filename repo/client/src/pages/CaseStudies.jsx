@@ -135,7 +135,7 @@ const CaseStudies = () => {
         </div>
         <div className="relative mx-auto max-w-[68.5rem]">
           <Label>Solutions</Label>
-          <h1 className="mt-5 max-w-3xl font-display text-[40px] leading-[1.06] tracking-[-0.025em] md:text-[62px]">
+          <h1 className="mt-5 max-w-4xl font-display text-[40px] leading-[1.06] tracking-[-0.025em] md:text-[62px]">
             Deployed inside the <span className="italic text-ember">perimeter.</span>
           </h1>
           <p className="mt-6 max-w-[600px] text-lg leading-relaxed text-ink-soft">

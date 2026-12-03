@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { m as motion, useReducedMotion } from 'framer-motion';
 
 /* SplitText — headline words rise in, one by one, when scrolled into view.
    Technique: ReactBits "Split Text" (MIT), kept on framer-motion only.

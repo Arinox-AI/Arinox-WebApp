@@ -14,12 +14,15 @@ const IMG = {
   hero: 'object-center',
 };
 
+import { imageSize } from '../../lib/imageSize';
+
 export default function Illustration({ src, alt = '', variant = 'column', className = '', imgClassName = '', eager = false }) {
   return (
     <div className={`flex items-center ${BOX[variant]} ${variant === 'hero' ? 'justify-center' : ''} ${className}`.trim()}>
       <img
         src={src}
         alt={alt}
+        {...imageSize(src)}
         loading={eager ? 'eager' : 'lazy'}
         className={`h-full w-auto max-w-full object-contain ${IMG[variant]} ${imgClassName}`.trim()}
       />
