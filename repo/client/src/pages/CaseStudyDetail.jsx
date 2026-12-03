@@ -40,6 +40,15 @@ const CaseStudyDetail = () => {
   const { sectorLabel, regHook, useCase: c } = entry;
   const { metrics = [], architecture = [], capabilities } = c;
 
+  /* Related cases: same sector first, then the next cases in the index (wrapping),
+     so the list is stable at build time. Titles and outcomes come from the data map. */
+  const at = caseIndex.indexOf(entry);
+  const rotated = [...caseIndex.slice(at + 1), ...caseIndex.slice(0, at)];
+  const related = [
+    ...rotated.filter((e) => e.sectorId === entry.sectorId),
+    ...rotated.filter((e) => e.sectorId !== entry.sectorId),
+  ].slice(0, 4);
+
   return (
     <>
       <SEO
@@ -170,6 +179,29 @@ const CaseStudyDetail = () => {
               {c.proofNote && (
                 <p className="font-mono text-[11.5px] leading-relaxed tracking-[0.02em] text-ink-faint">{c.proofNote}</p>
               )}
+            </div>
+          )}
+
+          {/* Related cases: hairline list, same pattern as the capability lists */}
+          {related.length > 0 && (
+            <div className="mt-10 border-t border-ink/80 pt-5">
+              <h2 className="eyebrow text-ink-faint">More case studies</h2>
+              <ul className="mt-3">
+                {related.map((r) => (
+                  <li key={r.slug} className="border-b border-line py-4">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-faint">{r.sectorLabel}</p>
+                    <Link
+                      to={`/case-studies/${r.slug}`}
+                      className="mt-1 block font-display text-[19px] leading-snug tracking-[-0.01em] transition-colors hover:text-ember-deep"
+                    >
+                      {r.useCase.title}
+                    </Link>
+                    {r.useCase.outcome && (
+                      <p className="mt-1.5 max-w-2xl text-[14px] leading-relaxed text-ink-soft">{r.useCase.outcome}</p>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
 
