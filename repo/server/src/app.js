@@ -78,6 +78,11 @@ const { STATIC_PAGES, CASE_STUDY_SLUGS, CASE_STUDIES_LASTMOD, BLOG_POSTS, LEGACY
 
 // Moved pages answer with a permanent redirect (vercel.json mirrors this).
 app.get(Object.keys(LEGACY_REDIRECTS), (req, res) => res.redirect(308, LEGACY_REDIRECTS[req.path]));
+// /contact is not a page: 308 to /get-started with the query rewritten.
+const { contactRedirectTarget } = require('./utils/contactRedirect');
+app.get('/contact', (req, res) => {
+  res.redirect(308, contactRedirectTarget(req.originalUrl.slice(req.path.length)));
+});
 // One URL per page: /pricing/ -> /pricing (query string kept).
 app.get(/^\/(?!api\/).+\/$/, (req, res) => {
   const qs = req.originalUrl.slice(req.path.length);
@@ -153,13 +158,6 @@ if (process.env.NODE_ENV === 'production') {
       }
     },
   }));
-
-  // /contact is a client-side redirect (it keeps and rewrites the query
-  // string), so it gets the bare SPA shell.
-  app.get('/contact', (req, res) => {
-    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-    res.sendFile(path.join(clientBuild, 'shell.html'));
-  });
 
   app.get('*', (req, res, next) => {
     // API paths are never the SPA - let them fall through to the JSON 404

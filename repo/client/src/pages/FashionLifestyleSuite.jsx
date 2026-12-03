@@ -42,7 +42,7 @@ const SECTOR_ICONS = {
 };
 
 /* One description for the meta tags and the page's Service/VideoObject schema. */
-const PAGE_DESCRIPTION = "Fashion & Lifestyle OS is one AI-native control plane for apparel, footwear, accessories, home goods, lifestyle products and workwear: every signal in, every decision out, in a loop. Request the deck by email.";
+const PAGE_DESCRIPTION = "Fashion & Lifestyle OS: one AI-native control plane for apparel, footwear, accessories, home goods and workwear. Every signal in, every decision out.";
 
 const FashionLifestyleSuite = () => (
   <>

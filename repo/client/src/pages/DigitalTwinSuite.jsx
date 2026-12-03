@@ -18,7 +18,7 @@ import { digitalTwinSuite } from '../data/digitalTwinSuite';
    hairline rules, square corners, no card grids. */
 
 /* One description for the meta tags and the page's Service/VideoObject schema. */
-const PAGE_DESCRIPTION = "Sovereign, AI-native digital twin for critical sites: one live picture that predicts what happens next, human-approved at every step. Air-gapped, on your hardware.";
+const PAGE_DESCRIPTION = "Sovereign, AI-native digital twin for critical sites: one live picture that predicts what happens next, human-approved at every step. Air-gapped.";
 
 const DigitalTwinSuite = () => (
   <>

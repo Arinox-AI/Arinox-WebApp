@@ -125,7 +125,7 @@
     },
     {
       "src": "^/contact$",
-      "dest": "/shell.html"
+      "dest": "/api/index.js"
     },
     {
       "handle": "filesystem"

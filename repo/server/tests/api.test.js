@@ -34,6 +34,16 @@ describe('SEO endpoints', () => {
     expect(res.text).toContain('/terms');
   });
 
+  it('GET /contact 308-redirects to /get-started and keeps the query', async () => {
+    const bare = await request(app).get('/contact');
+    expect(bare.status).toBe(308);
+    expect(bare.headers.location).toBe('/get-started?start=book');
+    const tab = await request(app).get('/contact?tab=message&utm_source=email');
+    expect(tab.headers.location).toBe('/get-started?utm_source=email&start=message');
+    const deck = await request(app).get('/contact?intent=deck&asset=secure-os');
+    expect(deck.headers.location).toBe('/get-started?intent=deck&asset=secure-os');
+  });
+
   it('GET /robots.txt points at the canonical sitemap', async () => {
     const res = await request(app).get('/robots.txt');
     expect(res.status).toBe(200);
