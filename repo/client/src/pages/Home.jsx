@@ -66,7 +66,7 @@ const Home = () => {
     <>
       <SEO
         title="Arinox AI | AI Transformation, Implemented End-to-End"
-        description="Private AI implemented end-to-end: CommandCore appliance or your own infrastructure, orchestrated by KOGO, with zero data egress. Built in India."
+        description="Private AI implemented end to end with CommandCore and KOGO OS, air-gapped or in your cloud. Your data stays under your control wherever it runs."
         canonical="https://www.arinox.ai/"
       />
 
@@ -106,7 +106,7 @@ const Home = () => {
               </Magnet>
             </div>
             <p className="num mt-6 font-mono text-[11.5px] uppercase tracking-[0.08em] text-ink-faint">
-              Free first call · the roadmap is yours · zero egress
+              Free first call · the roadmap is yours · your data stays under your control
             </p>
           </div>
 
@@ -184,7 +184,7 @@ const Home = () => {
           {proofCases.map((c) => (
             <div key={c.slug} className="relative flex flex-col pt-6">
               <DrawRule />
-              <Illustration src={c.image} className="mb-6" />
+              <Illustration src={c.image} alt={`Illustration: ${c.title}`} className="mb-6" />
               <CountUp value={c.value} className="num block font-display text-[48px] leading-none tracking-[-0.03em] text-ink" />
               <p className="mt-3 font-mono text-[11.5px] uppercase tracking-[0.1em] text-ink-faint">{c.metric}</p>
               <h3 className="mt-6 font-display text-[22px] leading-tight tracking-[-0.01em]">{c.title}</h3>
@@ -215,7 +215,7 @@ const Home = () => {
           {home.method.steps.map((m) => (
             <div key={m.n} className="border-t border-ink/80 pt-7">
               <p className="num font-display text-[48px] leading-none tracking-[-0.03em] text-ink">{m.n}</p>
-              <Illustration src={m.image} className="mt-7" />
+              <Illustration src={m.image} alt={`Illustration: ${m.t} step of the Arinox method`} className="mt-7" />
               <h3 className="mt-6 font-display text-[24px] tracking-[-0.01em]">{m.t}</h3>
               <p className="mt-3 text-[15.5px] leading-relaxed text-ink-soft">{m.d}</p>
               <p className="mt-6 font-mono text-[11.5px] uppercase tracking-[0.1em] text-ink-faint">{m.tag}</p>
@@ -288,7 +288,7 @@ const Home = () => {
         <div className="mt-12 grid gap-x-12 gap-y-12 md:grid-cols-3">
           {deployOptions.map((d) => (
             <div key={d.t} className="border-t border-ink/80 pt-7">
-              <Illustration src={d.image} />
+              <Illustration src={d.image} alt={`Illustration: ${d.t} deployment option`} />
               <div className="mt-6 flex items-center justify-between gap-4">
                 <h3 className="font-display text-[22px] tracking-[-0.01em]">{d.t}</h3>
                 {d.sovereign && (
@@ -322,7 +322,7 @@ const Home = () => {
         <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {powerUseCases.map((s) => (
             <div key={s.sector} className="border-t border-ink/80 pt-7">
-              <Illustration src={s.image} />
+              <Illustration src={s.image} alt={`Illustration: ${s.sector} use cases`} />
               <p className="eyebrow mt-5 text-ember-deep">{s.sector}</p>
               <ul className="mt-3 space-y-2">
                 {s.items.map((it) => (

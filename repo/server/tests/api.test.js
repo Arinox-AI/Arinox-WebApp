@@ -143,6 +143,10 @@ describe('sitemap quality', () => {
     expect(BLOG_POSTS.map((p) => `/blog/${p.slug}`)).toEqual(BLOG_ROUTES);
     // A post's sitemap date is its publish date.
     expect(BLOG_POSTS.map((p) => p.lastmod)).toEqual(blogPosts.map((p) => p.publishedAt));
+    // The RSS feed reads title/excerpt from the server list: keep it in step.
+    expect(BLOG_POSTS.map((p) => [p.title, p.excerpt])).toEqual(blogPosts.map((p) => [p.title, p.excerpt]));
+    const rss = await request(app).get('/rss.xml');
+    expect(rss.text.match(/<item>/g)?.length).toBe(BLOG_POSTS.length);
     const res = await request(app).get('/sitemap.xml');
     for (const route of [...STATIC_ROUTES, ...CASE_STUDY_ROUTES, ...BLOG_ROUTES]) {
       const loc = route === '/' ? 'https://www.arinox.ai/' : `https://www.arinox.ai${route}`;

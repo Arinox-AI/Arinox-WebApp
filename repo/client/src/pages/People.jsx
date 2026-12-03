@@ -40,6 +40,19 @@ function PersonGroup({ label, list }) {
   )
 }
 
+/* Person schema from the team/advisor data maps. Leadership work for Arinox;
+   advisors are linked by `memberOf` only, since they are not employees. */
+const personNode = (p, employee) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: p.name,
+  jobTitle: p.role,
+  description: p.bio,
+  image: `https://www.arinox.ai${p.photo}`,
+  url: 'https://www.arinox.ai/people',
+  [employee ? 'worksFor' : 'memberOf']: { '@id': 'https://www.arinox.ai/#organization' },
+})
+
 const [lead, ...rest] = gallery
 
 /* The essay grid after the lead: an odd count (7) would leave one orphan
@@ -62,6 +75,7 @@ const People = () => (
       title="People | Leadership & Advisors | Arinox AI"
       description="Meet the leadership team and advisors behind Arinox AI, the Bengaluru-based AI transformation company building private, sovereign AI."
       canonical="https://www.arinox.ai/people"
+      jsonLd={[...team.map((p) => personNode(p, true)), ...advisors.map((p) => personNode(p, false))]}
     />
 
     <section className="relative overflow-hidden px-7 pb-10 pt-20 md:pt-28">

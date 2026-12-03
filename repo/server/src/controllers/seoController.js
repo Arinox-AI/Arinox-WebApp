@@ -9,7 +9,7 @@ const { getShell, getNotFoundPage, injectMeta, minimalShell, esc, seoOrigin, rea
 const { CASE_STUDY_SLUGS, BLOG_POSTS } = require('../data/sitemap');
 
 const BLOG_DESC = 'Field notes from the AI transformation frontier. Strategy, case studies, technology insights, and research from the Arinox AI team.';
-const SITE_DESC = 'Arinox is an AI transformation company. We help enterprises implement private AI on their own infrastructure through CommandCore and the KOGO agentic layer. Built in India.';
+const SITE_DESC = 'Arinox is an AI transformation company. We implement private AI end to end through CommandCore and KOGO OS, on your own infrastructure or cloud, so your data stays under your control wherever it runs. Built in India.';
 
 const withTimeout = async (q, ms = 2500) => {
   const sleep = new Promise((resolve) => setTimeout(() => resolve('__timeout__'), ms));
@@ -132,12 +132,14 @@ const blogSlug = async (req, res, next) => {
   } catch (err) { next(err); }
 };
 
-/* GET /rss.xml — feed of Supabase-published posts; valid (empty) channel
-   when the DB is unavailable. */
+/* GET /rss.xml — local posts (client/src/data/blogPosts.js, mirrored in
+   data/sitemap.js) merged with Supabase-published posts, newest first. The
+   local posts keep the feed populated when the DB is unavailable. */
 const blogRss = async (req, res, next) => {
   try {
     const base = seoOrigin();
     let items = [];
+    let dbItems = [];
     if (supabase) {
       const q = supabase
         .from('BlogPosts')
@@ -146,8 +148,13 @@ const blogRss = async (req, res, next) => {
         .order('publishedAt', { ascending: false })
         .limit(50);
       const result = await withTimeout(q);
-      if (result && !result.error) items = result.data || [];
+      if (result && !result.error) dbItems = result.data || [];
     }
+    const localSlugs = new Set(BLOG_POSTS.map((p) => p.slug));
+    items = [
+      ...BLOG_POSTS.map((p) => ({ title: p.title, slug: p.slug, excerpt: p.excerpt, publishedAt: p.lastmod })),
+      ...dbItems.filter((p) => !localSlugs.has(p.slug)),
+    ].sort((a, b) => new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0));
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>

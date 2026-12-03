@@ -64,7 +64,7 @@ export function Footer() {
     <footer className="relative overflow-hidden border-t border-line bg-paper">
       <img
         src="/images/brand/arinox-a-orange-sm.webp"
-        alt=""
+        alt="Arinox logo mark"
         width="320"
         height="316"
         loading="lazy"

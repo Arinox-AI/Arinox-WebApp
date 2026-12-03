@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Fragment } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { m as motion } from 'framer-motion';
 import axios from 'axios';
@@ -157,7 +157,25 @@ const BlogPost = () => {
                 <p className="text-[14.5px] leading-relaxed text-ink-soft">{para.replace(/^Do your own research:\s*/i, '')}</p>
               </div>
             ) : (
-              <p key={i} className="text-[16.5px] leading-[1.75] text-ink-soft">{para}</p>
+              <Fragment key={i}>
+                <p className="text-[16.5px] leading-[1.75] text-ink-soft">{para}</p>
+                {post.inlineImage && post.inlineImage.after === i && (
+                  <figure className="my-8">
+                    <img
+                      src={post.inlineImage.src}
+                      alt={post.inlineImage.alt}
+                      {...imageSize(post.inlineImage.src)}
+                      loading="lazy"
+                      className="w-full border border-line"
+                    />
+                    {post.inlineImage.caption && (
+                      <figcaption className="mt-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint">
+                        {post.inlineImage.caption}
+                      </figcaption>
+                    )}
+                  </figure>
+                )}
+              </Fragment>
             )
           ))}
         </motion.div>

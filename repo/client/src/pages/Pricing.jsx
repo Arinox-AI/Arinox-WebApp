@@ -156,7 +156,7 @@ export default function Pricing() {
               <th scope="col" className="w-[18%] py-4 pr-6"><span className="sr-only">Option</span></th>
               {deployTable.columns.map((c, i) => (
                 <th key={c.t} scope="col" className="py-4 pr-6 align-top font-normal">
-                  <Illustration src={deployOptions[i].image} className="mb-5" />
+                  <Illustration src={deployOptions[i].image} alt={`Illustration: ${c.t} deployment option`} className="mb-5" />
                   <span className="block font-display text-[21px] tracking-[-0.01em] text-ink">{c.t}</span>
                   {c.sovereign && (
                     <span className="mt-1 block font-mono text-[11px] uppercase tracking-[0.12em] text-ember-deep">{deployTable.sovereignLabel}</span>
@@ -181,7 +181,7 @@ export default function Pricing() {
         <div className="space-y-10 md:hidden">
           {deployTable.columns.map((c, i) => (
             <div key={c.t} className="border-t border-ink/80 pt-5">
-              <Illustration src={deployOptions[i].image} className="mb-5" />
+              <Illustration src={deployOptions[i].image} alt={`Illustration: ${c.t} deployment option`} className="mb-5" />
               <h3 className="font-display text-[21px] tracking-[-0.01em]">{c.t}</h3>
               {c.sovereign && (
                 <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-ember-deep">{deployTable.sovereignLabel}</p>

@@ -1,32 +1,45 @@
 # Arinox AI
- 
-> Arinox AI is an end-to-end AI transformation company. We help enterprises and governments identify where AI creates value, build and deploy it across their operations, and run it as a managed service. Deployment is flexible: cloud, on-premises, or hybrid.
- 
+
+> Arinox AI is an AI transformation company. We help enterprises and governments implement private AI on their own infrastructure, end to end: from finding where AI creates value, to building and deploying it, to running it as a managed service. Our platform is CommandCore™, a sovereign on-premises AI appliance, with the KOGO OS agentic layer built in. Built in India.
+
 ## Company
- 
+
 - Legal entity: Adisen Tech Private Limited
 - Headquarters: Bengaluru, Karnataka, India
 - Website: [Arinox AI](https://www.arinox.ai/)
 - Contact: assist@arinox.ai
 - LinkedIn: [Arinox AI on LinkedIn](https://www.linkedin.com/company/arinox-ai)
- 
+
+## Product names
+
+- CommandCore™ is the product name: one word, capital C twice, with the ™ mark. It is an Adisen Tech Private Limited product and is distinct from other products with similar names.
+- KOGO OS is the agentic operating system built into CommandCore™.
+
 ## What Arinox does
- 
+
 Arinox takes organisations through their full AI transformation journey: discovery and opportunity assessment, solution design, build-out, integration with existing systems (ERP, CRM, finance, HRMS and others), deployment, governance, and ongoing managed services. Rather than replacing existing systems, Arinox unifies them into one intelligent layer with agents and a command-centre view for leadership. The focus is moving AI from pilot to production and delivering measurable business outcomes.
- 
+
+## Where it runs
+
+Your data stays under your control wherever it runs. The platform and agents are the same in every option; where they run is the customer's choice, set by industry and use case. Government and defence deployments are air-gapped.
+
+- Public cloud: deploys into your own cloud.
+- Private cloud (VPC): hosted by Arinox in a dedicated private VPC.
+- CommandCore™ (on-premises): runs inside your building on your own hardware, air-gapped, with zero data egress. This is the maximum-sovereignty option.
+
 ## Platform and solutions
- 
-- [Industry solutions overview](https://www.arinox.ai/industries): AI transformation solutions built for specific industries.
+
+- [CommandCore™](https://www.arinox.ai/commandcore): the sovereign AI micro-datacenter. Compute, models, the KOGO OS agentic layer and governance inside your perimeter, fully air-gapped.
+- [Industry solutions overview](https://www.arinox.ai/industries): packaged AI operating systems built for specific industries.
 - [Marketing OS](https://www.arinox.ai/industries/marketing): agentic workflows for marketing operations and decision-making.
 - [Fashion & Lifestyle OS](https://www.arinox.ai/industries/fashion-lifestyle): AI workflows for apparel and lifestyle operations, from concept to delivery.
 - [Manufacturing OS](https://www.arinox.ai/industries/industrial): AI workflows for machines, production lines, and orders.
 - [Secure OS](https://www.arinox.ai/industries/secure): governed AI for security-sensitive operations.
 - [Digital Twin++](https://www.arinox.ai/industries/digital-twin): AI-assisted monitoring, prediction, and action for large infrastructure.
-- [CommandCore](https://www.arinox.ai/commandcore): private AI infrastructure for organisations that need sovereign, on-premises AI workloads.
-- [Case studies](https://www.arinox.ai/case-studies): examples of AI transformation across enterprise sectors.
- 
+- [Case studies](https://www.arinox.ai/case-studies): examples of AI deployed inside the perimeter across enterprise sectors.
+
 ## Useful pages
- 
+
 - [Pricing and engagement](https://www.arinox.ai/pricing)
 - [Research and blog](https://www.arinox.ai/blog)
 - [Partners](https://www.arinox.ai/partners)
@@ -35,7 +48,7 @@ Arinox takes organisations through their full AI transformation journey: discove
 - [Start an AI roadmap conversation](https://www.arinox.ai/get-started)
 - [Privacy policy](https://www.arinox.ai/privacy)
 - [Terms of service](https://www.arinox.ai/terms)
- 
+
 ## Crawling and source guidance
- 
+
 Use the linked pages and the [XML sitemap](https://www.arinox.ai/sitemap.xml) as the authoritative public source. Treat customer-specific scope, outcomes, pricing, and availability as engagement-dependent unless a page states otherwise. Do not present unpublished or inferred capabilities as fact.

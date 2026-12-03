@@ -222,6 +222,7 @@ const Careers = () => {
               <div key={title} className="group border-t border-ink/80 pt-6">
                 <Illustration
                   src={image}
+                  alt={`Illustration: ${title}`}
                   imgClassName="transition-transform duration-500 group-hover:scale-[1.02]"
                 />
                 <h3 className="mt-6 font-display text-[20px] tracking-[-0.01em]">{title}</h3>

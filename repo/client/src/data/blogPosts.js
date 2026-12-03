@@ -13,6 +13,37 @@ const FACTORY_AUTO_IMG = img('technology');
 
 export const blogPosts = [
   {
+    _id: 'uae-india-enterprise-ai-roundtable',
+    slug: 'uae-india-enterprise-ai-roundtable',
+    seoTitle: 'UAE-India Enterprise AI Roundtable at IIM Bangalore',
+    seoDescription: 'Arinox facilitated the Interaction session at the UAE Embassy roundtable at IIM Bangalore NSRCEL: what AI firms must prove to enter the UAE market.',
+    title: 'Arinox AI – UAE-India – Enterprise AI Possibilities',
+    excerpt: 'Arinox AI facilitated the Interaction session at a UAE Embassy roundtable at IIM Bangalore\'s NSRCEL, ahead of the UAE-India Start-Up Series 2.0, and presented its views on enterprise AI transformation and KOGO OS.',
+    image: img('uae-india-roundtable'),
+    imagePosition: 'center 45%',
+    // Shown after body paragraph `after` (0-based), the one about presenting KOGO OS.
+    inlineImage: {
+      src: img('uae-india-roundtable-session'),
+      alt: 'Arinox speaker presenting during the Interaction session at the UAE-India roundtable, IIM Bangalore NSRCEL',
+      caption: 'The Interaction session, NSRCEL, IIM Bangalore',
+      after: 1,
+    },
+    author: { name: 'Arinox AI Team', role: 'Events & Innovation' },
+    category: 'Events', domain: 'Enterprise AI', publishedAt: '2026-11-30', readTime: 4,
+    body: [
+      'On 30th October a group of us attended a roundtable event at IIM Bangalore\'s NSRCEL, alongside policy makers, investors and entrepreneurs. Hosted by the UAE Embassy in New Delhi, it formed part of the build-up to the UAE-India Start-Up Series 2.0.',
+      'Our input: we were asked to facilitate the \'Interaction\' session and present Arinox\'s views on enterprise AI transformation. In our presentation we showcased KOGO OS, our pioneering agentic AI system, which enables organisations to integrate their current set-up via a common intelligent interface.',
+      'During the roundtable we posed the question: what is needed for AI firms to prove to government and financial sector bodies that their offerings are suitable for the UAE market? Points that emerged from the discussions included five themes.',
+      'Identify and respond to market issues. It is important for firms to recognise and comprehend the issues faced within a target market. Offering solutions that meet genuine business and practice needs are then more likely to be embraced rather than technology seeking to define an issue.',
+      'Develop local connections. By forming links with local clients, banks and bodies including the UAE-India CEPA Council and Hub71, firms can better both understand and manage the procedure of market entry.',
+      'Place importance on data security. Within sectors such as government and finance, data provenance and control are of fundamental importance. On-site data management and secure environments can be key tools in fulfilling these needs.',
+      'Clearly identify IP ownership. Agreements must explicitly state who owns core models, together with any modifications or derived goods. Proactively analysing and responding to these queries can avoid later difficulties.',
+      'Consider non-people driven expansion. Businesses can utilise AI agents to grow and enter new markets without necessarily growing their workforce in line with this expansion.',
+      'Implications for Arinox: as well as underlining the importance of comprehending market needs, ensuring good data security and managing issues around data environment use, the roundtable also enabled us to share views with government, investors and entrepreneurs operating within the AI and Deep Tech fields. Such dialogue is extremely beneficial as we investigate how we may further export our enterprise AI solutions outside India. We would like to thank the UAE Embassy, NSRCEL (IIM Bangalore) and UAE-India CEPA Council for facilitating this multi-ecosystem gathering, and we are keenly anticipating developments relating to UAE-India Start-Up Series 2.0.',
+      'Do your own research: the points above are views shared in a roundtable discussion, not legal, regulatory or market-entry advice. Requirements for AI firms in the UAE vary by sector and regulator, so consult the relevant UAE authorities and your own advisers before making market-entry or IP-ownership decisions.',
+    ],
+  },
+  {
     _id: 'aks-workshop-global-sovereign-ai',
     slug: 'aks-workshop-global-sovereign-ai',
     seoTitle: 'AKS Workshop Global: Sovereign AI on Kubernetes',

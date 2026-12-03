@@ -2,7 +2,7 @@ import { Helmet } from 'react-helmet-async';
 
 const SITE = 'https://www.arinox.ai';
 const ORG_ID = `${SITE}/#organization`;
-const ORG_DESCRIPTION = 'Arinox is an AI transformation company. We help enterprises implement private AI on their own infrastructure through CommandCore and the KOGO agentic layer. Built in India.';
+const ORG_DESCRIPTION = 'Arinox is an AI transformation company. We implement private AI end to end through CommandCore and KOGO OS, on your own infrastructure or cloud, so your data stays under your control wherever it runs. Built in India.';
 
 /* The one Organization node every page carries; page schema links to it by @id. */
 const organization = {

@@ -56,6 +56,19 @@ const CaseStudyDetail = () => {
         description={(c.outcome || c.problem || CASE_STUDIES_DESC).slice(0, 158)}
         canonical={`https://www.arinox.ai/case-studies/${entry.slug}`}
         breadcrumbs={[{ name: 'Case studies', url: 'https://www.arinox.ai/case-studies' }]}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          '@id': `https://www.arinox.ai/case-studies/${entry.slug}#article`,
+          mainEntityOfPage: `https://www.arinox.ai/case-studies/${entry.slug}`,
+          headline: `${c.title} Case Study`,
+          description: (c.outcome || c.problem || CASE_STUDIES_DESC).slice(0, 300),
+          about: sectorLabel,
+          articleSection: 'Case studies',
+          inLanguage: 'en',
+          author: { '@id': 'https://www.arinox.ai/#organization' },
+          publisher: { '@id': 'https://www.arinox.ai/#organization' },
+        }}
       />
 
       <section className="relative overflow-hidden border-b border-line px-7 pb-8 pt-16 md:pt-24">
