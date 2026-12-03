@@ -74,6 +74,19 @@ const { seoOrigin } = require('./utils/seoOrigin');
 // Digest-limbo routes (below) like /sitemap.xml stay non-HTML; these are the
 // HTML meta shells social crawlers parse for blog deep links.
 const seo = require('./controllers/seoController');
+const { STATIC_PAGES, CASE_STUDY_SLUGS, CASE_STUDIES_LASTMOD, LEGACY_REDIRECTS } = require('./data/sitemap');
+
+// Moved pages answer with a permanent redirect (vercel.json mirrors this).
+app.get(Object.keys(LEGACY_REDIRECTS), (req, res) => res.redirect(308, LEGACY_REDIRECTS[req.path]));
+// One URL per page: /pricing/ -> /pricing (query string kept).
+app.get(/^\/(?!api\/).+\/$/, (req, res) => {
+  const qs = req.originalUrl.slice(req.path.length);
+  res.redirect(308, req.path.replace(/\/+$/, '') + qs);
+});
+// Build-time prerendered pages (client/dist/<route>/index.html) come first;
+// the meta-shell handlers below cover anything without a prerendered file.
+app.get('*', seo.prerendered);
+
 app.get('/blog', seo.blogIndex);
 app.get('/blog/:slug', seo.blogSlug);
 app.get('/case-studies/:slug', seo.caseStudySlug);
@@ -92,17 +105,18 @@ app.get([
 // Sitemap XML (SEO) - static page URLs + published blog slugs (best effort).
 app.get('/sitemap.xml', async (req, res) => {
   const base = seoOrigin();
-  const lastmod = new Date().toISOString().split('T')[0];
-  const pages = ['', '/commandcore', '/case-studies', '/industries', '/industries/marketing', '/industries/fashion-lifestyle', '/industries/industrial', '/industries/secure', '/industries/digital-twin', '/partners', '/people', '/get-started', '/pricing', '/blog', '/careers', '/privacy', '/terms', '/cookies'];
   let blogSlugs = [];
   try {
     blogSlugs = await seo.publishedSlugs();
   } catch { blogSlugs = []; } // DB unavailable → static pages only
-  const url = (p, priority) => `  <url><loc>${base}${p}</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>${priority}</priority></url>`;
+  // lastmod = when the page content last changed (data/sitemap.js), never the
+  // request date. Blog posts carry none until the table exposes an update date.
+  const url = (p, lastmod) => `  <url><loc>${base}${p}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`;
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map((p) => url(p, p === '' ? '1.0' : '0.8')).join('\n')}
-${blogSlugs.map((s) => url(`/blog/${s}`, '0.6')).join('\n')}
+${STATIC_PAGES.map((p) => url(p.path, p.lastmod)).join('\n')}
+${CASE_STUDY_SLUGS.map((slug) => url(`/case-studies/${slug}`, CASE_STUDIES_LASTMOD)).join('\n')}
+${blogSlugs.map((slug) => url(`/blog/${slug}`)).join('\n')}
 </urlset>`;
   res.header('Content-Type', 'application/xml').send(xml);
 });
@@ -139,12 +153,20 @@ if (process.env.NODE_ENV === 'production') {
     },
   }));
 
+  // /contact is a client-side redirect (it keeps and rewrites the query
+  // string), so it gets the bare SPA shell.
+  app.get('/contact', (req, res) => {
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.sendFile(path.join(clientBuild, 'shell.html'));
+  });
+
   app.get('*', (req, res, next) => {
     // API paths are never the SPA - let them fall through to the JSON 404
-    // handler instead of serving index.html.
+    // handler instead of serving HTML.
     if (req.path.startsWith('/api/')) return next();
+    // Anything else is not a page: the prerendered NotFound with a real 404.
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-    res.sendFile(path.join(clientBuild, 'index.html'));
+    res.status(404).sendFile(path.join(clientBuild, '404.html'));
   });
   }
 }

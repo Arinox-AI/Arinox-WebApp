@@ -52,6 +52,8 @@ export const marketingSuite = {
   film: {
     youtubeId: 'xkBYmx67N9k',
     videoTitle: 'Marketing OS by Arinox',
+    uploadDate: '2026-11-30T02:18:19-08:00',
+    isoDuration: 'PT1M36S',
   },
   request: {
     label: 'The deck',

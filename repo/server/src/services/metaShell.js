@@ -31,10 +31,28 @@ const esc = (s) => String(s ?? '')
 
 let originShellCache = null; // { html, fetchedAt }
 
+// server/src/services -> ../../.. = repo/ -> repo/client/dist
+const CLIENT_DIST = path.join(__dirname, '..', '..', '..', 'client', 'dist');
+
+/* The bare SPA template. dist/index.html is the prerendered Home now, so the
+   build also writes the untouched template as dist/shell.html. */
 const localShell = () => {
-  // server/src/services -> ../../.. = repo/ -> repo/client/dist/index.html
   try {
-    return fs.readFileSync(path.join(__dirname, '..', '..', '..', 'client', 'dist', 'index.html'), 'utf8');
+    return fs.readFileSync(path.join(CLIENT_DIST, 'shell.html'), 'utf8');
+  } catch {
+    return null;
+  }
+};
+
+/* Prerendered page for a route, or null. Only plain route paths map to files
+   (no dots, so no traversal and no asset names). Tests point PRERENDER_DIR at
+   a fixture; under Vitest without it, lookups are off so suites stay hermetic. */
+const readPrerendered = (pathname) => {
+  const dir = process.env.PRERENDER_DIR || (process.env.VITEST ? null : CLIENT_DIST);
+  if (!dir || !/^\/[a-z0-9/-]*$/.test(pathname)) return null;
+  const parts = pathname.split('/').filter(Boolean);
+  try {
+    return fs.readFileSync(path.join(dir, ...parts, 'index.html'), 'utf8');
   } catch {
     return null;
   }
@@ -49,7 +67,7 @@ const originShell = async () => {
   try {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), SHELL_FETCH_TIMEOUT_MS);
-    const res = await fetch(`${origin.replace(/\/+$/, '')}/index.html`, { signal: ctrl.signal });
+    const res = await fetch(`${origin.replace(/\/+$/, '')}/shell.html`, { signal: ctrl.signal });
     clearTimeout(timer);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const html = await res.text();
@@ -75,7 +93,9 @@ const injectMeta = (html, meta) => {
 
   const put = (which, key, value) => {
     const rx = new RegExp(`<meta[^>]+(?:property|name)=["']${key}["'][^>]*>`, 'i');
-    if (rx.test(out)) out = out.replace(rx, `<meta ${which}="${key}" content="${esc(value)}" />`);
+    // data-rh keeps the tag Helmet-managed, so the client replaces it rather
+    // than adding a duplicate after hydration.
+    if (rx.test(out)) out = out.replace(rx, () => `<meta data-rh="true" ${which}="${key}" content="${esc(value)}" />`);
   };
 
   out = out.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(meta.title)}</title>`);
@@ -89,7 +109,7 @@ const injectMeta = (html, meta) => {
   put('name', 'twitter:image', meta.image);
   put('name', 'description', meta.description);
 
-  const canonical = `<link rel="canonical" href="${esc(meta.canonical)}" />`;
+  const canonical = `<link data-rh="true" rel="canonical" href="${esc(meta.canonical)}" />`;
   if (/<link[^>]+rel=["']canonical["'][^>]*>/i.test(out)) {
     out = out.replace(/<link[^>]+rel=["']canonical["'][^>]*>/i, canonical);
   } else {
@@ -124,4 +144,4 @@ const minimalShell = (meta) => `<!DOCTYPE html>
 <body><p>Redirecting to <a href="${esc(meta.canonical)}">Arinox AI</a>&hellip;</p></body>
 </html>`;
 
-module.exports = { getShell, injectMeta, minimalShell, esc, seoOrigin };
+module.exports = { getShell, injectMeta, minimalShell, esc, seoOrigin, readPrerendered };

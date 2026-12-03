@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ChevronRight, FileDown } from 'lucide-react';
-import SEO from '../components/ui/SEO';
+import SEO, { serviceJsonLd, videoJsonLd } from '../components/ui/SEO';
 import { Label } from '../components/site/Layout';
 import { Section } from '../components/site/Section';
 import { HalftoneBackground } from '../components/site/HalftoneBackground';
@@ -17,6 +17,9 @@ import { VideoEmbed } from '../components/site/VideoEmbed';
 
 /** One → many. The simplest reading of "output infinite, watch-list
     multiplied": one ember output, then the field of signals it throws off. */
+/* One description for the meta tags and the page's Service/VideoObject schema. */
+const PAGE_DESCRIPTION = "Marketing OS is one AI-native control plane for your marketing: every signal in, every decision out, in a loop. Request the deck by email.";
+
 const MultiplyMotif = () => {
   const { gap } = marketingSuite;
   return (
@@ -67,8 +70,13 @@ const MarketingSuite = () => (
   <>
     <SEO
       title="Marketing OS | The AI way to market | Arinox AI"
-      description="Marketing OS is one AI-native control plane for your marketing: every signal in, every decision out, in a loop. Request the deck by email."
+      description={PAGE_DESCRIPTION}
       canonical="https://www.arinox.ai/industries/marketing"
+      breadcrumbs={[{ name: 'Products', url: 'https://www.arinox.ai/industries' }]}
+      jsonLd={[
+        serviceJsonLd({ name: 'Marketing OS', description: PAGE_DESCRIPTION, url: 'https://www.arinox.ai/industries/marketing', serviceType: 'AI marketing operations platform' }),
+        videoJsonLd(marketingSuite.film, PAGE_DESCRIPTION),
+      ]}
     />
 
     {/* Hero */}

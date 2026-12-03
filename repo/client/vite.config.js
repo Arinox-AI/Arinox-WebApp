@@ -1,9 +1,13 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-export default defineConfig({
+// The SSR build (scripts/prerender.mjs input) keeps node_modules external, so
+// the vendor chunk split only applies to the browser build.
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react()],
   assetsInclude: ['**/*.JPG', '**/*.avif'],
+  // CJS packages whose named exports Node cannot resolve from the SSR bundle.
+  ssr: { noExternal: ['react-helmet-async'] },
   server: {
     port: 5173,
     strictPort: true,
@@ -16,7 +20,7 @@ export default defineConfig({
   },
   build: {
     chunkSizeWarningLimit: 700,
-    rollupOptions: {
+    rollupOptions: isSsrBuild ? {} : {
       output: {
         manualChunks: {
           'vendor-react':  ['react', 'react-dom', 'react-router-dom'],
@@ -26,4 +30,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

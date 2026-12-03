@@ -46,6 +46,7 @@ const CaseStudyDetail = () => {
         title={`${c.title} Case Study | Arinox AI`}
         description={(c.outcome || c.problem || CASE_STUDIES_DESC).slice(0, 158)}
         canonical={`https://www.arinox.ai/case-studies/${entry.slug}`}
+        breadcrumbs={[{ name: 'Case studies', url: 'https://www.arinox.ai/case-studies' }]}
       />
 
       <section className="relative overflow-hidden border-b border-line px-7 pb-8 pt-16 md:pt-24">

@@ -180,6 +180,8 @@ export const fashionLifestyleSuite = {
   film: {
     youtubeId: 'hhXLJ05YBeU',
     videoTitle: 'Fashion and Lifestyle OS by Arinox',
+    uploadDate: '2026-11-22T22:23:40-08:00',
+    isoDuration: 'PT36S',
   },
   request: {
     label: 'The deck',

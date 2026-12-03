@@ -31,6 +31,8 @@ export const digitalTwinSuite = {
     youtubeId: 'f8V6DOHVBAE',
     videoTitle: 'Arinox Digital Twin++',
     duration: '3:05',
+    uploadDate: '2026-11-12T02:18:35-08:00',
+    isoDuration: 'PT3M5S',
   },
   systems: {
     label: 'Eight connected modules',

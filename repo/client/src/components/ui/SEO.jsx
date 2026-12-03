@@ -1,56 +1,107 @@
 import { Helmet } from 'react-helmet-async';
 
+const SITE = 'https://www.arinox.ai';
+const ORG_ID = `${SITE}/#organization`;
+const ORG_DESCRIPTION = 'Arinox is an AI transformation company. We help enterprises implement private AI on their own infrastructure through CommandCore and the KOGO agentic layer. Built in India.';
+
+/* The one Organization node every page carries; page schema links to it by @id. */
+const organization = {
+  '@type': 'Organization',
+  '@id': ORG_ID,
+  name: 'Arinox AI',
+  legalName: 'Adisen Tech Private Limited',
+  url: SITE,
+  logo: `${SITE}/logo.png`,
+  description: ORG_DESCRIPTION,
+  foundingDate: '2022',
+  sameAs: [
+    'https://www.linkedin.com/company/arinox-ai',
+    'https://www.youtube.com/@arinoxai',
+  ],
+  address: {
+    '@type': 'PostalAddress',
+    addressCountry: 'IN',
+    addressLocality: 'Bengaluru',
+    addressRegion: 'Karnataka',
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer service',
+    email: 'assist@arinox.ai',
+    availableLanguage: 'English',
+  },
+};
+
+const website = {
+  '@type': 'WebSite',
+  '@id': `${SITE}/#website`,
+  name: 'Arinox AI',
+  url: `${SITE}/`,
+  publisher: { '@id': ORG_ID },
+  inLanguage: 'en',
+};
+
+/* Short page name for breadcrumbs: the part of the title before " | ". */
+const pageName = (title) => title.split(' | ')[0].replace(/[®™]/g, '').trim();
+
+const breadcrumbList = (canonical, name, trail) => {
+  const items = [{ name: 'Home', url: `${SITE}/` }, ...(trail || []), { name, url: canonical }];
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: it.name,
+      item: it.url,
+    })),
+  };
+};
+
+/* Pages ship their own schema with an @context; inside @graph it is shared. */
+const asNodes = (jsonLd) => (Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])
+  .map(({ '@context': _ctx, ...node }) => node);
+
+/**
+ * Per-page <head>: title, description, canonical, social tags and one JSON-LD
+ * @graph (Organization everywhere, WebSite on Home, BreadcrumbList on every
+ * other indexable page, plus whatever the page passes in `jsonLd`).
+ *  - breadcrumbs: optional middle crumbs, e.g. [{ name: 'Products', url }]
+ *  - noindex: the 404 page (no canonical, robots noindex)
+ */
 const SEO = ({
   title = 'Arinox AI | Private AI, Implemented End-to-End',
-  description = 'Arinox is an AI transformation company. We help enterprises implement private AI on their own infrastructure through CommandCore and the KOGO agentic layer. Built in India.',
-  canonical = 'https://www.arinox.ai',
-  image = 'https://www.arinox.ai/og-image.png',
+  description = ORG_DESCRIPTION,
+  canonical = `${SITE}/`,
+  image = `${SITE}/og-image.png`,
   type = 'website',
   keywords = 'AI transformation, private AI, enterprise AI, on-premises AI, CommandCore, KOGO, agentic AI, AI consulting, sovereign AI, India AI company',
   jsonLd,
+  breadcrumbs,
+  noindex = false,
 }) => {
   const fullTitle = title.includes('Arinox') ? title : `${title} | Arinox AI`;
+  const isHome = canonical.replace(/\/+$/, '') === SITE;
 
-  const defaultJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'Arinox AI',
-    legalName: 'Adisen Tech Private Limited',
-    url: 'https://www.arinox.ai',
-    logo: 'https://www.arinox.ai/logo.png',
-    description,
-    foundingDate: '2022',
-    sameAs: [
-      'https://www.linkedin.com/company/arinox-ai',
-    ],
-    address: {
-      '@type': 'PostalAddress',
-      addressCountry: 'IN',
-      addressLocality: 'Bengaluru',
-      addressRegion: 'Karnataka',
-    },
-    contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'customer service',
-      email: 'assist@arinox.ai',
-      availableLanguage: 'English',
-    },
-  };
+  const graph = [organization];
+  if (!noindex) {
+    graph.push(isHome ? website : breadcrumbList(canonical, pageName(fullTitle), breadcrumbs));
+  }
+  graph.push(...asNodes(jsonLd));
 
   return (
     <Helmet>
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
       <meta name="keywords" content={keywords} />
-      <meta name="robots" content="index, follow" />
+      <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
       <meta name="author" content="Arinox AI" />
-      <link rel="canonical" href={canonical} />
+      {!noindex && <link rel="canonical" href={canonical} />}
 
       {/* Open Graph */}
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:type" content={type} />
-      <meta property="og:url" content={canonical} />
+      {!noindex && <meta property="og:url" content={canonical} />}
       <meta property="og:image" content={image} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
@@ -67,10 +118,33 @@ const SEO = ({
 
       {/* Structured Data */}
       <script type="application/ld+json">
-        {JSON.stringify(jsonLd || defaultJsonLd)}
+        {JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}
       </script>
     </Helmet>
   );
 };
+
+/* VideoObject for a suite film ({ youtubeId, videoTitle, uploadDate, duration }). */
+export const videoJsonLd = (film, description) => ({
+  '@type': 'VideoObject',
+  name: film.videoTitle,
+  description,
+  thumbnailUrl: `https://i.ytimg.com/vi/${film.youtubeId}/maxresdefault.jpg`,
+  uploadDate: film.uploadDate,
+  ...(film.isoDuration ? { duration: film.isoDuration } : {}),
+  contentUrl: `https://www.youtube.com/watch?v=${film.youtubeId}`,
+  embedUrl: `https://www.youtube.com/embed/${film.youtubeId}`,
+  publisher: { '@id': ORG_ID },
+});
+
+/* Service node for a product/OS page, provided by the Organization. */
+export const serviceJsonLd = ({ name, description, url, serviceType }) => ({
+  '@type': 'Service',
+  name,
+  description,
+  url,
+  serviceType,
+  provider: { '@id': ORG_ID },
+});
 
 export default SEO;

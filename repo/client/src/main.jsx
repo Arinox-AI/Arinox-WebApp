@@ -2,8 +2,8 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import { Toaster } from 'react-hot-toast';
 import App from './App';
+import { AppToaster } from './components/site/AppToaster';
 import { captureAttribution } from './lib/attribution';
 import './fonts.css';
 import './index.css';
@@ -12,23 +12,23 @@ import './index.css';
 // post. Session-scoped, no cookies, nothing personal.
 captureAttribution();
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+const tree = (
   <React.StrictMode>
     <HelmetProvider>
       <BrowserRouter>
         <App />
-        <Toaster
-          position="top-right"
-          toastOptions={{
-            style: {
-              background: '#FFFDF9',
-              color: '#1F1A12',
-              border: '1px solid #DDD8CF',
-              fontWeight: 500,
-            },
-          }}
-        />
+        <AppToaster />
       </BrowserRouter>
     </HelmetProvider>
   </React.StrictMode>
 );
+
+// Prerendered pages (scripts/prerender.mjs) ship their markup in #root:
+// hydrate it so the page never flashes empty. The bare shell (blog posts,
+// local dev) has an empty root and renders from scratch.
+const root = document.getElementById('root');
+if (root.hasChildNodes()) {
+  ReactDOM.hydrateRoot(root, tree);
+} else {
+  ReactDOM.createRoot(root).render(tree);
+}

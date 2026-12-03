@@ -5,7 +5,8 @@
  * is unknown → canonical points at /blog (never a 404 for crawlers).
  */
 const supabase = require('../config/supabase');
-const { getShell, injectMeta, minimalShell, esc, seoOrigin } = require('../services/metaShell');
+const { getShell, injectMeta, minimalShell, esc, seoOrigin, readPrerendered } = require('../services/metaShell');
+const { CASE_STUDY_SLUGS } = require('../data/sitemap');
 
 const BLOG_DESC = 'Field notes from the AI transformation frontier. Strategy, case studies, technology insights, and research from the Arinox AI team.';
 const SITE_DESC = 'Arinox is an AI transformation company. We help enterprises implement private AI on their own infrastructure through CommandCore and the KOGO agentic layer. Built in India.';
@@ -56,9 +57,21 @@ const blogIndexMeta = async (base) => ({
   type: 'website',
 });
 
-/* Server-rendered canonicals for every indexable SPA page. React Helmet
-   preserves these after hydration, while crawlers that do not execute
-   JavaScript receive the correct self-referencing URL in the first HTML. */
+/* GET * (first HTML handler) - serve the build-time prerendered page
+   (client/dist/<route>/index.html, written by client/scripts/prerender.mjs)
+   when one exists: full content, links, JSON-LD and the page's own <head>.
+   Anything else falls through to the meta-shell handlers below. On Vercel
+   the static layer serves these files directly; this covers `npm start`. */
+const prerendered = (req, res, next) => {
+  const html = readPrerendered(req.path);
+  if (!html) return next();
+  res.setHeader('Cache-Control', 'no-cache');
+  return res.type('html').send(html);
+};
+
+/* Fallback when no prerendered file exists (e.g. before the first build):
+   server-rendered canonicals for every indexable SPA page, so crawlers that
+   do not execute JavaScript still get the self-referencing URL. */
 const staticPage = (req, res, next) => {
   const base = seoOrigin();
   const pathname = req.path === '/' ? '/' : req.path.replace(/\/+$/, '');
@@ -164,6 +177,8 @@ const caseStudySlug = async (req, res, next) => {
   try {
     const base = seoOrigin();
     const slug = String(req.params.slug || '').slice(0, 200);
+    // Unknown slugs are not pages: fall through to the real 404.
+    if (!CASE_STUDY_SLUGS.includes(slug)) return next();
     sendShell({
       title: 'Case Study | Private AI in Production | Arinox AI',
       description: 'Deployed inside the perimeter. Private AI case studies across BFSI, Healthcare, Manufacturing, Defence, Government, FMCG, and Retail, verified where published.',
@@ -174,4 +189,4 @@ const caseStudySlug = async (req, res, next) => {
   } catch (err) { next(err); }
 };
 
-module.exports = { blogIndex, blogSlug, blogRss, caseStudySlug, publishedSlugs, staticPage };
+module.exports = { blogIndex, blogSlug, blogRss, caseStudySlug, publishedSlugs, staticPage, prerendered };

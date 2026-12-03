@@ -28,7 +28,7 @@ const CommandCore = () => (
         description:
           'Self-contained AI micro-datacenter, compute, models, the KOGO agentic layer, and governance inside your perimeter. Fully air-gapped, built in India.',
         brand: { '@type': 'Brand', name: 'Arinox AI' },
-        manufacturer: { '@type': 'Organization', name: 'Arinox AI', url: 'https://www.arinox.ai' },
+        manufacturer: { '@id': 'https://www.arinox.ai/#organization' },
       }}
     />
 

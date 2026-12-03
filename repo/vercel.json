@@ -16,7 +16,7 @@
   ],
   "routes": [
     {
-      "src": "^/(?!api/|blog(?:/|$)|case-studies/|sitemap\\.xml$|rss\\.xml$|robots\\.txt$|health$).*",
+      "src": "^/(?!api/|blog/.|sitemap\\.xml$|rss\\.xml$|robots\\.txt$|health$).*",
       "headers": {
         "X-Frame-Options": "SAMEORIGIN",
         "Content-Security-Policy": "frame-ancestors 'self'",
@@ -28,29 +28,114 @@
     },
     {
       "src": "^/assets/(.*)",
-      "headers": { "Cache-Control": "public, max-age=31536000, immutable" },
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      },
       "continue": true
     },
     {
       "src": "^/fonts/(.*)",
-      "headers": { "Cache-Control": "public, max-age=31536000, immutable" },
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      },
       "continue": true
     },
     {
       "src": "^/images/(.*)",
-      "headers": { "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800" },
+      "headers": {
+        "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800"
+      },
       "continue": true
     },
-    { "src": "/api/(.*)", "dest": "/api/index.js" },
-    { "src": "/sitemap.xml", "dest": "/api/index.js" },
-    { "src": "/rss.xml", "dest": "/api/index.js" },
-    { "src": "/robots.txt", "dest": "/api/index.js" },
-    { "src": "/health", "dest": "/api/index.js" },
-    { "src": "^/(commandcore|case-studies|industries(?:/(marketing|fashion-lifestyle|industrial|secure|digital-twin))?|pricing|partners|people|get-started|careers|privacy|terms|cookies)/?$", "dest": "/api/index.js" },
-    { "src": "/blog", "dest": "/api/index.js" },
-    { "src": "/blog/(.*)", "dest": "/api/index.js" },
-    { "src": "/case-studies/(.*)", "dest": "/api/index.js" },
-    { "handle": "filesystem" },
-    { "src": "/(.*)", "dest": "/index.html" }
+    {
+      "src": "^/solutions/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/commandcore"
+      }
+    },
+    {
+      "src": "^/about/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/"
+      }
+    },
+    {
+      "src": "^/company/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/"
+      }
+    },
+    {
+      "src": "^/survey/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/get-started"
+      }
+    },
+    {
+      "src": "^/pricing/discovery/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/get-started"
+      }
+    },
+    {
+      "src": "^/industries/apparel/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/industries/fashion-lifestyle"
+      }
+    },
+    {
+      "src": "^/(?!api/)(.+)/$",
+      "status": 308,
+      "headers": {
+        "Location": "/$1"
+      }
+    },
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "/sitemap.xml",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "/rss.xml",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "/robots.txt",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "/health",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "^/blog/(.+)$",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "^/contact$",
+      "dest": "/shell.html"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "^/(.+)$",
+      "dest": "/$1/index.html",
+      "check": true
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/404.html",
+      "status": 404
+    }
   ]
 }

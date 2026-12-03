@@ -10,7 +10,7 @@ const NotFound = () => (
     <SEO
       title="Page not found | Arinox AI"
       description="This page left the perimeter. Head back to arinox.ai."
-      canonical="https://www.arinox.ai/"
+      noindex
     />
 
     <section className="relative overflow-hidden border-b border-line px-7 pb-20 pt-20 md:pt-28">

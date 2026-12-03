@@ -8,6 +8,7 @@ import { ScrollProgress } from './components/site/ScrollProgress';
 import { Footer } from './components/site/Shell';
 import { CookieBanner } from './components/site/CookieBanner';
 import { contactRedirectTarget } from './lib/contactRedirect';
+import { isFirstPaint, markPainted } from './lib/firstPaint';
 
 const Home = lazy(() => import('./pages/Home'));
 const CommandCore = lazy(() => import('./pages/CommandCore'));
@@ -33,7 +34,7 @@ const Cookies = lazy(() => import('./pages/Cookies'));
 
 const PageTransition = ({ children }) => (
   <motion.div
-    initial={{ opacity: 0, y: 12 }}
+    initial={isFirstPaint() ? false : { opacity: 0, y: 12 }}
     animate={{ opacity: 1, y: 0 }}
     exit={{ opacity: 0, y: -12 }}
     transition={{ duration: 0.32, ease: 'easeInOut' }}
@@ -87,6 +88,7 @@ const ScrollReset = () => {
 
 const AppInner = () => {
   const location = useLocation();
+  useEffect(() => { markPainted(); }, []);
   return (
     <>
       <ScrollReset />

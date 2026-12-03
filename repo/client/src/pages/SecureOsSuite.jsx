@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, FileDown } from 'lucide-react';
-import SEO from '../components/ui/SEO';
+import SEO, { serviceJsonLd } from '../components/ui/SEO';
 import { Label } from '../components/site/Layout';
 import { Section } from '../components/site/Section';
 import { HalftoneBackground } from '../components/site/HalftoneBackground';
@@ -17,12 +17,19 @@ import Illustration from '../components/site/Illustration';
    control plane → the deck. All sections share the ledger style:
    hairline rules, square corners, no card grids. */
 
+/* One description for the meta tags and the page's Service/VideoObject schema. */
+const PAGE_DESCRIPTION = "Secure OS is one AI-native control plane for security operations: autonomous attack and defense agents on the standard pentest toolkit, honeypot intelligence, real-time data-loss prevention on local models and compliance monitoring in seconds. Request the deck by email.";
+
 const SecureOsSuite = () => (
   <>
     <SEO
       title="Secure OS | The AI way to run security operations | Arinox AI"
-      description="Secure OS is one AI-native control plane for security operations: autonomous attack and defense agents on the standard pentest toolkit, honeypot intelligence, real-time data-loss prevention on local models and compliance monitoring in seconds. Request the deck by email."
+      description={PAGE_DESCRIPTION}
       canonical="https://www.arinox.ai/industries/secure"
+      breadcrumbs={[{ name: 'Products', url: 'https://www.arinox.ai/industries' }]}
+      jsonLd={[
+        serviceJsonLd({ name: 'Secure OS', description: PAGE_DESCRIPTION, url: 'https://www.arinox.ai/industries/secure', serviceType: 'AI security operations platform' }),
+      ]}
     />
 
     {/* Hero */}

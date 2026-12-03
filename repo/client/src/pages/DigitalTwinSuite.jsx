@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, FileDown } from 'lucide-react';
-import SEO from '../components/ui/SEO';
+import SEO, { serviceJsonLd, videoJsonLd } from '../components/ui/SEO';
 import { Label } from '../components/site/Layout';
 import { Section } from '../components/site/Section';
 import { HalftoneBackground } from '../components/site/HalftoneBackground';
@@ -17,12 +17,20 @@ import { digitalTwinSuite } from '../data/digitalTwinSuite';
    what changed (dark) → the control plane → the brief. Ledger style:
    hairline rules, square corners, no card grids. */
 
+/* One description for the meta tags and the page's Service/VideoObject schema. */
+const PAGE_DESCRIPTION = "Arinox Digital Twin++ is a sovereign, AI-native digital twin for critical sites: one live picture that predicts what happens next and acts on it with a human approving every step, air-gapped on hardware you own. Built for airports, defence bases, ports, rail, power and secure campuses. Request the brief by email.";
+
 const DigitalTwinSuite = () => (
   <>
     <SEO
       title="Digital Twin++ | The sovereign AI digital twin for government and defence | Arinox AI"
-      description="Arinox Digital Twin++ is a sovereign, AI-native digital twin for critical sites: one live picture that predicts what happens next and acts on it with a human approving every step, air-gapped on hardware you own. Built for airports, defence bases, ports, rail, power and secure campuses. Request the brief by email."
+      description={PAGE_DESCRIPTION}
       canonical="https://www.arinox.ai/industries/digital-twin"
+      breadcrumbs={[{ name: 'Products', url: 'https://www.arinox.ai/industries' }]}
+      jsonLd={[
+        serviceJsonLd({ name: 'Digital Twin++', description: PAGE_DESCRIPTION, url: 'https://www.arinox.ai/industries/digital-twin', serviceType: 'Sovereign AI digital twin' }),
+        videoJsonLd(digitalTwinSuite.film, PAGE_DESCRIPTION),
+      ]}
     />
 
     {/* Hero */}

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, FileDown } from 'lucide-react';
-import SEO from '../components/ui/SEO';
+import SEO, { serviceJsonLd } from '../components/ui/SEO';
 import { Label } from '../components/site/Layout';
 import { Section } from '../components/site/Section';
 import { HalftoneBackground } from '../components/site/HalftoneBackground';
@@ -17,12 +17,19 @@ import Illustration from '../components/site/Illustration';
    control plane → the deck. All sections share the ledger style:
    hairline rules, square corners, no card grids. */
 
+/* One description for the meta tags and the page's Service/VideoObject schema. */
+const PAGE_DESCRIPTION = "Manufacturing OS is one AI-native control plane for manufacturing across industries: steel, garments, automotive, electronics, food and furniture. Planning, production, machines, materials, quality and maintenance read together. Request the deck by email.";
+
 const IndustrialSuite = () => (
   <>
     <SEO
       title="Manufacturing OS | The AI way to run manufacturing operations | Arinox AI"
-      description="Manufacturing OS is one AI-native control plane for manufacturing across industries: steel, garments, automotive, electronics, food and furniture. Planning, production, machines, materials, quality and maintenance read together. Request the deck by email."
+      description={PAGE_DESCRIPTION}
       canonical="https://www.arinox.ai/industries/industrial"
+      breadcrumbs={[{ name: 'Products', url: 'https://www.arinox.ai/industries' }]}
+      jsonLd={[
+        serviceJsonLd({ name: 'Manufacturing OS', description: PAGE_DESCRIPTION, url: 'https://www.arinox.ai/industries/industrial', serviceType: 'AI manufacturing operations platform' }),
+      ]}
     />
 
     {/* Hero */}

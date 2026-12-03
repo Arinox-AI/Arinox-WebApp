@@ -11,7 +11,7 @@ import {
   Shirt,
   ShoppingBag,
 } from 'lucide-react';
-import SEO from '../components/ui/SEO';
+import SEO, { serviceJsonLd, videoJsonLd } from '../components/ui/SEO';
 import { Label } from '../components/site/Layout';
 import { Section } from '../components/site/Section';
 import { HalftoneBackground } from '../components/site/HalftoneBackground';
@@ -41,12 +41,20 @@ const SECTOR_ICONS = {
   workwear: HardHat,
 };
 
+/* One description for the meta tags and the page's Service/VideoObject schema. */
+const PAGE_DESCRIPTION = "Fashion & Lifestyle OS is one AI-native control plane for apparel, footwear, accessories, home goods, lifestyle products and workwear: every signal in, every decision out, in a loop. Request the deck by email.";
+
 const FashionLifestyleSuite = () => (
   <>
     <SEO
       title="Fashion & Lifestyle OS | The AI way to run product businesses | Arinox AI"
-      description="Fashion & Lifestyle OS is one AI-native control plane for apparel, footwear, accessories, home goods, lifestyle products and workwear: every signal in, every decision out, in a loop. Request the deck by email."
+      description={PAGE_DESCRIPTION}
       canonical="https://www.arinox.ai/industries/fashion-lifestyle"
+      breadcrumbs={[{ name: 'Products', url: 'https://www.arinox.ai/industries' }]}
+      jsonLd={[
+        serviceJsonLd({ name: 'Fashion & Lifestyle OS', description: PAGE_DESCRIPTION, url: 'https://www.arinox.ai/industries/fashion-lifestyle', serviceType: 'AI operations platform for fashion and lifestyle businesses' }),
+        videoJsonLd(fashionLifestyleSuite.film, PAGE_DESCRIPTION),
+      ]}
     />
 
     {/* Hero */}
