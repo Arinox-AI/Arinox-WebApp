@@ -9,7 +9,7 @@ import { Button } from '../components/site/Button';
 import { IndexStrip } from '../components/site/IndexStrip';
 import { LoopBoard } from '../components/site/SuiteSections';
 import { marketingSuite } from '../data/marketingSuite';
-import Illustration from '../components/site/Illustration';
+import { VideoEmbed } from '../components/site/VideoEmbed';
 
 /* Marketing OS — brief page. Copy is the deck's own lines, kept minimal.
    Composition: hero → on-page index → the leak ledger (dark) → the loop
@@ -108,13 +108,9 @@ const MarketingSuite = () => (
             </div>
           </div>
 
-          <div className="relative">
-            <Illustration
-              variant="hero"
-              eager
-              src="/images/industries/marketing-signals.svg"
-              alt="Two people at a large analytics chart on a screen — one presenting, one reviewing the growth curve"
-            />
+          {/* The film is the hero visual: one place to watch, above the fold */}
+          <div className="relative mx-auto w-full max-w-[560px]">
+            <VideoEmbed id={marketingSuite.film.youtubeId} title={marketingSuite.film.videoTitle} />
           </div>
         </div>
       </div>

@@ -6,6 +6,7 @@ import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/re
 import { VideoEmbed } from '../src/components/site/VideoEmbed';
 import { digitalTwinSuite } from '../src/data/digitalTwinSuite';
 import { fashionLifestyleSuite } from '../src/data/fashionLifestyleSuite';
+import { marketingSuite } from '../src/data/marketingSuite';
 
 describe('VideoEmbed theatre', () => {
   afterEach(() => cleanup());
@@ -37,5 +38,10 @@ describe('VideoEmbed theatre', () => {
   it('Fashion & Lifestyle OS page data carries its film', () => {
     expect(fashionLifestyleSuite.film.youtubeId).toBe('hhXLJ05YBeU');
     expect(fashionLifestyleSuite.film.videoTitle).toBe('Fashion and Lifestyle OS by Arinox');
+  });
+
+  it('Marketing OS page data carries its film', () => {
+    expect(marketingSuite.film.youtubeId).toBe('xkBYmx67N9k');
+    expect(marketingSuite.film.videoTitle).toBe('Marketing OS by Arinox');
   });
 });

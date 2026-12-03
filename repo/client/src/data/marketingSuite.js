@@ -48,6 +48,11 @@ export const marketingSuite = {
     ],
     command: 'You stay in command. Every suggestion comes with its reason, nothing goes out without your say, and every action becomes the next signal.',
   },
+  /* The film (YouTube, Arinox AI channel). The hero visual: a poster that opens a theatre view. */
+  film: {
+    youtubeId: 'xkBYmx67N9k',
+    videoTitle: 'Marketing OS by Arinox',
+  },
   request: {
     label: 'The deck',
     title: 'Everything else is in the deck.',
