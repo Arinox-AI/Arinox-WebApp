@@ -5,6 +5,8 @@ import { Button, ArrowLink } from '../components/site/Button'
 import { Section } from '../components/site/Section'
 import { Label } from '../components/site/Layout'
 import { CtaBand } from '../components/site/Shell'
+import { Testimonials } from '../components/site/Testimonials'
+import { testimonials } from '../data/testimonials'
 import { PresenceGlobe } from '../components/site/PresenceGlobe'
 import { LayerStack } from '../components/site/LayerStack'
 import { Marquee } from '../components/site/Marquee'
@@ -84,7 +86,7 @@ const Home = () => {
 
         <div className="relative mx-auto grid max-w-[68.5rem] items-center gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-8">
           <div className="text-center lg:text-left">
-            <Label className="justify-center lg:justify-start">AI transformation company</Label>
+            <Label className="justify-center lg:justify-start">Enterprise AI</Label>
             <SplitText
               className="mt-5 font-display text-[44px] leading-[1.02] font-normal tracking-[-0.02em] md:text-[64px] lg:text-[68px]"
               words={[
@@ -92,12 +94,8 @@ const Home = () => {
                 { t: 'AI native.', accent: 'italic text-ember' },
               ]}
             />
-            <p className="mt-5 hidden font-mono text-[12px] uppercase tracking-[0.16em] text-ink-soft sm:block">
-              AI transformation, implemented end-to-end.
-            </p>
             <p className="mx-auto mt-6 max-w-[560px] text-[17px] leading-relaxed text-ink-soft md:text-lg lg:mx-0">
-              From agentic automation and voice AI to sovereign on-premises compute and real-time
-              decision intelligence, Arinox delivers enterprise AI across every industry and domain, entirely within your environment.
+              {home.definition}
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
               <Button to="/get-started?start=book" variant="ember">Book a call</Button>
@@ -105,9 +103,6 @@ const Home = () => {
                 <ArrowLink to="/case-studies">Explore case studies</ArrowLink>
               </Magnet>
             </div>
-            <p className="num mt-6 font-mono text-[11.5px] uppercase tracking-[0.08em] text-ink-faint">
-              Free first call · the roadmap is yours · your data stays under your control
-            </p>
           </div>
 
           <div className="relative mx-auto w-full max-w-[540px]">
@@ -340,6 +335,9 @@ const Home = () => {
           <ArrowLink to="/case-studies">See the deployments</ArrowLink>
         </div>
       </Section>
+
+      {/* Customer voices: the last thing read before the closing ask */}
+      <Testimonials items={testimonials} />
 
       {/* Closing band: the intake and the booking, side by side */}
       <CtaBand

@@ -92,7 +92,7 @@ describe('partners page', () => {
 describe('header navigation', () => {
   it('top-level nav links route between pages', async () => {
     renderAt('/');
-fireEvent.click(mainNav().getByRole('link', { name: /^solutions$/i }));
+fireEvent.click(mainNav().getByRole('link', { name: /^industries$/i }));
     expect(await heading(/deployed inside the perimeter/i)).toBeTruthy();
 
     fireEvent.click(mainNav().getByRole('link', { name: /^blog$/i }));

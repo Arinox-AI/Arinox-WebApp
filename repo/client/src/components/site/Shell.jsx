@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Button, ArrowLink } from './Button'
 import { HalftoneBackground } from './HalftoneBackground'
 import { LinkedinIcon } from './Icons'
 import { company } from '../../data/site'
 import { openSettings } from '../../lib/consent'
+import { lastModifiedFor, formatDate } from '../../data/pageDates'
 
 /* quiet: the light closing used on People and Careers only (user-approved
    2026-11-27). Paper, a strong top rule, headline left, the action as an
@@ -60,6 +61,8 @@ export function CtaBand({ title, offer, primary = { label: 'Get your AI roadmap'
 }
 
 export function Footer() {
+  const { pathname } = useLocation()
+  const modified = lastModifiedFor(pathname)
   return (
     <footer className="relative overflow-hidden border-t border-line bg-paper">
       <img
@@ -101,7 +104,7 @@ export function Footer() {
           <div>
             <h2 className="mb-3.5 text-sm font-medium text-ink-faint">Resources</h2>
             <FooterLink to="/pricing">Pricing</FooterLink>
-            <FooterLink to="/case-studies">Solutions</FooterLink>
+            <FooterLink to="/case-studies">Industries</FooterLink>
             <FooterLink to="/blog">Blog</FooterLink>
             <FooterLink to="/careers">Careers</FooterLink>
             <FooterLink to="/partners">Partners</FooterLink>
@@ -128,7 +131,14 @@ export function Footer() {
         </div>
         <div className="mt-16 flex flex-wrap justify-between gap-2.5 border-t border-line pt-6 font-mono text-[11.5px] text-ink-faint">
           <span>© 2026 Adisen Tech Private Limited · Bengaluru · All rights reserved.</span>
-          <span>Sovereign. Scalable. Yours.</span>
+          <span>
+            {modified && (
+              <span className="sr-only">
+                Page last updated <time dateTime={modified}>{formatDate(modified)}</time>.
+              </span>
+            )}
+            Sovereign. Scalable. Yours.
+          </span>
         </div>
       </div>
     </footer>

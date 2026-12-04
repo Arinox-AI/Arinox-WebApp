@@ -1,8 +1,10 @@
 import { Helmet } from 'react-helmet-async';
+import { company } from '../../data/site';
+import { lastModifiedFor } from '../../data/pageDates';
 
 const SITE = 'https://www.arinox.ai';
 const ORG_ID = `${SITE}/#organization`;
-const ORG_DESCRIPTION = 'Arinox is an AI transformation company. We implement private AI end to end through CommandCore and KOGO OS, on your own infrastructure or cloud, so your data stays under your control wherever it runs. Built in India.';
+const ORG_DESCRIPTION = 'Arinox AI is a Bengaluru-based, end-to-end enterprise AI transformation company, a brand of Adisen Tech Private Limited. It helps enterprises and governments adopt AI through solutioning, buildout and managed services, on KOGO OS with CommandCore for private and sovereign deployments.';
 
 /* The one Organization node every page carries; page schema links to it by @id. */
 const organization = {
@@ -16,7 +18,7 @@ const organization = {
   email: 'assist@arinox.ai',
   foundingDate: '2022',
   sameAs: [
-    'https://www.linkedin.com/company/arinox-ai',
+    company.linkedin,
     'https://www.youtube.com/@arinoxai',
   ],
   address: {
@@ -86,6 +88,19 @@ const SEO = ({
   const graph = [organization];
   if (!noindex) {
     graph.push(isHome ? website : breadcrumbList(canonical, pageName(fullTitle), breadcrumbs));
+  }
+  const modified = noindex ? null : lastModifiedFor(canonical);
+  if (modified) {
+    graph.push({
+      '@type': 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: fullTitle,
+      dateModified: modified,
+      isPartOf: { '@id': `${SITE}/#website` },
+      publisher: { '@id': ORG_ID },
+      inLanguage: 'en',
+    });
   }
   graph.push(...asNodes(jsonLd));
 

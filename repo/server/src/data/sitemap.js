@@ -11,8 +11,8 @@
  * server/tests/api.test.js fails if they drift.
  */
 const STATIC_PAGES = [
-  { path: '/', lastmod: '2026-11-27' },
-  { path: '/commandcore', lastmod: '2026-11-27' },
+  { path: '/', lastmod: '2026-12-04' },
+  { path: '/commandcore', lastmod: '2026-12-04' },
   { path: '/case-studies', lastmod: '2026-11-27' },
   { path: '/industries', lastmod: '2026-11-27' },
   { path: '/industries/marketing', lastmod: '2026-12-03' },

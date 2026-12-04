@@ -1,6 +1,6 @@
 # Arinox AI
 
-> Arinox AI is an AI transformation company. We help enterprises and governments implement private AI on their own infrastructure, end to end: from finding where AI creates value, to building and deploying it, to running it as a managed service. Our platform is CommandCore™, a sovereign on-premises AI appliance, with the KOGO OS agentic layer built in. Built in India.
+> Arinox AI is a Bengaluru-based, end-to-end enterprise AI transformation company, a brand of Adisen Tech Private Limited. It helps enterprises and governments adopt AI through solutioning, buildout and managed services, unifying existing systems (CRM, ERP, finance) into one agentic layer on KOGO OS. CommandCore™ is the private and sovereign AI infrastructure option for on-premises and hybrid deployments.
 
 ## Company
 

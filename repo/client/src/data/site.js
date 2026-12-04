@@ -19,7 +19,20 @@ export const nav = [
     ],
   },
   { label: 'Pricing', to: '/pricing' },
-  { label: 'Solutions', to: '/case-studies' },
+  {
+    label: 'Industries',
+    to: '/case-studies',
+    allLabel: 'All industries',
+    group: [
+      { to: '/case-studies?sector=bfsi', label: 'BFSI', note: 'Banks, insurers, BPOs' },
+      { to: '/case-studies?sector=healthcare', label: 'Healthcare', note: 'Patients, claims, records' },
+      { to: '/case-studies?sector=manufacturing', label: 'Manufacturing', note: 'Plants, lines, supply chains' },
+      { to: '/case-studies?sector=defence', label: 'Defence', note: 'Air-gapped, on the ground' },
+      { to: '/case-studies?sector=government', label: 'Government', note: 'Policy, tenders, public services' },
+      { to: '/case-studies?sector=fmcg', label: 'FMCG', note: 'Demand, route to market' },
+      { to: '/case-studies?sector=retail', label: 'Retail', note: 'Stores, shelves, CCTV' },
+    ],
+  },
   {
     label: 'Company',
     to: '/people',
@@ -151,6 +164,8 @@ export const gallery = [
 
 /* Home page copy: the company essentials. Anything with its own tab lives there. */
 export const home = {
+  /* Hero lead: a self-contained definition (about 20 words) that answers "what is Arinox?" on its own, for readers and AI answer engines that quote the opening of a page. */
+  definition: 'Arinox AI is a Bengaluru-based enterprise AI transformation company. We help enterprises and governments adopt AI end to end.',
   problem: {
     label: 'The problem',
     title: 'Most AI never leaves the demo stage.',

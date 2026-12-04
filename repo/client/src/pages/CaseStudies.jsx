@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import SEO from '../components/ui/SEO';
 import { Label } from '../components/site/Layout';
 import { Section } from '../components/site/Section';
@@ -120,6 +120,15 @@ const UseCase = ({ index, useCase: c }) => {
 
 const CaseStudies = () => {
   const [active, setActive] = useState(0);
+  const [params] = useSearchParams();
+  const wanted = params.get('sector');
+
+  /* ?sector=<id> (from the Industries menu) opens that tab. Applied after mount
+     so the prerendered HTML and the first client render stay identical. */
+  useEffect(() => {
+    const i = sectorData.findIndex((s) => s.id === wanted);
+    if (i >= 0) setActive(i);
+  }, [wanted]);
 
   return (
     <>

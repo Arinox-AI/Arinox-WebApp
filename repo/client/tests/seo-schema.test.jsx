@@ -25,7 +25,7 @@ describe('SEO head', () => {
     expect(json['@context']).toBe('https://schema.org');
     expect(meta.match(/name="description"/g)).toHaveLength(1);
     expect(link).toContain('href="https://www.arinox.ai/"');
-    expect(graph.map((n) => n['@type'])).toEqual(['Organization', 'WebSite']);
+    expect(graph.map((n) => n['@type'])).toEqual(['Organization', 'WebSite', 'WebPage']);
     const org = graph[0];
     expect(org.sameAs).toContain('https://www.youtube.com/@arinoxai');
     // The Organization keeps its own description, not the page's.
@@ -39,14 +39,14 @@ describe('SEO head', () => {
       breadcrumbs: [{ name: 'Products', url: 'https://www.arinox.ai/industries' }],
       jsonLd: [serviceJsonLd({ name: 'Marketing OS', description: 'd', url: 'https://www.arinox.ai/industries/marketing', serviceType: 't' })],
     });
-    expect(graph.map((n) => n['@type'])).toEqual(['Organization', 'BreadcrumbList', 'Service']);
+    expect(graph.map((n) => n['@type'])).toEqual(['Organization', 'BreadcrumbList', 'WebPage', 'Service']);
     const crumbs = graph[1].itemListElement.map((i) => [i.position, i.name, i.item]);
     expect(crumbs).toEqual([
       [1, 'Home', 'https://www.arinox.ai/'],
       [2, 'Products', 'https://www.arinox.ai/industries'],
       [3, 'Marketing OS', 'https://www.arinox.ai/industries/marketing'],
     ]);
-    expect(graph[2].provider).toEqual({ '@id': 'https://www.arinox.ai/#organization' });
+    expect(graph[3].provider).toEqual({ '@id': 'https://www.arinox.ai/#organization' });
   });
 
   it('a page jsonLd with its own @context is merged without it', () => {
