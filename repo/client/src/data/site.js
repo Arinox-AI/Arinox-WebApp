@@ -164,8 +164,8 @@ export const gallery = [
 
 /* Home page copy: the company essentials. Anything with its own tab lives there. */
 export const home = {
-  /* Hero lead: a self-contained definition (about 20 words) that answers "what is Arinox?" on its own, for readers and AI answer engines that quote the opening of a page. */
-  definition: 'Arinox AI is a Bengaluru-based enterprise AI transformation company. We help enterprises and governments adopt AI end to end.',
+  /* Hero lead: a self-contained definition (about 30 words) that answers "what is Arinox?" on its own, for readers and AI answer engines that quote the opening of a page. */
+  definition: 'Arinox AI is an end-to-end enterprise AI transformation company based in Bengaluru. We partner with enterprises and governments to design, build and run AI that delivers measurable business outcomes.',
   problem: {
     label: 'The problem',
     title: 'Most AI never leaves the demo stage.',

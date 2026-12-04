@@ -48,10 +48,10 @@ describe('page dates', () => {
 });
 
 describe('Home definition', () => {
-  it('Home opens with an "Arinox AI is" definition of 10-40 words', () => {
-    expect(home.definition.startsWith('Arinox AI is a Bengaluru-based')).toBe(true);
+  it('Home opens with an "Arinox AI is" definition of 20-40 words', () => {
+    expect(home.definition.startsWith('Arinox AI is')).toBe(true);
     const words = home.definition.split(/\s+/).length;
-    expect(words).toBeGreaterThanOrEqual(10);
+    expect(words).toBeGreaterThanOrEqual(20);
     expect(words).toBeLessThanOrEqual(40);
   });
 });
