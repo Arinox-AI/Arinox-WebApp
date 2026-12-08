@@ -329,6 +329,13 @@ h1, h2, h3, h4, h5, h6 {
 }
 .flow-dash { animation: dashFlow 1.4s linear infinite; }
 
+/* A rule that draws itself once on load (Construction OS). */
+@keyframes drawLine {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.draw-line { transform-origin: left; animation: drawLine 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
+
 @keyframes blink {
   0%, 100% { opacity: 1; }
   50%      { opacity: 0; }
@@ -393,6 +400,7 @@ h1, h2, h3, h4, h5, h6 {
   .tile-in,
   .pulse-ring,
   .flow-dash,
+  .draw-line,
   .marquee-track,
   .skeleton {
     animation: none;

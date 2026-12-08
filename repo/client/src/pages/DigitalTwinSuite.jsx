@@ -193,11 +193,9 @@ const DigitalTwinSuite = () => (
             {digitalTwinSuite.gap.slips.map((s, i) => (
               <li
                 key={s.t}
-                className="group relative flex items-start gap-4 border-b border-white/10 py-4 transition-colors hover:bg-white/[0.03] md:py-5"
+                className="group relative flex items-start gap-4 border-b border-white/10 py-4 md:py-5"
               >
-                <span className="num mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-ember/40 font-mono text-[11px] text-ember">
-                  {i + 1}
-                </span>
+                <span className="num mt-1 w-5 shrink-0 font-mono text-[11px] text-ember">{i + 1}</span>
                 <div>
                   <h3 className="font-display text-[19px] leading-snug tracking-[-0.01em] text-phos md:text-[21px]">{s.t}</h3>
                   <p className="mt-1.5 text-[13.5px] leading-relaxed text-ghost">{s.d}</p>
@@ -213,7 +211,6 @@ const DigitalTwinSuite = () => (
 
         <p className="mt-10 inline-flex items-center gap-3 font-mono text-[11.5px] uppercase tracking-[0.12em] text-ghost/70">
           Without one picture, this is where the time goes.
-          <span className="inline-block h-3 w-[6px] animate-pulse bg-ember" aria-hidden />
         </p>
       </div>
     </Section>

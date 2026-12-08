@@ -1,6 +1,6 @@
-import { ChevronDown, ChevronRight, RefreshCw } from 'lucide-react';
+import { ChevronDown, ChevronRight } from 'lucide-react';
 
-/* ─── Suite sections, shared by all three suite pages ───────
+/* ─── Suite sections, shared by the suite pages ───────
    The ledger style: hairline rules, square corners, no floating
    card shadows — the interior reads like a spec sheet, not SaaS cards.
    ──────────────────────────────────────────────────────────── */
@@ -23,66 +23,50 @@ const FlowArrow = () => (
   </div>
 );
 
-/** The suite as an index — ten numbered rows in two columns, the stage
-    each one belongs to. A ruled ledger, not a card. */
+/** The suite as an index: numbered rows in two columns with the stage each
+    one belongs to. Plain ruled list, no box. */
 export function SystemsPanel({ suite }) {
   const { systems } = suite;
   return (
-    <div className="overflow-hidden border border-line bg-white">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line px-5 py-3.5">
+    <div>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <span className="eyebrow text-ember-deep">{systems.label}</span>
         <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-faint">{systems.note}</span>
       </div>
-      <ul className="grid px-5 py-1 sm:grid-cols-2 sm:gap-x-10">
-        {systems.items.map((s) => (
+      <ul className="mt-4 grid border-t border-ink/80 sm:grid-cols-2 sm:gap-x-12">
+        {systems.items.map((s, i) => (
           <li
             key={s.n}
-            className="grid grid-cols-[2.25rem_1fr_auto] items-baseline gap-x-3 border-b border-line py-[7px] last:border-b-0 sm:[&:nth-last-child(-n+2)]:border-b-0"
+            className={`group grid grid-cols-[2.25rem_1fr_auto] items-baseline gap-x-3 border-b border-line py-2.5 ${
+              i === 1 ? 'sm:border-t sm:border-t-ink/80 sm:-mt-px' : ''
+            }`}
           >
             <span className="font-mono text-[11px] text-ink-faint">{s.n}</span>
-            <span className="font-display text-[16px] tracking-[-0.01em]">{s.t}</span>
+            <span className="font-display text-[17px] tracking-[-0.01em] transition-colors group-hover:text-ember-deep">{s.t}</span>
             <span className="text-right font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint">{s.stage}</span>
           </li>
         ))}
       </ul>
-      <div className="flex items-center gap-2.5 border-t border-line bg-paper-2/60 px-5 py-3">
-        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ember" aria-hidden />
-        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember-deep">
-          {systems.footer}
-        </span>
-      </div>
+      <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">{systems.footer}</p>
     </div>
   );
 }
 
 /** The concrete read of "more to watch": the list itself, in the suite's
-    own terms, running on past the card. Dark-section ruled block. */
+    own terms, on the dark ground. Plain ruled rows, no box. */
 export function WatchListCard({ suite }) {
   const { gap } = suite;
   return (
-    <div className="relative">
-      <div className="overflow-hidden border border-white/10">
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
-          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ember">{gap.watch.label}</span>
-          <span className="relative flex h-2 w-2" aria-hidden>
-            <span className="pulse-ring absolute inline-flex h-full w-full rounded-full bg-ember/60" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-ember" />
-          </span>
-        </div>
-        <ul>
-          {gap.watch.rows.map((r) => (
-            <li key={r.t} className="grid grid-cols-[auto_5.5rem_1fr] items-start gap-x-3 border-b border-white/10 px-5 py-3.5">
-              <span aria-hidden className="mt-[7px] h-1.5 w-1.5 rounded-full bg-ember/80" />
-              <span className="pt-0.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ghost/60">{r.t}</span>
-              <span className="text-[13.5px] leading-relaxed text-ghost">{r.d}</span>
-            </li>
-          ))}
-          <li aria-hidden className="flex items-center justify-center py-3 font-mono text-[12px] tracking-[0.35em] text-ghost/40">
-            …
+    <div>
+      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ember">{gap.watch.label}</p>
+      <ul className="mt-4 border-t border-white/25">
+        {gap.watch.rows.map((r) => (
+          <li key={r.t} className="grid grid-cols-[5.5rem_1fr] items-start gap-x-4 border-b border-white/10 py-3.5">
+            <span className="pt-0.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ghost/60">{r.t}</span>
+            <span className="text-[14px] leading-relaxed text-ghost">{r.d}</span>
           </li>
-        </ul>
-      </div>
-
+        ))}
+      </ul>
       <p className="mt-8 max-w-md text-[15px] leading-relaxed text-ghost">{gap.multipliedNote}</p>
     </div>
   );
@@ -94,7 +78,7 @@ export function LoopBoard({ suite }) {
   const { cockpit } = suite;
 
   return (
-    <div className="mt-12 overflow-hidden border border-line bg-white">
+    <div className="mt-12">
       <div className="grid lg:grid-cols-[1fr_56px_minmax(280px,330px)_56px_1fr]">
         {/* Signals in */}
         <div className="p-6 md:p-7">
@@ -112,14 +96,12 @@ export function LoopBoard({ suite }) {
         <FlowArrow />
 
         {/* The agents, the engine panel of the loop */}
-        <div className="relative border-y border-line bg-paper-2/45 p-6 md:p-7 lg:border-x lg:border-y-0">
+        <div className="relative border-y border-line p-6 md:p-7 lg:border-x lg:border-y-0">
           <p className="eyebrow text-ember-deep">The agents</p>
           <ol className="mt-4 border-t border-ember/30">
             {cockpit.agents.map((a, i) => (
               <li key={a.t} className="grid grid-cols-[auto_1fr] items-start gap-x-3.5 border-b border-ember/20 py-4 last:border-b-0">
-                <span className="num mt-0.5 flex h-6 w-6 items-center justify-center rounded-full border border-ember/40 bg-white font-mono text-[11px] text-ember-deep">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
+                <span className="num mt-1 font-mono text-[11px] text-ember-deep">{String(i + 1).padStart(2, '0')}</span>
                 <div>
                   <p className="font-display text-[18px] tracking-[-0.01em]">{a.t}</p>
                   <p className="mt-1 text-[13px] leading-relaxed text-ink-soft">{a.d}</p>
@@ -128,13 +110,7 @@ export function LoopBoard({ suite }) {
             ))}
           </ol>
 
-          <div className="mt-5 flex items-center gap-3 border border-ember/30 bg-white/80 px-4 py-3">
-            <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden>
-              <span className="pulse-ring absolute inline-flex h-full w-full rounded-full bg-ember/60" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-ember" />
-            </span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-ember-deep">{cockpit.approve}</span>
-          </div>
+          <p className="mt-5 border-l-2 border-ember pl-3.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ember-deep">{cockpit.approve}</p>
         </div>
 
         <FlowArrow />
@@ -154,19 +130,9 @@ export function LoopBoard({ suite }) {
       </div>
 
       {/* Return rail: the decision feeds the next signal */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line bg-paper-2/60 px-5 py-3.5 md:px-6">
-        <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ember-deep">
-          <RefreshCw size={12} strokeWidth={2.4} className="animate-spin [animation-duration:8s]" aria-hidden />
-          the loop
-        </span>
-        <span
-          aria-hidden
-          className="hidden h-px min-w-[48px] flex-1 bg-[repeating-linear-gradient(90deg,var(--color-line)_0_5px,transparent_5px_10px)] sm:block"
-        />
-        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint">
-          every action becomes the next signal
-        </span>
-      </div>
+      <p className="mt-6 border-t border-line pt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint">
+        <span className="text-ember-deep">The loop</span> · every action becomes the next signal
+      </p>
     </div>
   );
 }

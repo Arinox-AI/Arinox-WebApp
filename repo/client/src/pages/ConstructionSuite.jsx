@@ -10,7 +10,7 @@ import { VideoEmbed } from '../components/site/VideoEmbed';
 import { IndexStrip } from '../components/site/IndexStrip';
 import { WatchListCard } from '../components/site/SuiteSections';
 import {
-  SixBusinesses, GoldenThread, RuleTiles, AutonomyLadder, BeyondGrid,
+  SixBusinesses, ThreadRail, RuleList, LadderRail, MoveList,
 } from '../components/site/ConstructionVisuals';
 import { constructionSuite } from '../data/constructionSuite';
 
@@ -130,18 +130,18 @@ const ConstructionSuite = () => (
     {/* The golden thread, the five rules, the agents — then one slab, one event */}
     <Section id="thread" border dense>
       <Label>{constructionSuite.thread.label}</Label>
-      <h2 className="mt-5 max-w-3xl font-display text-[32px] leading-[1.08] tracking-[-0.02em] md:text-[44px]">
+      <h2 className="mt-5 max-w-3xl font-display text-[30px] leading-[1.08] tracking-[-0.02em] md:text-[40px]">
         {constructionSuite.thread.titleLead}{' '}
         <span className="italic text-ember">{constructionSuite.thread.titleAccent}</span>
       </h2>
       <div className="mt-10">
-        <GoldenThread thread={constructionSuite.thread} />
+        <ThreadRail thread={constructionSuite.thread} />
       </div>
       <div className="mt-14">
-        <RuleTiles thread={constructionSuite.thread} />
+        <RuleList thread={constructionSuite.thread} />
       </div>
-      <p className="mt-8 flex items-center gap-3 border-t border-line pt-5 text-[15px] text-ink-soft">
-        <span className="num font-display text-[34px] italic leading-none text-ember">{constructionSuite.thread.agentsCount}</span>
+      <p className="mt-8 flex items-center gap-4 border-t border-line pt-5 text-[15.5px] leading-relaxed text-ink-soft">
+        <span className="num font-display text-[44px] leading-none text-ember">{constructionSuite.thread.agentsCount}</span>
         {constructionSuite.thread.agentsLine}
       </p>
     </Section>
@@ -150,26 +150,29 @@ const ConstructionSuite = () => (
     <Section id="control" dark border={false} dense>
       <div className="max-w-4xl">
         <Label dark>{constructionSuite.control.label}</Label>
-        <h2 className="mt-6 font-display text-[32px] leading-[1.06] tracking-[-0.02em] text-phos md:text-[46px]">
+        <h2 className="mt-6 font-display text-[34px] leading-[1.05] tracking-[-0.02em] text-phos md:text-[52px]">
           {constructionSuite.control.titleLead}{' '}
           <span className="italic text-ember">{constructionSuite.control.titleAccent}</span>
         </h2>
       </div>
       <div className="mt-10">
-        <AutonomyLadder control={constructionSuite.control} />
+        <LadderRail control={constructionSuite.control} />
       </div>
-      <p className="mt-8 max-w-3xl border-l-2 border-ember pl-4 text-[16px] leading-relaxed text-phos">{constructionSuite.control.rule}</p>
+      <div className="mt-8 flex items-start gap-3 border-t border-white/15 pt-5">
+        <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-ember" aria-hidden />
+        <p className="max-w-3xl text-[15.5px] leading-relaxed text-phos">{constructionSuite.control.rule}</p>
+      </div>
     </Section>
 
     {/* Beyond automation — six bold moves */}
     <Section id="beyond" border dense>
       <Label>{constructionSuite.beyond.label}</Label>
-      <h2 className="mt-5 max-w-3xl font-display text-[32px] leading-[1.08] tracking-[-0.02em] md:text-[44px]">
+      <h2 className="mt-5 max-w-3xl font-display text-[30px] leading-[1.08] tracking-[-0.02em] md:text-[40px]">
         {constructionSuite.beyond.titleLead}{' '}
         <span className="italic text-ember">{constructionSuite.beyond.titleAccent}</span>
       </h2>
       <div className="mt-10">
-        <BeyondGrid beyond={constructionSuite.beyond} />
+        <MoveList beyond={constructionSuite.beyond} />
       </div>
     </Section>
 
