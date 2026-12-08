@@ -24,6 +24,7 @@ const INQUIRY_ASSETS = {
   'marketing-os': { label: 'Marketing OS deck', autoReplyId: 'marketing-os-deck' },
   'fashion-lifestyle-os': { label: 'Fashion & Lifestyle OS deck', autoReplyId: 'fashion-lifestyle-os-deck' },
   'industrial-os': { label: 'Manufacturing OS deck', autoReplyId: 'industrial-os-deck' },
+  'construction-os': { label: 'Construction OS deck', autoReplyId: 'construction-os-deck' },
   'secure-os': { label: 'Secure OS playbook', autoReplyId: 'secure-os-deck' },
   'digital-twin': { label: 'Digital Twin++ brief', autoReplyId: 'digital-twin-brief' },
 };

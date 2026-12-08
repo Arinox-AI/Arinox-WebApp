@@ -49,6 +49,7 @@ const routes = [
   { path: '/industries/marketing', heading: /marketing\s+os/i },
   { path: '/industries/fashion-lifestyle', heading: /fashion\s*&\s*lifestyle\s+os/i },
   { path: '/industries/industrial', heading: /manufacturing\s+os/i },
+  { path: '/industries/construction', heading: /construction\s+os/i },
   { path: '/industries/secure', heading: /secure\s+os/i },
   { path: '/industries/digital-twin', heading: /digital\s+twin/i },
   { path: '/pricing', heading: /we don\u2019t sell seats/i },

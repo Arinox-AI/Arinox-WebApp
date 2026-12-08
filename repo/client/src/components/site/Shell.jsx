@@ -59,6 +59,7 @@ export function Footer() {
             <FooterLink to="/industries/marketing">Marketing OS</FooterLink>
             <FooterLink to="/industries/fashion-lifestyle">Fashion &amp; Lifestyle OS</FooterLink>
             <FooterLink to="/industries/industrial">Manufacturing OS</FooterLink>
+            <FooterLink to="/industries/construction">Construction OS</FooterLink>
             <FooterLink to="/industries/secure">Secure OS</FooterLink>
             <FooterLink to="/industries/digital-twin">Digital Twin++</FooterLink>
           </div>

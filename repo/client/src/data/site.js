@@ -14,6 +14,7 @@ export const nav = [
       { to: '/industries/marketing', label: 'Marketing OS', note: 'Signals in, decisions out' },
       { to: '/industries/fashion-lifestyle', label: 'Fashion & Lifestyle OS', note: 'From concept to delivery' },
       { to: '/industries/industrial', label: 'Manufacturing OS', note: 'Machines, lines and orders' },
+      { to: '/industries/construction', label: 'Construction OS', note: 'Land to handover' },
       { to: '/industries/secure', label: 'Secure OS', note: 'The perimeter, in one loop' },
       { to: '/industries/digital-twin', label: 'Digital Twin++', note: 'See, predict, act' },
     ],

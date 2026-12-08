@@ -22,6 +22,7 @@ export const inquiries = {
     { key: 'marketing-os', label: 'Marketing OS deck' },
     { key: 'fashion-lifestyle-os', label: 'Fashion & Lifestyle OS deck' },
     { key: 'industrial-os', label: 'Manufacturing OS deck' },
+    { key: 'construction-os', label: 'Construction OS deck' },
     { key: 'secure-os', label: 'Secure OS playbook' },
     { key: 'digital-twin', label: 'Digital Twin++ brief' },
   ],

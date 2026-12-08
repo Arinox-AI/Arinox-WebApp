@@ -57,6 +57,15 @@ const AUTO_REPLIES = {
     ],
     asset: { name: 'Manufacturing OS deck (PDF)' },
   },
+  'construction-os-deck': {
+    subject: 'Your Construction OS deck',
+    body: 'Thank you for requesting the Construction OS deck. We’ll email your copy shortly.',
+    steps: [
+      'The team will follow up soon',
+      'If it helps, we map your first 2–3 systems to connect on a call',
+    ],
+    asset: { name: 'Construction OS deck (PDF)' },
+  },
   'secure-os-deck': {
     subject: 'Your Secure OS playbook',
     body: 'Thank you for requesting the Secure OS playbook. We’ll send your copy shortly.',

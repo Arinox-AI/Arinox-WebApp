@@ -22,6 +22,7 @@ const Pricing = lazy(() => import('./pages/Pricing'));
 const MarketingSuite = lazy(() => import('./pages/MarketingSuite'));
 const FashionLifestyleSuite = lazy(() => import('./pages/FashionLifestyleSuite'));
 const IndustrialSuite = lazy(() => import('./pages/IndustrialSuite'));
+const ConstructionSuite = lazy(() => import('./pages/ConstructionSuite'));
 const SecureOsSuite = lazy(() => import('./pages/SecureOsSuite'));
 const DigitalTwinSuite = lazy(() => import('./pages/DigitalTwinSuite'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -99,6 +100,7 @@ const AppInner = () => {
               <Route path="/industries/marketing" element={<PageTransition><MarketingSuite /></PageTransition>} />
               <Route path="/industries/fashion-lifestyle" element={<PageTransition><FashionLifestyleSuite /></PageTransition>} />
               <Route path="/industries/industrial" element={<PageTransition><IndustrialSuite /></PageTransition>} />
+              <Route path="/industries/construction" element={<PageTransition><ConstructionSuite /></PageTransition>} />
               <Route path="/industries/secure" element={<PageTransition><SecureOsSuite /></PageTransition>} />
               <Route path="/industries/digital-twin" element={<PageTransition><DigitalTwinSuite /></PageTransition>} />
               <Route path="/industries/apparel" element={<Navigate to="/industries/fashion-lifestyle" replace />} />

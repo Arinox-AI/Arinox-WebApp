@@ -1,0 +1,23 @@
+<svg role="img" xmlns="http://www.w3.org/2000/svg" width="888" height="520" viewBox="0 0 888 520"><title>Construction OS - a tower under construction with a crane</title>
+<ellipse cx="444" cy="486" rx="400" ry="14" fill="#e8e7e4"/>
+<!-- finished tower -->
+<rect x="470" y="190" width="170" height="296" fill="#17171a"/>
+<g fill="#fff" opacity=".9"><rect x="486" y="208" width="26" height="20"/><rect x="522" y="208" width="26" height="20"/><rect x="558" y="208" width="26" height="20"/><rect x="594" y="208" width="26" height="20"/>
+<rect x="486" y="246" width="26" height="20"/><rect x="522" y="246" width="26" height="20"/><rect x="558" y="246" width="26" height="20"/><rect x="594" y="246" width="26" height="20"/>
+<rect x="486" y="284" width="26" height="20"/><rect x="522" y="284" width="26" height="20"/><rect x="558" y="284" width="26" height="20"/><rect x="594" y="284" width="26" height="20"/>
+<rect x="486" y="322" width="26" height="20"/><rect x="522" y="322" width="26" height="20"/><rect x="558" y="322" width="26" height="20"/><rect x="594" y="322" width="26" height="20"/></g>
+<rect x="486" y="360" width="26" height="20" fill="#ff6301"/><rect x="522" y="360" width="26" height="20" fill="#fff" opacity=".9"/><rect x="558" y="360" width="26" height="20" fill="#fff" opacity=".9"/><rect x="594" y="360" width="26" height="20" fill="#fff" opacity=".9"/>
+<!-- tower under construction: open frame -->
+<g fill="none" stroke="#17171a" stroke-width="6"><rect x="250" y="250" width="170" height="236"/><line x1="250" y1="329" x2="420" y2="329"/><line x1="250" y1="408" x2="420" y2="408"/><line x1="307" y1="250" x2="307" y2="486"/><line x1="364" y1="250" x2="364" y2="486"/></g>
+<rect x="244" y="240" width="182" height="12" fill="#e8e7e4"/><rect x="244" y="319" width="182" height="12" fill="#ff6301"/><rect x="244" y="398" width="182" height="12" fill="#e8e7e4"/>
+<!-- crane -->
+<rect x="196" y="70" width="14" height="416" fill="#17171a"/>
+<g stroke="#17171a" stroke-width="3" opacity=".55"><line x1="196" y1="110" x2="210" y2="150"/><line x1="210" y1="110" x2="196" y2="150"/><line x1="196" y1="170" x2="210" y2="210"/><line x1="210" y1="170" x2="196" y2="210"/><line x1="196" y1="230" x2="210" y2="270"/><line x1="210" y1="230" x2="196" y2="270"/><line x1="196" y1="290" x2="210" y2="330"/><line x1="210" y1="290" x2="196" y2="330"/><line x1="196" y1="350" x2="210" y2="390"/><line x1="210" y1="350" x2="196" y2="390"/></g>
+<rect x="110" y="64" width="400" height="12" fill="#17171a"/><rect x="104" y="58" width="30" height="24" fill="#ff6301"/>
+<polygon points="203,30 196,64 210,64" fill="#17171a"/>
+<line x1="203" y1="30" x2="470" y2="64" stroke="#17171a" stroke-width="2"/><line x1="203" y1="30" x2="118" y2="64" stroke="#17171a" stroke-width="2"/>
+<line x1="400" y1="76" x2="400" y2="190" stroke="#17171a" stroke-width="2"/><rect x="376" y="190" width="48" height="14" fill="#ff6301"/>
+<!-- ground details -->
+<rect x="680" y="446" width="110" height="40" fill="#e8e7e4"/><rect x="700" y="420" width="70" height="26" fill="#17171a"/><circle cx="702" cy="488" r="10" fill="#17171a"/><circle cx="768" cy="488" r="10" fill="#17171a"/>
+<rect x="60" y="456" width="70" height="30" fill="#e8e7e4"/><rect x="72" y="440" width="46" height="16" fill="#ff6301"/>
+</svg>

@@ -12,6 +12,7 @@ const dataModules = {
   marketingSuite: () => import('../src/data/marketingSuite.js'),
   fashionLifestyleSuite: () => import('../src/data/fashionLifestyleSuite.js'),
   industrialSuite: () => import('../src/data/industrialSuite.js'),
+  constructionSuite: () => import('../src/data/constructionSuite.js'),
   secureOsSuite: () => import('../src/data/secureOsSuite.js'),
   careers: () => import('../src/data/careers.js'),
   industries: () => import('../src/data/industries.js'),

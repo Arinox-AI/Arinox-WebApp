@@ -21,6 +21,7 @@ const pageModules = {
   MarketingSuite: () => import('../src/pages/MarketingSuite.jsx'),
   FashionLifestyleSuite: () => import('../src/pages/FashionLifestyleSuite.jsx'),
   IndustrialSuite: () => import('../src/pages/IndustrialSuite.jsx'),
+  ConstructionSuite: () => import('../src/pages/ConstructionSuite.jsx'),
   SecureOsSuite: () => import('../src/pages/SecureOsSuite.jsx'),
   DigitalTwinSuite: () => import('../src/pages/DigitalTwinSuite.jsx'),
   Contact: () => import('../src/pages/Contact.jsx'),
