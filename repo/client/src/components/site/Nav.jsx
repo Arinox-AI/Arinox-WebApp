@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { ChevronDown, ArrowRight, Landmark, HeartPulse, Factory, ShieldCheck, Building2, ShoppingBasket, Store, Cpu, Megaphone, Shirt, HardHat, Shield, Layers3 } from 'lucide-react'
+import { ChevronDown, ArrowRight, Landmark, HeartPulse, Factory, ShieldCheck, Building2, ShoppingBasket, Store, Cpu, Megaphone, Shirt, HardHat, Shield, Layers3, Users, Handshake, Briefcase } from 'lucide-react'
 import { Button } from './Button'
 import { nav } from '../../data/site'
 import { industryList } from '../../data/industryProfiles'
@@ -84,7 +84,7 @@ function NavDropdown({ item }) {
   )
 }
 
-/* Wide hover panel, shared by Products and Industries. The links are always
+/* Wide hover panel, shared by Products, Industries and Company. The links are always
    in the HTML (crawlable); open/closed is explicit state, so the panel
    closes on mouse leave, on any click, on route change and on Escape —
    a clicked link keeping focus can no longer hold it open. Keyboard: it
@@ -93,9 +93,9 @@ function NavDropdown({ item }) {
    `relative`, so the panel anchors to the sticky header's full width. */
 const ICONS = {
   Landmark, HeartPulse, Factory, ShieldCheck, Building2, ShoppingBasket, Store,
-  Cpu, Megaphone, Shirt, HardHat, Shield, Layers3,
+  Cpu, Megaphone, Shirt, HardHat, Shield, Layers3, Users, Handshake, Briefcase,
 }
-const PRODUCT_ICONS = {
+const ICON_BY_PATH = {
   '/commandcore': 'Cpu',
   '/industries/marketing': 'Megaphone',
   '/industries/fashion-lifestyle': 'Shirt',
@@ -103,12 +103,15 @@ const PRODUCT_ICONS = {
   '/industries/construction': 'HardHat',
   '/industries/secure': 'Shield',
   '/industries/digital-twin': 'Layers3',
+  '/people': 'Users',
+  '/partners': 'Handshake',
+  '/careers': 'Briefcase',
 }
 
-/* What a wide panel lists: Products from the nav data, Industries from the case data */
+/* What a wide panel lists: Products and Company from the nav data, Industries from the case data */
 const megaEntries = (item) =>
   item.group
-    ? item.group.map((c) => ({ to: c.to, label: c.label, note: c.note, icon: PRODUCT_ICONS[c.to] }))
+    ? item.group.map((c) => ({ to: c.to, label: c.label, note: c.note, icon: ICON_BY_PATH[c.to] }))
     : industryList.map((s) => ({ to: `/industry/${s.id}`, label: s.label, note: s.line, icon: s.icon }))
 
 function NavMega({ item }) {
@@ -159,7 +162,7 @@ function NavMega({ item }) {
       <div className={`absolute inset-x-0 top-full z-50 font-sans normal-case tracking-normal ${open ? 'block' : 'hidden'}`}>
         <div className="mx-auto max-w-6xl px-7">
           <div className="rounded-b-card border border-t-0 border-line bg-white p-5 shadow-[0_24px_40px_-24px_rgba(11,11,13,0.3)]">
-            <div className="grid gap-1 md:grid-cols-2 xl:grid-cols-4">
+            <div className={`grid gap-1 ${entries.length + (item.allLabel ? 1 : 0) === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2 xl:grid-cols-4'}`}>
               {entries.map((e) => {
                 const Icon = ICONS[e.icon] || Building2
                 return (
@@ -177,14 +180,17 @@ function NavMega({ item }) {
                   </Link>
                 )
               })}
-              <Link
-                to={item.to}
-                onClick={choose}
-                className="flex items-center justify-between rounded-btn border border-dashed border-line p-3.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ember-deep hover:bg-paper-2"
-              >
-                {item.allLabel || 'See all'}
-                <ArrowRight size={13} strokeWidth={2.2} aria-hidden />
-              </Link>
+              {/* Optional "see all" tile (item.allLabel); Company has none: its link is People */}
+              {item.allLabel && (
+                <Link
+                  to={item.to}
+                  onClick={choose}
+                  className="flex items-center justify-between rounded-btn border border-dashed border-line p-3.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ember-deep hover:bg-paper-2"
+                >
+                  {item.allLabel}
+                  <ArrowRight size={13} strokeWidth={2.2} aria-hidden />
+                </Link>
+              )}
             </div>
           </div>
         </div>

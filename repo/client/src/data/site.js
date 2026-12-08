@@ -26,6 +26,7 @@ export const nav = [
   {
     label: 'Company',
     to: '/people',
+    mega: true, /* wide hover panel, same as Products and Industries */
     group: [
       { to: '/people', label: 'People', note: 'Leadership and advisors' },
       { to: '/partners', label: 'Partners', note: 'Who we build with' },
