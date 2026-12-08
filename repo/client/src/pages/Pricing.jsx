@@ -210,20 +210,12 @@ export default function Pricing() {
         </div>
       </Section>
 
-      {/* ── FAQ (narrow 860px column) ────────────────────────────── */}
-      <section id="faq" className="scroll-mt-[72px] border-t border-line bg-paper py-14 md:py-[76px]">
-        <div className="mx-auto max-w-[860px] px-7">
-          <Reveal>
-            <Label>FAQ</Label>
-            <h2 className="mt-4 font-display text-3xl tracking-[-0.01em] md:text-[40px]">{pricingFaq.title}</h2>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <div className="mt-8">
-              <PricingFaq items={pricingFaq.items} />
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      {/* ── FAQ — same Section container as every other block, so its edge lines up ── */}
+      <Section id="faq" eyebrow="FAQ" title={pricingFaq.title} className="scroll-mt-[72px]">
+        <Reveal>
+          <PricingFaq items={pricingFaq.items} />
+        </Reveal>
+      </Section>
 
       {/* ── Closing band ─────────────────────────────────────────── */}
       <CtaBand

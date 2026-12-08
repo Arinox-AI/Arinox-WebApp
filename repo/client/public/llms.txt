@@ -1,0 +1,124 @@
+# Arinox AI
+
+> Arinox is an AI transformation company. We help large organisations implement private AI inside their own environment, strategy, deployment, integration, and operations, end to end. Built in India.
+
+Arinox AI is operated by Adisen Tech Private Limited (Registered in Bengaluru, Karnataka, India). Recognised by Startup India (DPIIT). Contact: assist@arinox.ai.
+
+## Products
+
+- [CommandCore](https://www.arinox.ai/commandcore): Our sovereign AI appliance: a self-contained micro-datacenter that brings compute, models, agentic intelligence and governance inside your perimeter.
+- [Marketing OS](https://www.arinox.ai/industries/marketing): An AI-native control plane for marketing: ads, funnel, footfall and CRM in one operating picture — you approve every move.
+- [Fashion & Lifestyle OS](https://www.arinox.ai/industries/fashion-lifestyle): One control plane across product development, sourcing, production, inventory and sales — for apparel, footwear, accessories, home goods, lifestyle products and workwear.
+- [Manufacturing OS](https://www.arinox.ai/industries/industrial): One control plane for factories, manufacturers, exporters and production-led businesses — production planning, materials, capacity, shop-floor visibility, quality and delivery commitments read together, so problems surface before they cost the shift.
+- [Construction OS](https://www.arinox.ai/industries/construction): Every project is six businesses in one — land, contracts, approvals, sales, site work and money. One AI-native chain links them, where every link carries proof, AI agents run the routine and people handle the exceptions.
+- [Secure OS](https://www.arinox.ai/industries/secure): One control plane for security operations: agents that attack and defend on your side of the wall, a perimeter that learns every attempt, files that refuse to move quietly.
+- [Digital Twin++](https://www.arinox.ai/industries/digital-twin): The sovereign, AI-native digital twin for government and defence sites: operations, security, assets, simulation, cyber and crisis response in one live picture — air-gapped, with a human approving every action.
+
+## Industries
+
+Index of all industries and case studies: https://www.arinox.ai/case-studies
+
+### [BFSI](https://www.arinox.ai/industry/bfsi)
+
+Regulatory context: RBI · SEBI · data residency.
+
+Across banking and financial services: an AI-orchestrated contact floor live at a PSU bank, autonomous tax data retrieval for mortgage operations, and an expense agent that pushes approved claims straight into the ERP with an audit trail of every action.
+
+- [One Cockpit for the Entire BPO Floor](https://www.arinox.ai/case-studies/one-cockpit-for-the-entire-bpo-floor): BPO OS unifies voice, chat, video and email into one AI-orchestrated layer. A Tier-1 AI agent resolves 40%+ of queries autonomously across 15 languages, 24x7. AI Assist coaches agents live with next-best-reply suggestions, and tri-modal sentiment analysis reads text, tone and facial cues together.
+- [Autonomous Tax Data Retrieval](https://www.arinox.ai/case-studies/autonomous-tax-data-retrieval): A three-agent system integrated with your CCaaS and RETS. Voice AI places and navigates outbound IVR calls autonomously, transcript and QC validates every call against the RETS schema, and Vision AI runs overnight to pre-clear 60%+ of the daily workload at 95% accuracy.
+- [AI-Powered Expense Management Agent](https://www.arinox.ai/case-studies/ai-powered-expense-management-agent): Employees submit expenses in natural language, and the agent extracts receipt data with adaptive OCR, applies real-time currency conversion, validates against policy, and pushes approved claims straight into the ERP. Finance reviews only flagged exceptions, with an immutable audit trail of every action.
+
+### [Healthcare](https://www.arinox.ai/industry/healthcare)
+
+Regulatory context: HIPAA · DPDP · clinical sovereignty.
+
+Agents for hospitals and healthcare operations: first-touch patient queries handled inside the hospital network, claims processed at roughly double the throughput, and clinical protocols kept through staff turnover with every answer cited to its source.
+
+- [Patient Triage & Coordination](https://www.arinox.ai/case-studies/patient-triage-and-coordination): First-touch patient queries handled by AI inside the hospital network, triage time cut by more than half, staff freed for complex care.
+- [Claims Processing](https://www.arinox.ai/case-studies/claims-processing): Throughput per claims processor roughly doubled; re-submission errors halved.
+- [Knowledge Continuity](https://www.arinox.ai/case-studies/knowledge-continuity): Zero protocol loss on staff rotation; onboarding materially faster, with every answer cited to its source document.
+
+### [Manufacturing](https://www.arinox.ai/industry/manufacturing)
+
+Regulatory context: Industry 4.0 · IP protection · OT security.
+
+Agents for factories and manufacturers: demand forecasting that cuts surplus inventory, predictive maintenance that flags drift before failure, constraint-aware production scheduling, and a multi-agent pipeline that processes 100K+ part lines without adding headcount.
+
+- [Inventory & Demand Forecasting](https://www.arinox.ai/case-studies/inventory-and-demand-forecasting): Double-digit inventory reduction with materially better forecast accuracy, planners approve, systems execute.
+- [Predictive Maintenance](https://www.arinox.ai/case-studies/predictive-maintenance): Maintenance shifts from reactive to planned, machines flag drift before failure, work orders ranked by risk.
+- [Production Scheduling](https://www.arinox.ai/case-studies/production-scheduling): Constraint-aware scheduling that re-plans in minutes when a line breaks down, throughput up meaningfully in a 90-day pilot.
+- [Enterprise-Scale Data Intelligence](https://www.arinox.ai/case-studies/enterprise-scale-data-intelligence): A multi-agent pipeline extracts, classifies and validates each part line, cross-references vendor databases and schemas, and routes only flagged anomalies to human review. Processing a page takes seconds, and the marginal cost per additional item is near zero, so the pipeline scales without adding headcount.
+
+### [Defence](https://www.arinox.ai/industry/defence)
+
+Regulatory context: Classified networks · air-gapped · MoD.
+
+Deployed on classified, air-gapped networks with zero cloud dependency: multi-source situational awareness with the National Data Centre, geospatial analysis on edge hardware, a live ledger of critical assets, and drone threat detection that gives the operator a ranked, explainable read.
+
+- [Situational Awareness](https://www.arinox.ai/case-studies/situational-awareness): Deployed within the classified network: multi-source intelligence fused into one operational picture, alert triage cut dramatically, zero cloud dependency at that layer.
+- [Geospatial & Sentinel Analysis](https://www.arinox.ai/case-studies/geospatial-and-sentinel-analysis): Days of manual imagery processing compressed to near-real-time, automated change detection at scale, pushed straight into existing GIS workflows.
+- [Logistics & Asset Intelligence](https://www.arinox.ai/case-studies/logistics-and-asset-intelligence): A live, self-reconciling ledger of critical assets, manual stock-takes eliminated, every custody change stamped into an immutable audit trail.
+- [Drone Threat Detection & Decision Support](https://www.arinox.ai/case-studies/drone-threat-detection-and-decision-support): A decision-support system that works on real-time camera data from the drone. The agent identifies the threat as it appears, captures and analyses the image, and returns a ranked, explainable read to the operator, so decisions can be made in the moment.
+
+### [Government](https://www.arinox.ai/industry/government)
+
+Regulatory context: Sovereign mandate · data localisation · audit trail.
+
+Agents for public bodies: round-the-clock tender monitoring with alerts within hours of publication, policy precedents kept through officer rotation with answers cited to source, and cross-department analytics across disconnected citizen databases.
+
+- [Tender Intelligence (TIAR)](https://www.arinox.ai/case-studies/tender-intelligence-tiar): Round-the-clock portal coverage with alerts within hours of publication; bid win rates more than doubled.
+- [Policy & Knowledge Continuity](https://www.arinox.ai/case-studies/policy-and-knowledge-continuity): Zero knowledge loss on officer rotation, incoming officers query precedents in natural language and draft briefs significantly faster, always cited to source.
+- [Public Service Analytics](https://www.arinox.ai/case-studies/public-service-analytics): Cross-department reporting several times faster, with anomalies across schemes surfaced that were previously invisible.
+
+### [FMCG](https://www.arinox.ai/industry/fmcg)
+
+Regulatory context: Supply chain · demand planning · retail analytics.
+
+Agents across the FMCG chain: demand forecasting and replenishment, live distributor visibility for route-to-market, outlet-level shelf and out-of-stock detection, and one governed data layer across seven-plus business units.
+
+- [Demand Forecasting & Replenishment](https://www.arinox.ai/case-studies/demand-forecasting-and-replenishment): Stockouts down sharply, inventory carrying costs materially lower, plans respect MOQs and warehouse capacity automatically.
+- [Route-to-Market Intelligence](https://www.arinox.ai/case-studies/route-to-market-intelligence): Live distributor visibility, even offline, with secondary sales up double digits across most pilot regions.
+- [Shelf & Out-of-Stock Detection](https://www.arinox.ai/case-studies/shelf-and-out-of-stock-detection): Monthly audits became daily, outlet-level signals, out-of-stocks caught faster, planogram compliance up.
+- [Golden Record & Enterprise Data Unification](https://www.arinox.ai/case-studies/golden-record-and-enterprise-data-unification): Disconnected systems are consolidated into one governed data layer. A full-funnel intelligence layer combines transactional, behavioural and engagement data, and AI-driven segmentation is activated in real time, giving every team a single source of truth.
+- [Real-Time Context Orchestration](https://www.arinox.ai/case-studies/real-time-context-orchestration): Six core signals, identity, transactions, open issues, interaction history, behaviour and engagement, are resolved in real time and delivered to front-line dashboards the moment an interaction starts, cutting repeated questions and shortening handling time.
+
+### [Retail](https://www.arinox.ai/industry/retail)
+
+Regulatory context: DPDP · PCI-DSS · CCTV privacy.
+
+Agents for stores and contact centres: every customer call scored instead of a sample, incentive payouts computed with a full audit trail, and existing CCTV turned into a decision layer for staffing, service and sales.
+
+- [Call & Interaction Intelligence](https://www.arinox.ai/case-studies/call-and-interaction-intelligence): Every customer call scored instead of a sample, quality and sentiment tracked by store and agent, complaints and upsell opportunities surfaced within minutes of hang-up.
+- [Incentive & Payroll Intelligence](https://www.arinox.ai/case-studies/incentive-and-payroll-intelligence): Payout cycles dramatically faster, with disputes eliminated over a multi-month production run, every computation fully auditable.
+- [CCTV & Store Video Intelligence](https://www.arinox.ai/case-studies/cctv-and-store-video-intelligence): Existing CCTV becomes a decision layer: employee performance and service quality scored, customer satisfaction read from dwell and queue behaviour, and sales and next-visit (churn) predicted from footfall patterns, actions that boost sales and lift staff performance.
+
+### [Specialist agents](https://www.arinox.ai/case-studies)
+
+Regulatory context: Specialised agentic apps, deployed on KOGO OS.
+
+- [Full-Stack AI Marketing OS](https://www.arinox.ai/case-studies/full-stack-ai-marketing-os): A full-stack AI marketing OS: a specialised agentic app that builds the brand and runs an entire agency end to end, from strategy and creative to media and reporting, deployed on KOGO OS.
+- [Supply Chain Agent](https://www.arinox.ai/case-studies/supply-chain-agent): Agents source, replenish and monitor suppliers against live demand, keeping stock, lead times and supplier performance current without a manual chase.
+
+## Verified deployment: National Data Centre (NDC)
+
+Sovereign AI in service of national security.
+
+Inside a National Data Centre (NDC) environment, Arinox deployed a fully sovereign AI system on CommandCore infrastructure, air-gapped, open-source models only, zero cloud dependency at that layer.
+
+Multi-source intelligence feeds are fused into a single operational picture. Alerts are triaged against context and surfaced to decision-makers as ranked, explainable summaries, turning what took hours of manual effort into minutes, with every inference auditable.
+
+## Figures
+
+Each figure on the site carries its basis: client outcome (published on this site), earlier figure (published on an earlier version of the site), platform capability (not a client outcome), industry benchmark (not a client result), or on request (not cleared to publish). Read figures on the case pages with that basis.
+
+## Pages
+
+- [CommandCore](https://www.arinox.ai/commandcore): the sovereign AI appliance
+- [All products](https://www.arinox.ai/industries): the product line
+- [Pricing](https://www.arinox.ai/pricing): how engagements are priced
+- [Get your AI roadmap](https://www.arinox.ai/get-started): client intake
+- [People](https://www.arinox.ai/people): leadership and advisors
+- [Partners](https://www.arinox.ai/partners): who we build with
+- [Careers](https://www.arinox.ai/careers): open roles
+- [Blog](https://www.arinox.ai/blog): articles and research
+- [Contact](https://www.arinox.ai/contact): book a call

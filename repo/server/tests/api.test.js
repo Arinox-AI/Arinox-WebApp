@@ -30,6 +30,8 @@ describe('SEO endpoints', () => {
     expect(res.text).toContain('/industries/industrial');
     expect(res.text).toContain('/industries/secure');
     expect(res.text).toContain('/industries/digital-twin');
+    expect(res.text).toContain('/industry/defence');
+    expect(res.text).toContain('/industry/retail');
     expect(res.text).toContain('/privacy');
     expect(res.text).toContain('/terms');
   });
@@ -39,6 +41,7 @@ describe('SEO endpoints', () => {
     expect(res.status).toBe(200);
     expect(res.text).toContain('User-agent: *');
     expect(res.text).toContain('Sitemap: https://www.arinox.ai/sitemap.xml');
+    expect(res.text).toContain('/llms.txt');
   });
 });
 
@@ -83,6 +86,27 @@ describe('blog SEO surfaces', () => {
     const res = await request(app).get('/case-studies/situational-awareness');
     expect(res.status).toBe(200);
     expect(res.text).toContain('rel="canonical" href="https://www.arinox.ai/case-studies/situational-awareness"');
+  });
+
+  it('GET /case-studies serves the industries index shell with an ItemList', async () => {
+    const res = await request(app).get('/case-studies');
+    expect(res.status).toBe(200);
+    expect(res.text).toContain('rel="canonical" href="https://www.arinox.ai/case-studies"');
+    expect(res.text).toContain('ItemList');
+    expect(res.text).toContain('https://www.arinox.ai/industry/retail');
+  });
+
+  it('GET /industry/:id serves per-industry metas and a canonical in the shell', async () => {
+    const res = await request(app).get('/industry/defence');
+    expect(res.status).toBe(200);
+    expect(res.text).toContain('rel="canonical" href="https://www.arinox.ai/industry/defence"');
+    expect(res.text).toContain('Private AI for Defence');
+  });
+
+  it('GET /industry/:unknown falls back to the case-studies canonical', async () => {
+    const res = await request(app).get('/industry/nope');
+    expect(res.status).toBe(200);
+    expect(res.text).toContain('rel="canonical" href="https://www.arinox.ai/case-studies"');
   });
 
   it('GET /sitemap.xml still lists static pages when Supabase is unconfigured', async () => {

@@ -75,14 +75,16 @@ const { seoOrigin } = require('./utils/seoOrigin');
 const seo = require('./controllers/seoController');
 app.get('/blog', seo.blogIndex);
 app.get('/blog/:slug', seo.blogSlug);
+app.get('/case-studies', seo.caseStudiesIndex);
 app.get('/case-studies/:slug', seo.caseStudySlug);
+app.get('/industry/:id', seo.industrySlug);
 app.get('/rss.xml', seo.blogRss);
 
 // Sitemap XML (SEO) - static page URLs + published blog slugs (best effort).
 app.get('/sitemap.xml', async (req, res) => {
   const base = seoOrigin();
   const lastmod = new Date().toISOString().split('T')[0];
-  const pages = ['', '/commandcore', '/case-studies', '/industries', '/industries/marketing', '/industries/fashion-lifestyle', '/industries/industrial', '/industries/construction', '/industries/secure', '/industries/digital-twin', '/partners', '/people', '/get-started', '/pricing', '/blog', '/careers', '/contact', '/privacy', '/terms'];
+  const pages = ['', '/commandcore', '/case-studies', '/industry/bfsi', '/industry/healthcare', '/industry/manufacturing', '/industry/defence', '/industry/government', '/industry/fmcg', '/industry/retail', '/industries', '/industries/marketing', '/industries/fashion-lifestyle', '/industries/industrial', '/industries/construction', '/industries/secure', '/industries/digital-twin', '/partners', '/people', '/get-started', '/pricing', '/blog', '/careers', '/contact', '/privacy', '/terms'];
   let blogSlugs = [];
   try {
     blogSlugs = await seo.publishedSlugs();
@@ -98,7 +100,7 @@ ${blogSlugs.map((s) => url(`/blog/${s}`, '0.6')).join('\n')}
 
 app.get('/robots.txt', (req, res) => {
   const base = seoOrigin();
-  res.type('text/plain').send(`User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
+  res.type('text/plain').send(`User-agent: *\nAllow: /\n\n# Plain-text site summary for AI answer engines\n# ${base}/llms.txt\n\nSitemap: ${base}/sitemap.xml\n`);
 });
 
 app.get('/health', (req, res) => res.json({ status: 'ok', env: process.env.NODE_ENV }));

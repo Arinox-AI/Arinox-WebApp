@@ -18,6 +18,7 @@ const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const Careers = lazy(() => import('./pages/Careers'));
 const Industries = lazy(() => import('./pages/Industries'));
+const IndustryDetail = lazy(() => import('./pages/IndustryDetail'));
 const Pricing = lazy(() => import('./pages/Pricing'));
 const MarketingSuite = lazy(() => import('./pages/MarketingSuite'));
 const FashionLifestyleSuite = lazy(() => import('./pages/FashionLifestyleSuite'));
@@ -93,6 +94,7 @@ const AppInner = () => {
               <Route path="/commandcore" element={<PageTransition><CommandCore /></PageTransition>} />
               <Route path="/case-studies" element={<PageTransition><CaseStudies /></PageTransition>} />
               <Route path="/case-studies/:slug" element={<PageTransition><CaseStudyDetail /></PageTransition>} />
+              <Route path="/industry/:id" element={<PageTransition><IndustryDetail /></PageTransition>} />
               <Route path="/industries" element={<PageTransition><Industries /></PageTransition>} />
               <Route path="/pricing" element={<PageTransition><Pricing /></PageTransition>} />
               {/* The Price Discovery wizard became the client intake page (/get-started) */}

@@ -16,7 +16,7 @@
   ],
   "routes": [
     {
-      "src": "^/(?!api/|blog(?:/|$)|case-studies/|sitemap\\.xml$|rss\\.xml$|robots\\.txt$|health$).*",
+      "src": "^/(?!api/|blog(?:/|$)|case-studies(?:/|$)|industry/|sitemap\\.xml$|rss\\.xml$|robots\\.txt$|health$).*",
       "headers": {
         "X-Frame-Options": "SAMEORIGIN",
         "Content-Security-Policy": "frame-ancestors 'self'",
@@ -48,7 +48,9 @@
     { "src": "/health", "dest": "/api/index.js" },
     { "src": "/blog", "dest": "/api/index.js" },
     { "src": "/blog/(.*)", "dest": "/api/index.js" },
+    { "src": "/case-studies", "dest": "/api/index.js" },
     { "src": "/case-studies/(.*)", "dest": "/api/index.js" },
+    { "src": "/industry/(.*)", "dest": "/api/index.js" },
     { "handle": "filesystem" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]

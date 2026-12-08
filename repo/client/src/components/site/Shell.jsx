@@ -66,7 +66,7 @@ export function Footer() {
           <div>
             <h5 className="mb-3.5 text-sm font-medium text-ink-faint">Resources</h5>
             <FooterLink to="/pricing">Pricing</FooterLink>
-            <FooterLink to="/case-studies">Case studies</FooterLink>
+            <FooterLink to="/case-studies">Industries &amp; case studies</FooterLink>
             <FooterLink to="/blog">Blog</FooterLink>
             <FooterLink to="/careers">Careers</FooterLink>
             <FooterLink to="/partners">Partners</FooterLink>

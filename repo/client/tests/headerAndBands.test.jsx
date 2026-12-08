@@ -31,8 +31,10 @@ afterEach(cleanup);
 
 describe('nav data', () => {
   it('has exactly five items, without Home, Contact or the roadmap button', () => {
-    expect(nav.map((i) => i.label)).toEqual(['Products', 'Pricing', 'Case studies', 'Company', 'Blog']);
-    expect(nav.find((i) => i.label === 'Case studies').to).toBe('/case-studies');
+    expect(nav.map((i) => i.label)).toEqual(['Products', 'Pricing', 'Industries', 'Company', 'Blog']);
+    const industries = nav.find((i) => i.label === 'Industries');
+    expect(industries.to).toBe('/case-studies');
+    expect(industries.mega).toBe(true);
     const company = nav.find((i) => i.label === 'Company');
     expect(company.to).toBe('/people');
     expect(company.group.map((c) => c.to)).toEqual(['/people', '/partners', '/careers']);

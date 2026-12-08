@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, ArrowRight, Landmark, HeartPulse, Factory, ShieldCheck, Building2, ShoppingBasket, Store } from 'lucide-react'
 import { Button } from './Button'
 import { nav } from '../../data/site'
+import { industryList } from '../../data/industryProfiles'
 
 /* Minimal dropdown: opens on hover and on keyboard focus, closes on leave,
    blur or Escape. The panel sits inside the header so there is no hover gap. */
@@ -83,6 +84,66 @@ function NavDropdown({ item }) {
   )
 }
 
+/* Wide hover panel for Industries. Plain HTML + CSS: the links are always in
+   the page (crawlable), hover/focus only shows them, no state, timers or
+   animation. The wrapper is as tall as the header so there is no hover gap,
+   and the panel anchors to the sticky header (wrapper is not `relative`). */
+const ICONS = { Landmark, HeartPulse, Factory, ShieldCheck, Building2, ShoppingBasket, Store }
+
+function NavMega({ item }) {
+  const [hide, setHide] = useState(false)
+  const { pathname } = useLocation()
+  const active = pathname === item.to || pathname.startsWith('/industry/')
+
+  return (
+    <div className="group flex h-[68px] items-center" onMouseLeave={() => setHide(false)}>
+      <NavLink
+        to={item.to}
+        className={`flex items-center gap-1 whitespace-nowrap pb-1 transition-colors duration-150 ${active ? 'text-ink shadow-[inset_0_-2px_0_var(--color-ember)]' : 'text-ink-soft hover:text-ink'}`}
+        aria-haspopup="true"
+        onClick={() => setHide(true)}
+      >
+        {item.label}
+        <ChevronDown size={12} strokeWidth={2.2} aria-hidden />
+      </NavLink>
+
+      <div className={`absolute inset-x-0 top-full z-50 hidden font-sans normal-case tracking-normal group-hover:block group-focus-within:block ${hide ? '!hidden' : ''}`}>
+        <div className="mx-auto max-w-6xl px-7">
+          <div className="rounded-b-card border border-t-0 border-line bg-white p-5 shadow-[0_24px_40px_-24px_rgba(11,11,13,0.3)]">
+            <div className="grid gap-1 md:grid-cols-2 xl:grid-cols-4">
+              {industryList.map((s) => {
+                const Icon = ICONS[s.icon] || Building2
+                return (
+                  <Link
+                    key={s.id}
+                    to={`/industry/${s.id}`}
+                    onClick={() => setHide(true)}
+                    className="block rounded-btn p-3.5 hover:bg-paper-2 focus-visible:bg-paper-2"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Icon size={17} strokeWidth={1.9} className="shrink-0 text-ember-deep" aria-hidden />
+                      <span className="font-display text-[18px] leading-tight tracking-[-0.01em] text-ink">{s.label}</span>
+                    </span>
+                    <span className="mt-1.5 block text-[13px] leading-snug text-ink-soft">{s.line}</span>
+                  </Link>
+                )
+              })}
+              <Link
+                to={item.to}
+                onClick={() => setHide(true)}
+                className="flex items-center justify-between rounded-btn border border-dashed border-line p-3.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ember-deep hover:bg-paper-2"
+              >
+                All case studies
+                <ArrowRight size={13} strokeWidth={2.2} aria-hidden />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function navCls({ isActive }) {
   return `whitespace-nowrap text-[12.5px] transition-colors duration-150 pb-1 ${
     isActive ? 'text-ink shadow-[inset_0_-2px_0_var(--color-ember)]' : 'text-ink-soft hover:text-ink'
@@ -100,9 +161,11 @@ export function Nav() {
   }, [open])
 
   const mobile = nav.flatMap((item) =>
-    item.group
-      ? [{ label: item.label, to: item.to, heading: true }, ...item.group]
-      : [item]
+    item.mega
+      ? [{ label: item.label, to: item.to, heading: true }, ...industryList.map((s) => ({ to: `/industry/${s.id}`, label: s.label }))]
+      : item.group
+        ? [{ label: item.label, to: item.to, heading: true }, ...item.group]
+        : [item]
   )
 
   return (
@@ -116,7 +179,9 @@ export function Nav() {
           {nav.map((item, i) => (
             <span key={item.label} className="flex items-center">
               {i > 0 && <span className="px-1.5 text-ink-faint xl:px-2.5" aria-hidden>·</span>}
-              {item.group ? (
+              {item.mega ? (
+                <NavMega item={item} />
+              ) : item.group ? (
                 <NavDropdown item={item} />
               ) : (
                 <NavLink to={item.to} className={navCls} end={item.to === '/'}>

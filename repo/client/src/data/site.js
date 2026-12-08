@@ -20,7 +20,8 @@ export const nav = [
     ],
   },
   { label: 'Pricing', to: '/pricing' },
-  { label: 'Case studies', to: '/case-studies' },
+  /* Wide hover panel (mega): rendered from data/industryProfiles, not a group */
+  { label: 'Industries', to: '/case-studies', mega: true },
   {
     label: 'Company',
     to: '/people',
