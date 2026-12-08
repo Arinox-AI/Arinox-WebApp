@@ -141,7 +141,7 @@ if (process.env.NODE_ENV === 'production') {
 app.use(notFound);
 app.use(errorHandler);
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5001;
 
 // Vercel serverless: export the app and let the platform handle listening.
 // Run directly (node src/app.js) → start the HTTP server as before.
