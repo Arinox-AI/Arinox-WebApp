@@ -9,6 +9,7 @@ export const nav = [
     label: 'Products',
     to: '/industries',
     allLabel: 'All products',
+    mega: true, /* wide hover panel, same as Industries */
     group: [
       { to: '/commandcore', label: 'CommandCore', note: 'Sovereign AI appliance' },
       { to: '/industries/marketing', label: 'Marketing OS', note: 'Signals in, decisions out' },
@@ -21,7 +22,7 @@ export const nav = [
   },
   { label: 'Pricing', to: '/pricing' },
   /* Wide hover panel (mega): rendered from data/industryProfiles, not a group */
-  { label: 'Industries', to: '/case-studies', mega: true },
+  { label: 'Industries', to: '/case-studies', allLabel: 'All case studies', mega: true },
   {
     label: 'Company',
     to: '/people',
