@@ -162,42 +162,8 @@ const Home = () => {
         </div>
       </Section>
 
-      {/* Customers: deployed, not demoed */}
-      <Section border={false}>
-        <Label>{home.proof.label}</Label>
-        <div className="mt-5 flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
-          <h2 className="max-w-2xl font-display text-[34px] leading-[1.08] tracking-[-0.02em] md:text-[46px]">
-            {home.proof.title}
-          </h2>
-          <p className="max-w-xs text-[15px] leading-relaxed text-ink-soft">{home.proof.note}</p>
-        </div>
-        <div className="mt-12 grid gap-x-12 gap-y-12 md:grid-cols-3">
-          {proofCases.map((c) => (
-            <div key={c.slug} className="relative flex flex-col pt-6">
-              <DrawRule />
-              <div className="mb-6 flex h-[120px] items-center">
-                <img src={c.image} alt="" loading="lazy" className="max-h-full w-auto max-w-full object-contain object-left" />
-              </div>
-              <CountUp value={c.value} className="num block font-display text-[48px] leading-none tracking-[-0.03em] text-ink" />
-              <p className="mt-3 font-mono text-[11.5px] uppercase tracking-[0.1em] text-ink-faint">{c.metric}</p>
-              <h3 className="mt-6 font-display text-[22px] leading-tight tracking-[-0.01em]">{c.title}</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{c.line}</p>
-              <Link
-                to={`/case-studies/${c.slug}`}
-                className="mt-auto self-start pt-5 border-b border-ink/40 pb-0.5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-ink transition-colors hover:border-ember hover:text-ember-deep"
-              >
-                {home.proof.linkLabel} {'→'}
-              </Link>
-            </div>
-          ))}
-        </div>
-        <div className="mt-10">
-          <Button to="/case-studies" variant="ghost" size="sm">{home.proof.button}</Button>
-        </div>
-      </Section>
-
       {/* The method, big numerals, no tiles */}
-      <Section border>
+      <Section border={false}>
         <Label>{home.method.label}</Label>
         <div className="mt-5 flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
           <h2 className="max-w-2xl font-display text-[34px] leading-[1.08] tracking-[-0.02em] md:text-[46px]">
@@ -336,9 +302,39 @@ const Home = () => {
             </div>
           ))}
         </div>
+      </Section>
 
+      {/* Customers: deployed, not demoed. Proof comes last, after the solution it proves. */}
+      <Section border>
+        <Label>{home.proof.label}</Label>
+        <div className="mt-5 flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+          <h2 className="max-w-2xl font-display text-[34px] leading-[1.08] tracking-[-0.02em] md:text-[46px]">
+            {home.proof.title}
+          </h2>
+          <p className="max-w-xs text-[15px] leading-relaxed text-ink-soft">{home.proof.note}</p>
+        </div>
+        <div className="mt-12 grid gap-x-12 gap-y-12 md:grid-cols-3">
+          {proofCases.map((c) => (
+            <div key={c.slug} className="relative flex flex-col pt-6">
+              <DrawRule />
+              <div className="mb-6 flex h-[120px] items-center">
+                <img src={c.image} alt="" loading="lazy" className="max-h-full w-auto max-w-full object-contain object-left" />
+              </div>
+              <CountUp value={c.value} className="num block font-display text-[48px] leading-none tracking-[-0.03em] text-ink" />
+              <p className="mt-3 font-mono text-[11.5px] uppercase tracking-[0.1em] text-ink-faint">{c.metric}</p>
+              <h3 className="mt-6 font-display text-[22px] leading-tight tracking-[-0.01em]">{c.title}</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{c.line}</p>
+              <Link
+                to={`/case-studies/${c.slug}`}
+                className="mt-auto self-start pt-5 border-b border-ink/40 pb-0.5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-ink transition-colors hover:border-ember hover:text-ember-deep"
+              >
+                {home.proof.linkLabel} {'→'}
+              </Link>
+            </div>
+          ))}
+        </div>
         <div className="mt-10">
-          <Button to="/case-studies" variant="ghost" size="sm">See the deployments</Button>
+          <Button to="/case-studies" variant="ghost" size="sm">{home.proof.button}</Button>
         </div>
       </Section>
 
