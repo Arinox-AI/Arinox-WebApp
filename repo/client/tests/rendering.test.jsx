@@ -127,19 +127,23 @@ describe('header navigation', () => {
 });
 
 describe('footer', () => {
-  it('links to the pricing page from the Resources column', async () => {
+  it('links to Pricing overview from the Company column, and to YouTube and LinkedIn', async () => {
     renderAt('/');
     await heading(/ai native/i);
     const footer = within(screen.getByRole('contentinfo'));
 
-    const resources = within(screen.getByRole('heading', { name: 'Resources' }).parentElement);
-    const pricing = resources.getByRole('link', { name: 'Pricing' });
+    const company = within(screen.getByRole('heading', { name: 'Company' }).parentElement);
+    const pricing = company.getByRole('link', { name: 'Pricing overview' });
     expect(pricing.getAttribute('href')).toBe('/pricing');
 
-    // Pricing belongs to Resources, not to the Product column.
-    const product = within(screen.getByRole('heading', { name: 'Product' }).parentElement);
-    expect(product.queryByRole('link', { name: 'Pricing' })).toBeNull();
-    expect(footer.getByRole('link', { name: 'Pricing' })).toBeTruthy();
+    // Pricing belongs to Company, not to the Products column.
+    const products = within(screen.getByRole('heading', { name: 'Products' }).parentElement);
+    expect(products.queryByRole('link', { name: /pricing/i })).toBeNull();
+
+    const social = within(screen.getByRole('heading', { name: 'Follow us' }).parentElement);
+    expect(social.getByRole('link', { name: 'YouTube' }).getAttribute('href')).toBe('https://youtube.com/@arinoxai');
+    expect(social.getByRole('link', { name: 'LinkedIn' })).toBeTruthy();
+    expect(footer.getByRole('heading', { name: 'Industries' })).toBeTruthy();
   }, 30000);
 });
 

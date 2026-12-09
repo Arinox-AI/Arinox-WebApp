@@ -206,36 +206,29 @@ const IndustryDetail = () => {
         }}
       />
 
-      {/* Hero — dark; the industry name is the graphic */}
-      <section className="relative overflow-hidden bg-void px-7 pt-10 text-white md:pt-14">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute -bottom-[0.22em] left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-display text-[clamp(110px,19vw,300px)] leading-none tracking-[-0.05em] text-white/[0.045]"
-        >
-          {label}
-        </span>
-
+      {/* Hero — light, same pattern as the Products pages */}
+      <section className="relative overflow-hidden border-b border-line px-7 pt-10 md:pt-14">
         <div className="relative mx-auto max-w-6xl">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-sans text-[13.5px] text-ghost">
-            <Link to="/case-studies" className="transition-colors hover:text-phos">Industries</Link>
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-sans text-[13.5px] text-ink-soft">
+            <Link to="/case-studies" className="transition-colors hover:text-ink">Industries</Link>
             <span aria-hidden>/</span>
-            <span className="text-phos">{label}</span>
+            <span className="text-ink">{label}</span>
           </nav>
 
           <div className="mt-10 grid gap-x-16 gap-y-12 pb-14 lg:grid-cols-[1fr_340px] lg:items-end md:pb-20">
             <div>
-              <p className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.16em] text-ember">
+              <p className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.16em] text-ember-deep">
                 <span className="num">{num(position)} / {num(industryList.length - 1)}</span>
                 <span className="h-px w-8 bg-ember/60" aria-hidden />
                 {label}
               </p>
-              <h1 className="mt-5 max-w-[15ch] font-display text-[46px] leading-[1.02] tracking-[-0.03em] text-phos md:text-[76px]">
+              <h1 className="mt-5 max-w-[15ch] font-display text-[46px] leading-[1.04] tracking-[-0.025em] md:text-[68px]">
                 {industry.h1Lead} <span className="text-ember">{industry.h1Accent}</span>
               </h1>
-              <p className="mt-7 max-w-[56ch] text-[18px] leading-relaxed text-ghost">{summary}</p>
+              <p className="mt-7 max-w-[56ch] text-[18px] leading-relaxed text-ink-soft">{summary}</p>
               <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
                 <Button to="/contact" variant="ember">Book a call</Button>
-                <a href="#built" className="inline-flex items-center gap-2 font-sans text-[15px] font-medium text-phos transition-colors hover:text-ember">
+                <a href="#built" className="inline-flex items-center gap-2 font-sans text-[15px] font-medium text-ink transition-colors hover:text-ember-deep">
                   See what we have built
                   <ArrowDown size={15} strokeWidth={2.2} aria-hidden />
                 </a>
@@ -243,15 +236,15 @@ const IndustryDetail = () => {
             </div>
 
             {highlights.length > 0 && (
-              <Perimeter tone="light" className="bg-white/[0.03] px-7 py-6 backdrop-blur-[2px]">
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ghost">Selected figures</p>
+              <Perimeter className="bg-white px-7 py-6">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint">Selected figures</p>
                 <dl className="mt-5 space-y-6">
                   {highlights.map((m) => (
                     <div key={m.label}>
-                      <dd className="num font-display text-[44px] leading-none tracking-[-0.025em] text-phos">{m.value}</dd>
-                      <dt className="mt-2 text-[14px] leading-snug text-ghost">{m.label}</dt>
+                      <dd className="num font-display text-[44px] leading-none tracking-[-0.025em] text-ink">{m.value}</dd>
+                      <dt className="mt-2 text-[14px] leading-snug text-ink-soft">{m.label}</dt>
                       {m.tag && (
-                        <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.1em] text-ghost/70" title={metricBasis[m.basis]?.title}>
+                        <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.1em] text-ink-faint" title={metricBasis[m.basis]?.title}>
                           {m.tag}
                         </p>
                       )}
@@ -263,11 +256,11 @@ const IndustryDetail = () => {
           </div>
 
           {/* Operating constraints strip */}
-          <div className="relative flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/15 py-5">
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ghost">Regulatory context</span>
+          <div className="relative flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line py-5">
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint">Regulatory context</span>
             {constraints.map((t, i) => (
-              <span key={t} className="flex items-center gap-6 font-sans text-[15px] text-phos">
-                {i > 0 && <span className="h-3.5 w-px bg-white/20" aria-hidden />}
+              <span key={t} className="flex items-center gap-6 font-sans text-[15px] text-ink">
+                {i > 0 && <span className="h-3.5 w-px bg-line" aria-hidden />}
                 {t}
               </span>
             ))}

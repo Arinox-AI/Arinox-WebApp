@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import { Button } from './Button'
 import { HalftoneBackground } from './HalftoneBackground'
-import { LinkedinIcon } from './Icons'
+import { LinkedinIcon, YoutubeIcon } from './Icons'
 import { company } from '../../data/site'
+import { industryList } from '../../data/industryProfiles'
 
 export function CtaBand({ title, offer, primary = { label: 'Book a call', to: '/contact' }, secondary, facts }) {
   return (
@@ -45,53 +46,52 @@ export function Footer() {
         className="pointer-events-none absolute -bottom-10 -right-6 h-[clamp(220px,34vw,420px)] w-auto select-none opacity-[0.08]"
       />
       <div className="relative z-10 mx-auto max-w-6xl px-7 pb-12 pt-16">
-        <div className="grid grid-cols-2 gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
-          <div className="col-span-2 md:col-span-1">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3 lg:grid-cols-[1.5fr_repeat(5,1fr)]">
+          <div className="col-span-2 md:col-span-3 lg:col-span-1">
             <img src="/images/brand/logo-black.webp" alt="Arinox" loading="lazy" className="mb-4 h-[22px] w-auto" />
-            <p className="max-w-[260px] text-sm text-ink-soft">
+            <p className="max-w-[240px] text-sm text-ink-soft">
               Enterprise AI that runs the work, not the deck.
             </p>
+            <p className="mt-3 font-mono text-[11.5px] text-ink-faint">Sovereign. Scalable. Yours.</p>
           </div>
-          <div>
-            <h5 className="mb-3.5 text-sm font-medium text-ink-faint">Product</h5>
+          <FooterCol title="Products">
             <FooterLink to="/commandcore">CommandCore™</FooterLink>
-            <FooterLink to="/industries">All products</FooterLink>
             <FooterLink to="/industries/marketing">Marketing OS</FooterLink>
             <FooterLink to="/industries/fashion-lifestyle">Fashion &amp; Lifestyle OS</FooterLink>
             <FooterLink to="/industries/industrial">Manufacturing OS</FooterLink>
             <FooterLink to="/industries/construction">Construction OS</FooterLink>
             <FooterLink to="/industries/secure">Secure OS</FooterLink>
             <FooterLink to="/industries/digital-twin">Digital Twin++</FooterLink>
-          </div>
-          <div>
-            <h5 className="mb-3.5 text-sm font-medium text-ink-faint">Resources</h5>
-            <FooterLink to="/pricing">Pricing</FooterLink>
-            <FooterLink to="/case-studies">Industries &amp; case studies</FooterLink>
-            <FooterLink to="/blog">Blog</FooterLink>
-            <FooterLink to="/careers">Careers</FooterLink>
-            <FooterLink to="/partners">Partners</FooterLink>
+            <FooterLink to="/industries">All products</FooterLink>
+          </FooterCol>
+          <FooterCol title="Industries">
+            {industryList.map((s) => (
+              <FooterLink key={s.id} to={`/industry/${s.id}`}>{s.label}</FooterLink>
+            ))}
+            <FooterLink to="/case-studies">All case studies</FooterLink>
+          </FooterCol>
+          <FooterCol title="Company">
             <FooterLink to="/people">People</FooterLink>
-          </div>
-          <div>
-            <h5 className="mb-3.5 text-sm font-medium text-ink-faint">Contact</h5>
+            <FooterLink to="/partners">Partners</FooterLink>
+            <FooterLink to="/careers">Careers</FooterLink>
+            <FooterLink to="/blog">Blog</FooterLink>
+            <FooterLink to="/pricing">Pricing overview</FooterLink>
+          </FooterCol>
+          <FooterCol title="Get in touch">
             <FooterLink to="/contact">Book a call</FooterLink>
             <FooterLink to="/get-started">Get your AI roadmap</FooterLink>
-            <a
-              href={company.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 py-1 text-sm text-ink-soft transition-colors hover:text-ink"
-            >
-              <LinkedinIcon size={15} className="text-ember-deep" />
-              LinkedIn
-            </a>
-            <FooterLink to="/privacy">Privacy</FooterLink>
-            <FooterLink to="/terms">Terms</FooterLink>
-          </div>
+          </FooterCol>
+          <FooterCol title="Follow us">
+            <FooterExternal href={company.linkedin} icon={<LinkedinIcon size={15} className="text-ember-deep" />}>LinkedIn</FooterExternal>
+            <FooterExternal href={company.youtube} icon={<YoutubeIcon size={16} className="text-ember-deep" />}>YouTube</FooterExternal>
+          </FooterCol>
         </div>
         <div className="mt-16 flex flex-wrap justify-between gap-2.5 border-t border-line pt-6 font-mono text-[11.5px] text-ink-faint">
           <span>© 2026 Adisen Tech Private Limited · Bengaluru · All rights reserved.</span>
-          <span>Sovereign. Scalable. Yours.</span>
+          <span className="flex gap-5">
+            <Link to="/privacy" className="transition-colors hover:text-ink">Privacy</Link>
+            <Link to="/terms" className="transition-colors hover:text-ink">Terms</Link>
+          </span>
         </div>
       </div>
     </footer>
@@ -103,5 +103,28 @@ function FooterLink({ children, to }) {
     <Link to={to} className="block py-1 text-sm text-ink-soft transition-colors hover:text-ink">
       {children}
     </Link>
+  )
+}
+
+function FooterCol({ title, children }) {
+  return (
+    <div>
+      <h5 className="mb-3.5 text-sm font-medium text-ink-faint">{title}</h5>
+      {children}
+    </div>
+  )
+}
+
+function FooterExternal({ href, icon, children }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex items-center gap-2 py-1 text-sm text-ink-soft transition-colors hover:text-ink"
+    >
+      {icon}
+      {children}
+    </a>
   )
 }

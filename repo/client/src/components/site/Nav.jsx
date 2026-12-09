@@ -230,10 +230,9 @@ export function Nav() {
           <img src="/images/brand/logo-orange.webp" alt="Arinox" className="h-[26px] w-auto" />
         </Link>
 
-        <nav className="chip hidden items-center lg:flex" aria-label="Main">
-          {nav.map((item, i) => (
+        <nav className="chip hidden items-center gap-5 lg:flex xl:gap-8" aria-label="Main">
+          {nav.map((item) => (
             <span key={item.label} className="flex items-center">
-              {i > 0 && <span className="px-1.5 text-ink-faint xl:px-2.5" aria-hidden>·</span>}
               {item.mega ? (
                 <NavMega item={item} />
               ) : item.group ? (

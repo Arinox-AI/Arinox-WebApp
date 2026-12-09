@@ -44,6 +44,7 @@ export const company = {
   email: 'assist@arinox.ai',
   phone: '+91 79759 39909',
   linkedin: 'https://in.linkedin.com/company/arinox-ai',
+  youtube: 'https://youtube.com/@arinoxai',
   /* Offices are grouped: India first, then international. Edit here only —
      the contact page renders whatever is in this list. */
   offices: [

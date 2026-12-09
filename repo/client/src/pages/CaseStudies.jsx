@@ -6,6 +6,7 @@ import { Section } from '../components/site/Section';
 import { Button } from '../components/site/Button';
 import { CtaBand } from '../components/site/Shell';
 import { Perimeter } from '../components/site/Perimeter';
+import { HalftoneBackground } from '../components/site/HalftoneBackground';
 import { sectors, anchorDeployment, caseSlug } from '../data/caseStudies';
 import { industryList } from '../data/industryProfiles';
 
@@ -44,29 +45,23 @@ const CaseStudies = () => (
       }}
     />
 
-    {/* Hero — dark, type as the graphic */}
-    <section className="relative overflow-hidden bg-void px-7 pb-14 pt-12 text-white md:pb-20 md:pt-16">
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -bottom-[0.22em] left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-display text-[clamp(110px,19vw,300px)] leading-none tracking-[-0.05em] text-white/[0.045]"
-      >
-        Industries
-      </span>
-      <div className="relative mx-auto max-w-6xl">
-        <p className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.16em] text-ember">
-          <span className="h-px w-8 bg-ember/60" aria-hidden />
-          Industries &amp; case studies
-        </p>
-        <h1 className="mt-5 max-w-[15ch] font-display text-[46px] leading-[1.02] tracking-[-0.03em] text-phos md:text-[76px]">
-          Deployed inside the <span className="text-ember">perimeter.</span>
+    {/* Hero — light, same pattern as the Products hub */}
+    <section className="relative overflow-hidden border-b border-line px-7 pb-12 pt-16 md:pb-16 md:pt-24">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-56 opacity-70" aria-hidden>
+        <HalftoneBackground dotSize={4} spacing={20} dotColor="#ff6301" opacity={0.35} gradient={{ type: 'linear', angle: 90 }} />
+      </div>
+      <div className="relative mx-auto max-w-[68.5rem]">
+        <Label>Industries &amp; case studies</Label>
+        <h1 className="mt-5 max-w-3xl font-display text-[40px] leading-[1.06] tracking-[-0.025em] md:text-[62px]">
+          Deployed inside the <span className="italic text-ember">perimeter.</span>
         </h1>
-        <p className="mt-7 max-w-[58ch] text-[18px] leading-relaxed text-ghost">
+        <p className="mt-6 max-w-[600px] text-lg leading-relaxed text-ink-soft">
           Every solution runs on your hardware, under your governance, with your data never
           leaving your premises. Pick an industry to see what we&apos;ve built, shipped, and operated.
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
           <Button to="/contact" variant="ember">Book a call</Button>
-          <span className="font-mono text-[11.5px] uppercase tracking-[0.08em] text-ghost">
+          <span className="font-mono text-[11.5px] uppercase tracking-[0.08em] text-ink-faint">
             Zero egress · audit-ready from day one
           </span>
         </div>
