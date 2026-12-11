@@ -1,5 +1,5 @@
 /* ─── Industry suite · Construction OS (brief page) ────────
-   One AI operating fabric from land to handover, for developers,
+   One AI operating fabric from land to floor, for developers,
    contractors and project owners.
 
    SOURCE OF TRUTH: the Construction OS film script and brief
@@ -112,7 +112,7 @@ export const constructionSuite = {
   /* The film (YouTube, Arinox AI channel). The hero visual: a poster that opens a theatre view. */
   film: {
     youtubeId: 'BbSZx4JNpnQ',
-    videoTitle: 'Construction OS by Arinox AI: land to handover',
+    videoTitle: 'Construction OS by Arinox AI: land to floor',
     poster: '/images/industries/construction-film-poster.jpg',
   },
   request: {

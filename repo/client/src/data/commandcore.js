@@ -202,16 +202,4 @@ export const kogoHome = {
   ],
   appsLabel: 'Agents built into your business systems',
   link: { label: 'How KOGO works', to: '/commandcore#kogo' },
-  /* One job, traced through the layer (drawn by KogoTrace). Every claim here
-     comes from `kogo` above: model routing, connectors, PII guardrails,
-     exportable audit packs. */
-  traceLabel: 'One job, traced',
-  trace: [
-    { kind: 'job',    text: 'Accounting asks for a ledger reconciliation.' },
-    { kind: 'agent',  text: 'A reconcile agent picks up the job.' },
-    { kind: 'model',  text: 'KOGO routes it to an open model on your hardware.' },
-    { kind: 'tool',   text: 'The agent reads the ledger through a connector.' },
-    { kind: 'policy', text: 'Guardrails check the result for PII before the agent posts it.' },
-    { kind: 'audit',  text: 'KOGO writes the run to the audit trail, exportable as an audit pack.' },
-  ],
 };
