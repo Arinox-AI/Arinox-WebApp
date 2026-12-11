@@ -1,4 +1,4 @@
-﻿import { useEffect, Suspense, lazy } from 'react';
+﻿import { useEffect, useRef, Suspense, lazy } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AnimatePresence, m as motion } from 'framer-motion';
 import { Analytics } from '@vercel/analytics/react';
@@ -6,6 +6,7 @@ import { Nav } from './components/site/Nav';
 import { HalftoneBackground } from './components/site/HalftoneBackground';
 import { ScrollProgress } from './components/site/ScrollProgress';
 import { Footer } from './components/site/Shell';
+import { startScrollReveal } from './lib/scrollReveal';
 
 const Home = lazy(() => import('./pages/Home'));
 const CommandCore = lazy(() => import('./pages/CommandCore'));
@@ -31,16 +32,25 @@ const Contact = lazy(() => import('./pages/Contact'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
 
-const PageTransition = ({ children }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 12 }}
-    animate={{ opacity: 1, y: 0 }}
-    exit={{ opacity: 0, y: -12 }}
-    transition={{ duration: 0.32, ease: 'easeInOut' }}
-  >
-    {children}
-  </motion.div>
-);
+/* Each page fades in on navigation, and its sections reveal as they scroll
+   into view. The effect runs after the page below it has committed
+   (hydrated, on a prerendered first load), so the reveal never touches the
+   server HTML. */
+const PageTransition = ({ children }) => {
+  const ref = useRef(null);
+  useEffect(() => startScrollReveal(ref.current), []);
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -12 }}
+      transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+};
 
 const Loader = () => (
   <div className="relative flex min-h-screen items-center justify-center overflow-hidden">

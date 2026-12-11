@@ -86,11 +86,15 @@ describe('BookingWidget', () => {
   });
 });
 
-describe('Contact page toggle', () => {
-  it('defaults to booking and switches to the message form', async () => {
+describe('Contact page switch', () => {
+  it('opens on booking, with one link to the message form and back', async () => {
     wrap(<Contact />);
     expect(await screen.findByText(/30-minute discovery session/i)).toBeTruthy();
-    fireEvent.click(screen.getByRole('tab', { name: /send a message/i }));
+    expect(screen.queryByRole('tab')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /send a message/i }));
     expect(screen.getByRole('button', { name: /send message/i })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: /send us a message/i })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /book a time/i }));
+    expect(await screen.findByText(/30-minute discovery session/i)).toBeTruthy();
   });
 });

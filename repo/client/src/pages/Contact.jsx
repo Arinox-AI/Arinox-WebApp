@@ -17,14 +17,25 @@ const Contact = () => {
      opens the message tab with the document already picked, and
      /contact?tab=book opens the calendar directly - the Price Discovery
      completion screen sends people here to take the meeting. */
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const deepIntent = params.get('intent');
   const deepAsset = params.get('asset');
   const deepTab = params.get('tab');
 
   const [mode, setMode] = useState(
-    deepIntent || deepTab === 'message' ? 'message' : 'book'
+    deepTab === 'book' ? 'book' : deepIntent || deepTab === 'message' ? 'message' : 'book'
   ); // 'book' (calendar) | 'message' (form)
+
+  /* Switching keeps the choice in the URL (shareable, survives a reload)
+     without adding a history entry for every flip. */
+  const [swapped, setSwapped] = useState(false); // animate only a visitor's switch, never the first paint
+  const switchMode = (next) => {
+    setSwapped(true);
+    setMode(next);
+    const p = new URLSearchParams(params);
+    p.set('tab', next);
+    setParams(p, { replace: true, preventScrollReset: true });
+  };
 
   return (
     <>
@@ -40,28 +51,48 @@ const Contact = () => {
         </div>
         <div className="relative mx-auto max-w-3xl">
           <Eyebrow centered>Contact</Eyebrow>
-          <h1 className="font-display text-[40px] leading-[1.06] tracking-[-0.025em] md:text-[62px]">
-            Book a <span className="italic text-ember">discovery session.</span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-[560px] text-lg leading-relaxed text-ink-soft">
-            One focused call. We map where intelligent AI fits your operations, strategy, and
-            compliance needs, free, and the map is yours whatever you decide.
+          {/* The page follows the button that brought the visitor here: "Book a
+              call" lands on the calendar, a message link on the form. One quiet
+              text link switches between them, so there is no two-way toggle
+              to decide on before anything else. */}
+          <div key={mode} className={swapped ? 'fade-swap' : undefined}>
+            {mode === 'book' ? (
+              <>
+                <h1 className="font-display text-[40px] leading-[1.06] tracking-[-0.025em] md:text-[62px]">
+                  Book a <span className="italic text-ember">discovery session.</span>
+                </h1>
+                <p className="mx-auto mt-6 max-w-[560px] text-lg leading-relaxed text-ink-soft">
+                  One focused call. We map where intelligent AI fits your operations, strategy, and
+                  compliance needs, free, and the map is yours whatever you decide.
+                </p>
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 font-mono text-[11.5px] text-ink-faint">
+                  <Pill>zero jargon</Pill>
+                  <Pill>zero commitment</Pill>
+                  <Pill>map is yours either way</Pill>
+                </div>
+              </>
+            ) : (
+              <>
+                <h1 className="font-display text-[40px] leading-[1.06] tracking-[-0.025em] md:text-[62px]">
+                  Send us a <span className="italic text-ember">message.</span>
+                </h1>
+                <p className="mx-auto mt-6 max-w-[560px] text-lg leading-relaxed text-ink-soft">
+                  {booking.messageLead}
+                </p>
+              </>
+            )}
+          </div>
+          <p className="mt-8 text-[15px] text-ink-soft">
+            {mode === 'book' ? booking.switchToMessage.lead : booking.switchToBook.lead}{' '}
+            <button
+              type="button"
+              onClick={() => switchMode(mode === 'book' ? 'message' : 'book')}
+              className="group inline-flex items-center gap-1 border-b border-ink/40 pb-0.5 font-medium text-ink transition-colors hover:border-ember hover:text-ember-deep"
+            >
+              {mode === 'book' ? booking.switchToMessage.link : booking.switchToBook.link}
+              <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">&rarr;</span>
+            </button>
           </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 font-mono text-[11.5px] text-ink-faint">
-            <Pill>zero jargon</Pill>
-            <Pill>zero commitment</Pill>
-            <Pill>map is yours either way</Pill>
-          </div>
-          <div role="tablist" aria-label="How would you like to reach us?" className="mt-8 inline-flex overflow-hidden rounded-btn border border-ink">
-            {[['message', booking.tabs.message], ['book', booking.tabs.book]].map(([k, label]) => (
-              <button
-                key={k} type="button" role="tab" aria-selected={mode === k} onClick={() => setMode(k)}
-                className={`chip px-6 py-3 text-[12px] transition-colors ${mode === k ? 'bg-ink text-white' : 'bg-white text-ink hover:bg-paper-2'}`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
           {/* Sales send prospects here before a meeting: the intake is one click away. */}
           <IntakeOffer
             inline
@@ -75,6 +106,7 @@ const Contact = () => {
 
       <section className="pb-28">
         <div className="mx-auto grid max-w-6xl items-start gap-12 px-7 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+          <div key={mode} className={swapped ? 'fade-swap' : undefined}>
           {mode === 'book' ? (
             <BookingWidget />
           ) : (
@@ -85,7 +117,6 @@ const Contact = () => {
               initialIntent={deepIntent}
               initialAsset={deepAsset}
               label={inquiries.form.label}
-              note={inquiries.form.note}
               success={inquiries.form.success}
               cta={inquiries.form.cta}
               form={inquiries.form}
@@ -93,6 +124,7 @@ const Contact = () => {
               messageRequired
             />
           )}
+          </div>
 
           <div>
             <div className="mb-8 card-light p-7">
@@ -118,8 +150,7 @@ const Contact = () => {
               <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
                 <a href={`mailto:${company.email}`} className="font-medium text-ink underline underline-offset-2">
                   {company.email}
-                </a>{' '}
-                · <a href={`tel:${company.phone.replace(/\s/g, '')}`} className="font-medium text-ink underline underline-offset-2">{company.phone}</a>
+                </a>
               </p>
               <a
                 href={company.linkedin}

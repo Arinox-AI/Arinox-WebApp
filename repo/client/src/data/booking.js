@@ -1,7 +1,11 @@
 /* Copy for the discovery-session booking widget (Contact page). Edit here,
    not in the component. Times are shown in the visitor's own timezone. */
 export const booking = {
-  tabs: { book: 'Book a time', message: 'Send a message' },
+  /* The contact page opens on the calendar; one text link switches to the
+     message form and back. */
+  switchToMessage: { lead: 'Rather write to us?', link: 'Send a message' },
+  switchToBook: { lead: 'Rather talk it through?', link: 'Book a time' },
+  messageLead: 'Tell us what you need and the team will come back to you.',
   eyebrow: '30-minute discovery session',
   topicLabel: 'What would you like to talk about?',
   topics: [

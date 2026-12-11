@@ -50,18 +50,19 @@ function NavDropdown({ item }) {
         onBlur={closeSoon}
       >
         {item.label}
-        <ChevronDown size={12} strokeWidth={2.2} className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown size={12} strokeWidth={2.2} className={`transition-transform duration-500 [transition-timing-function:var(--spring)] ${open ? 'rotate-180' : ''}`} />
       </NavLink>
 
-      {open && (
-        <div className="absolute left-1/2 top-full z-50 w-[290px] -translate-x-1/2 pt-3">
-          <div className="rounded-card border border-line bg-white p-2 shadow-[0_24px_50px_-24px_rgba(11,11,13,0.28)]">
-            {item.group.map((c) => (
+      {/* Always in the HTML (crawlable); open/closed only fades and lifts it. */}
+      <div className="pop-shell absolute left-1/2 top-full z-50 w-[290px] -translate-x-1/2 pt-3" data-open={open}>
+          <div className="pop rounded-card border border-line bg-white/95 p-2 shadow-[0_24px_50px_-24px_rgba(11,11,13,0.28)] backdrop-blur-xl backdrop-saturate-150">
+            {item.group.map((c, i) => (
               <Link
                 key={c.to}
+                style={{ '--i': i }}
                 to={c.to}
                 onClick={() => setOpen(false)}
-                className="block rounded-btn px-3.5 py-2.5 transition-colors hover:bg-paper-2"
+                className="pop-item block rounded-btn px-3.5 py-2.5 hover:bg-paper-2"
               >
                 <span className="block font-display text-[16.5px] leading-tight tracking-[-0.01em] text-ink">{c.label}</span>
                 <span className="mt-0.5 block font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint">{c.note}</span>
@@ -72,15 +73,15 @@ function NavDropdown({ item }) {
               <Link
                 to={item.to}
                 onClick={() => setOpen(false)}
-                className="mt-1 flex items-center justify-between border-t border-line px-3.5 pb-1.5 pt-3 font-mono text-[11px] uppercase tracking-[0.1em] text-ember-deep transition-colors hover:text-ink"
+                style={{ '--i': item.group.length }}
+                className="pop-item mt-1 flex items-center justify-between border-t border-line px-3.5 pb-1.5 pt-3 font-mono text-[11px] uppercase tracking-[0.1em] text-ember-deep transition-colors hover:text-ink"
               >
                 {item.allLabel}
                 <span aria-hidden>&rarr;</span>
               </Link>
             )}
           </div>
-        </div>
-      )}
+      </div>
     </div>
   )
 }
@@ -89,7 +90,8 @@ function NavDropdown({ item }) {
    in the HTML (crawlable); open/closed is explicit state, so the panel
    closes on mouse leave, on any click, on route change and on Escape —
    a clicked link keeping focus can no longer hold it open. Keyboard: it
-   opens when focus enters and closes when focus leaves. No animation.
+   opens when focus enters and closes when focus leaves. It fades and
+   drops in; hidden, it is `invisible` (not focusable, still in the HTML).
    The wrapper is as tall as the header (no hover gap) and is not
    `relative`, so the panel anchors to the sticky header's full width. */
 const ICONS = {
@@ -157,21 +159,22 @@ function NavMega({ item }) {
         onClick={choose}
       >
         {item.label}
-        <ChevronDown size={12} strokeWidth={2.2} className={open ? 'rotate-180' : ''} aria-hidden />
+        <ChevronDown size={12} strokeWidth={2.2} className={`transition-transform duration-500 [transition-timing-function:var(--spring)] ${open ? 'rotate-180' : ''}`} aria-hidden />
       </NavLink>
 
-      <div className={`absolute inset-x-0 top-full z-50 font-sans normal-case tracking-normal ${open ? 'block' : 'hidden'}`}>
+      <div className="pop-shell absolute inset-x-0 top-full z-50 font-sans normal-case tracking-normal" data-open={open}>
         <div className="mx-auto max-w-6xl px-7">
-          <div className="rounded-b-card border border-t-0 border-line bg-white p-5 shadow-[0_24px_40px_-24px_rgba(11,11,13,0.3)]">
+          <div className="pop rounded-b-card border border-t-0 border-line bg-white/95 p-5 shadow-[0_24px_40px_-24px_rgba(11,11,13,0.3)] backdrop-blur-xl backdrop-saturate-150">
             <div className={`grid gap-1 ${entries.length + (item.allLabel ? 1 : 0) === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2 xl:grid-cols-4'}`}>
-              {entries.map((e) => {
+              {entries.map((e, i) => {
                 const Icon = ICONS[e.icon] || Building2
                 return (
                   <Link
                     key={e.to}
+                    style={{ '--i': i }}
                     to={e.to}
                     onClick={choose}
-                    className="block rounded-btn p-3.5 hover:bg-paper-2 focus-visible:bg-paper-2"
+                    className="pop-item block rounded-btn p-3.5 hover:bg-paper-2 focus-visible:bg-paper-2"
                   >
                     <span className="flex items-center gap-2.5">
                       <Icon size={17} strokeWidth={1.9} className="shrink-0 text-ember-deep" aria-hidden />
@@ -186,7 +189,8 @@ function NavMega({ item }) {
                 <Link
                   to={item.to}
                   onClick={choose}
-                  className="flex items-center justify-between rounded-btn border border-dashed border-line p-3.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ember-deep hover:bg-paper-2"
+                  style={{ '--i': entries.length }}
+                  className="pop-item flex items-center justify-between rounded-btn border border-dashed border-line p-3.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ember-deep hover:bg-paper-2"
                 >
                   {item.allLabel}
                   <ArrowRight size={13} strokeWidth={2.2} aria-hidden />
@@ -261,33 +265,40 @@ export function Nav() {
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
-          <span className="h-px w-6 bg-ink" />
-          <span className="h-px w-6 bg-ink" />
-          <span className="h-px w-6 bg-ink" />
+          <span className={`h-px w-6 bg-ink transition-transform duration-500 [transition-timing-function:var(--spring)] ${open ? 'translate-y-[7px] rotate-45' : ''}`} />
+          <span className={`h-px w-6 bg-ink transition-opacity duration-200 ${open ? 'opacity-0' : ''}`} />
+          <span className={`h-px w-6 bg-ink transition-transform duration-500 [transition-timing-function:var(--spring)] ${open ? '-translate-y-[7px] -rotate-45' : ''}`} />
         </button>
         </div>
       </div>
 
-      {open && (
-        <>
+      {/* Mobile menu: the backdrop fades, the sheet drops in. Closed, both are
+          invisible (not focusable) but the links stay in the HTML. */}
           <button
-            className="fixed inset-0 top-[68px] z-40 cursor-default bg-ink/40 backdrop-blur-[2px] lg:hidden"
+            className={`fixed inset-0 top-[68px] z-40 cursor-default bg-ink/40 backdrop-blur-[2px] transition-[opacity,visibility] duration-300 lg:hidden ${
+              open ? 'visible opacity-100' : 'pointer-events-none invisible opacity-0'
+            }`}
             aria-label="Close menu"
+            tabIndex={open ? 0 : -1}
             onClick={() => setOpen(false)}
           />
-          <div className="fixed inset-x-0 top-[68px] z-50 max-h-[calc(100vh-68px)] overflow-y-auto border-b border-line bg-paper p-7 pb-10 shadow-[0_30px_60px_-30px_rgba(11,11,13,0.45)] lg:hidden">
+          <div
+            className="pop-shell pop fixed inset-x-0 top-[68px] z-50 max-h-[calc(100vh-68px)] overflow-y-auto border-b border-line bg-paper p-7 pb-10 shadow-[0_30px_60px_-30px_rgba(11,11,13,0.45)] lg:hidden"
+            data-open={open}
+          >
             <nav className="flex flex-col" aria-label="Mobile">
-              {mobile.map((l) => (
+              {mobile.map((l, i) => (
                 <NavLink
+                  style={{ '--i': i }}
                   key={`${l.heading ? 'h' : 'l'}-${l.to}-${l.label}`}
                   to={l.to}
                   end={l.to === '/'}
                   onClick={() => setOpen(false)}
                   className={({ isActive }) => {
                     if (l.heading) {
-                      return `pt-7 pb-2 font-mono text-[11px] uppercase tracking-[0.16em] ${isActive ? 'text-ember-deep' : 'text-ink-faint'}`
+                      return `pop-item pt-7 pb-2 font-mono text-[11px] uppercase tracking-[0.16em] ${isActive ? 'text-ember-deep' : 'text-ink-faint'}`
                     }
-                    return `border-b border-line py-3.5 font-display text-2xl tracking-[-0.01em] transition-colors ${
+                    return `pop-item border-b border-line py-3.5 font-display text-2xl tracking-[-0.01em] ${
                       isActive ? 'text-ember' : 'text-ink'
                     }`
                   }}
@@ -305,8 +316,6 @@ export function Nav() {
               </Button>
             </div>
           </div>
-        </>
-      )}
     </header>
   )
 }

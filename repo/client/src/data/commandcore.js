@@ -128,7 +128,6 @@ export const powerUseCases = [
 ];
 
 export const governance = [
-  { title: 'Air-gapped by design',   desc: 'Zero-egress architecture. Advanced AI runs with no internet access at any layer.' },
   { title: 'Full audit coverage',    desc: 'Every agent decision logged and reviewable, governance on by default, not bolted on.' },
   { title: 'Least-privilege access', desc: 'Role-based and attribute-based controls with customer-managed keys (KMS/HSM).' },
   { title: 'Red-teamed & hardened',  desc: 'Adversarial testing, refusal suites, PII controls, and prompt hardening baked in.' },
@@ -179,39 +178,6 @@ export const businessApps = [
   { name: 'Helpdesk',   full: '',                                 desc: 'Agents resolve and route tickets before they pile up.' },
 ];
 
-/* Deployment options (moved from Home): where the platform runs. */
-export const deployOptions = {
-  overline: 'Deployment',
-  title: 'Where it runs is your call.',
-  lead: 'Start at the foundation: the estate. Whichever you choose, everything above it runs the same.',
-  options: [
-    {
-      t: 'Your public cloud',
-      d: 'Dedicated, isolated compute that slots into the estate you already run.',
-      li: ['Deploys into your cloud', 'Isolated tenancy', 'Scales as adoption spreads'],
-    },
-    {
-      t: 'Your virtual private cloud',
-      d: 'We host it for you in a private cloud that stays yours alone.',
-      li: ['Hosted by us in a private VPC', 'Dedicated, not shared', 'No hardware to own or manage'],
-    },
-    {
-      t: 'CommandCore\u2122',
-      d: 'The machine itself, air-gapped, in your building, answering to nobody\u2019s cloud.',
-      li: ['Zero data egress', 'Full audit trails', 'Remote and tactical sites'],
-      sovereign: true,
-    },
-  ],
-};
-
-/* The transformation stack section (moved from Home). */
-export const stackIntro = {
-  overline: 'The stack',
-  title: 'The transformation stack, mapped.',
-  lead: 'Agents that learn your context, an AI layer that runs on your hardware, and the business systems you would otherwise buy separately, built in. Every system you already run stays in its home. No rip-and-replace.',
-  foot: 'The sections below walk the same stack, layer by layer: estate, data, agents, applications.',
-};
-
 /* Included-applications section copy (moved from Home). */
 export const appsIntro = {
   overline: 'Included applications',
@@ -219,7 +185,7 @@ export const appsIntro = {
   side: 'Built in, not stitched on. Each system ships with agents that run the work your team used to do by hand.',
   lead: 'ERP, HRMS, CRM, Accounting, Legal, SCM, CLM, Marketing and Helpdesk are all part of the platform. Work that used to be handled manually in each of them is now driven by AI agents: planning, hiring, selling, posting, contracting, sourcing, campaigns and tickets, all on your infrastructure, under your governance, included with every deployment.',
   cta: 'See it on your workflows',
-  foot: 'Included with every deployment \u00b7 connects to the systems you already run',
+  foot: 'Connects to the systems you already run',
 };
 
 /* Home summary of the agentic layer: the precise version of the KOGO
@@ -230,10 +196,22 @@ export const kogoHome = {
   lead: 'KOGO OS builds, runs and governs AI agents on your own infrastructure. Every step they take is logged and auditable.',
   stats: [
     { big: '250+', small: 'AI models supported' },
-    { big: '500+', small: 'tools & connectors' },
+    { big: '500+', small: 'native tools' },
     { big: '100+', small: 'ready-made agents' },
     { big: '0', small: 'cloud lock-in' },
   ],
   appsLabel: 'Agents built into your business systems',
   link: { label: 'How KOGO works', to: '/commandcore#kogo' },
+  /* One job, traced through the layer (drawn by KogoTrace). Every claim here
+     comes from `kogo` above: model routing, connectors, PII guardrails,
+     exportable audit packs. */
+  traceLabel: 'One job, traced',
+  trace: [
+    { kind: 'job',    text: 'Accounting asks for a ledger reconciliation.' },
+    { kind: 'agent',  text: 'A reconcile agent picks up the job.' },
+    { kind: 'model',  text: 'KOGO routes it to an open model on your hardware.' },
+    { kind: 'tool',   text: 'The agent reads the ledger through a connector.' },
+    { kind: 'policy', text: 'Guardrails check the result for PII before the agent posts it.' },
+    { kind: 'audit',  text: 'KOGO writes the run to the audit trail, exportable as an audit pack.' },
+  ],
 };

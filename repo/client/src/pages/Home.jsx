@@ -12,6 +12,8 @@ import { Marquee } from '../components/site/Marquee'
 import { CountUp, DrawRule } from '../components/site/CountUp'
 import { SplitText } from '../components/site/motion/SplitText'
 import { Magnet } from '../components/site/motion/Magnet'
+import { ComplianceBadges } from '../components/site/ComplianceBadges'
+import { softwareGroup } from '../data/compliance'
 import { startHere } from '../data/inquiries'
 import { deployOptions, home } from '../data/site'
 import { caseIndex } from '../data/caseStudies'
@@ -105,9 +107,6 @@ const Home = () => {
                 <Button to="/case-studies" variant="ghost">Explore case studies</Button>
               </Magnet>
             </div>
-            <p className="num mt-6 font-mono text-[11.5px] uppercase tracking-[0.08em] text-ink-faint">
-              Free first call · the roadmap is yours · zero egress
-            </p>
           </div>
 
           <div className="relative mx-auto w-full max-w-[540px]">
@@ -203,36 +202,38 @@ const Home = () => {
         </div>
       </Section>
 
-      {/* The agentic layer: the precise KOGO summary; full detail on /commandcore#kogo */}
+      {/* The agentic layer: KOGO in brief; full detail on /commandcore#kogo */}
       <Section border>
         <Label>{kogoHome.label}</Label>
-        <div className="mt-5 flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
-          <h2 className="max-w-2xl font-display text-[34px] leading-[1.08] tracking-[-0.02em] md:text-[46px]">
+        <div className="mt-5">
+          <h2 className="font-display text-[40px] leading-[1.02] tracking-[-0.025em] [text-wrap:balance] md:text-[60px]">
             {kogoHome.title}
           </h2>
-          <p className="max-w-sm text-[15.5px] leading-relaxed text-ink-soft">{kogoHome.lead}</p>
-        </div>
-        <div className="mt-12 grid grid-cols-2 gap-x-12 gap-y-10 md:grid-cols-4">
-          {kogoHome.stats.map((s) => (
-            <div key={s.small} className="border-t border-ink/80 pt-6">
-              <p className="num font-display text-[44px] leading-none tracking-[-0.03em] text-ink">{s.big}</p>
-              <p className="mt-3 font-mono text-[11.5px] uppercase tracking-[0.1em] text-ink-faint">{s.small}</p>
-            </div>
-          ))}
+          <p className="mt-7 max-w-xl text-[17px] leading-relaxed text-ink-soft">
+            {kogoHome.lead}
+          </p>
+          <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-ink-soft">
+            An agent can call on{' '}
+            <span className="num font-display text-[21px] text-ink">250+</span> AI models and{' '}
+            <span className="num font-display text-[21px] text-ink">500+</span> native tools, or start
+            from one of <span className="num font-display text-[21px] text-ink">100+</span> ready-made agents.
+            None of it depends on a vendor{'\u2019'}s cloud, so cloud lock-in is{' '}
+            <span className="num font-display text-[21px] text-ink">0</span>.
+          </p>
         </div>
         <div className="mt-12 border-t border-line pt-6">
           <p className="font-mono text-[11.5px] uppercase tracking-[0.1em] text-ink-faint">{kogoHome.appsLabel}</p>
-          <p className="mt-3 flex flex-wrap font-display text-[22px] leading-snug tracking-[-0.01em] md:text-[26px]">
+          <p className="mt-3 flex flex-wrap font-display text-[21px] leading-snug tracking-[-0.01em] md:text-[23px]">
             {businessApps.map((a, i) => (
               <span key={a.name} className="whitespace-nowrap">
-                {i > 0 && <span className="px-2.5 text-ember" aria-hidden>·</span>}
+                {i > 0 && <span className="px-2 text-ember" aria-hidden>·</span>}
                 {a.name}
               </span>
             ))}
           </p>
-        </div>
-        <div className="mt-10">
-          <Button to={kogoHome.link.to} variant="dark">{kogoHome.link.label}</Button>
+          <div className="mt-9">
+            <Button to={kogoHome.link.to} variant="dark">{kogoHome.link.label}</Button>
+          </div>
         </div>
       </Section>
 
@@ -338,6 +339,12 @@ const Home = () => {
         <div className="mt-10">
           <Button to="/case-studies" variant="ghost" size="sm">{home.proof.button}</Button>
         </div>
+      </Section>
+
+      {/* Certifications: one slim row of the platform's marks. The appliance's
+          hardware marks are on /commandcore. */}
+      <Section border={false} dense id="certifications">
+        <ComplianceBadges label="Certifications" items={softwareGroup.items} />
       </Section>
 
       {/* Closing band: the intake and the booking, side by side */}

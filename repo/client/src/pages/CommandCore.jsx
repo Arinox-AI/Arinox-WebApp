@@ -3,10 +3,11 @@ import SEO from '../components/ui/SEO';
 import { Section } from '../components/site/Section';
 import { Button } from '../components/site/Button';
 import { HalftoneBackground } from '../components/site/HalftoneBackground';
-import { LayerStack } from '../components/site/LayerStack';
 import { Label } from '../components/site/Layout';
 import { CtaBand } from '../components/site/Shell';
-import { tiers, headlineClaims, governance, kogo, businessApps, deployOptions, stackIntro, appsIntro } from '../data/commandcore';
+import { ComplianceBadges } from '../components/site/ComplianceBadges';
+import { hardwareGroup } from '../data/compliance';
+import { tiers, headlineClaims, governance, kogo, businessApps, appsIntro } from '../data/commandcore';
 import { Img } from '../components/ui/Img';
 
 const SPECS_PDF = '/downloads/arinox-commandcore-specs.pdf';
@@ -46,14 +47,9 @@ const CommandCore = () => (
             Command<span className="italic text-ember">Core™</span>
           </h1>
           <p className="mx-auto mt-6 max-w-[540px] text-lg leading-relaxed text-ink-soft lg:mx-0">
-            The machine itself, air-gapped, in your building, answering to nobody&apos;s cloud.
-            Same agents, same governance, zero egress.
+            The machine itself, in your building, answering to nobody&apos;s cloud. Same agents,
+            same governance as every Arinox deployment.
           </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 font-mono text-[11.5px] text-ink-faint lg:justify-start">
-            <span className="rounded-full border border-line bg-white px-3 py-1">100% AI · 0% internet</span>
-            <span className="rounded-full border border-line bg-white px-3 py-1">runs on your hardware</span>
-            <span className="rounded-full border border-line bg-white px-3 py-1">zero egress</span>
-          </div>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
             <Button to="/contact" variant="ember">Book a call</Button>
             <Button href={SPECS_PDF} download variant="dark">
@@ -90,8 +86,8 @@ const CommandCore = () => (
           Three machines. One operating system.
         </h2>
         <p className="max-w-sm text-[15px] leading-relaxed text-ink-soft">
-          Pick the footprint that fits the room. Every form factor runs the same agents, the same
-          governance, and the same zero-egress promise.
+          Pick the footprint that fits the room. Every form factor runs the same agents and the
+          same governance.
         </p>
       </div>
 
@@ -124,45 +120,10 @@ const CommandCore = () => (
           </div>
         ))}
       </div>
-    </Section>
 
-    {/* The stack */}
-    <Section border>
-      <Label>{stackIntro.overline}</Label>
-      <h2 className="mt-5 max-w-2xl font-display text-[34px] leading-[1.08] tracking-[-0.02em] md:text-[46px]">
-        {stackIntro.title}
-      </h2>
-      <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-ink-soft">{stackIntro.lead}</p>
-      <div className="mt-10">
-        <LayerStack />
-      </div>
-      <p className="mt-8 font-mono text-[11.5px] uppercase tracking-[0.08em] text-ink-faint">{stackIntro.foot}</p>
-    </Section>
-
-    {/* The fork: where it runs */}
-    <Section dark border={false}>
-      <Label dark>{deployOptions.overline}</Label>
-      <h2 className="mt-5 max-w-2xl font-display text-[34px] leading-[1.08] tracking-[-0.02em] text-phos md:text-[46px]">
-        {deployOptions.title}
-      </h2>
-      <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-ghost">{deployOptions.lead}</p>
-      <div className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-3">
-        {deployOptions.options.map((d) => (
-          <div key={d.t} className="border-t border-white/20 pt-7">
-            <div className="flex items-center justify-between gap-4">
-              <h3 className="font-display text-[22px] tracking-[-0.01em] text-phos">{d.t}</h3>
-              {d.sovereign && (
-                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ember">Max sovereignty</span>
-              )}
-            </div>
-            <p className="mt-3 text-[15px] leading-relaxed text-ghost">{d.d}</p>
-            <ul className="mt-6">
-              {d.li.map((l) => (
-                <li key={l} className="border-b border-white/10 py-2.5 text-sm text-ghost last:border-b-0">{l}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
+      {/* The appliance's certifications (the platform's are on the home page) */}
+      <div id="certifications" className="scroll-mt-[88px]">
+        <ComplianceBadges label="Hardware certifications" items={hardwareGroup.items} className="border-t-0" />
       </div>
     </Section>
 

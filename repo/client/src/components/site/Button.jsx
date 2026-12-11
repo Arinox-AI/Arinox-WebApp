@@ -22,7 +22,7 @@ export function Button({
   disabled = false,
   className = '',
 }) {
-  const cls = `chip inline-flex items-center justify-center gap-2 rounded-btn font-medium leading-none transition-colors duration-200 ${
+  const cls = `chip inline-flex items-center justify-center gap-2 rounded-btn font-medium leading-none transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-out active:scale-[0.97] ${
     size === 'sm' ? 'px-[18px] py-3 text-[11.5px]' : 'px-6 py-3.5 text-[12.5px]'
   } ${styles[variant]} ${disabled ? 'pointer-events-none opacity-50' : ''} ${className}`
 

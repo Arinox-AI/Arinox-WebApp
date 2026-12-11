@@ -29,7 +29,6 @@ export const inquiries = {
 
   form: {
     label: 'Send a message',
-    note: 'One place for every question — a demo, a deck, a price, a partnership, a press note. A person from the team reads it and replies.',
     success: 'Received — a person from the team will reply shortly.',
     cta: 'Send message',
     messageLabel: 'What should we look at first?',

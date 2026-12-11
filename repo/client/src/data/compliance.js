@@ -1,33 +1,38 @@
-/* Compliance & certifications, accurate designations only.
-   - "Certified"  = a real, auditable certification (FCC, CE, UL, ISO 9000, ISO 27000)
-   - "Compliant"  = a legal/regulatory obligation with no single issuing body (GDPR, HIPAA)
-   - "Empanelled" = CERT-In empanelment for security auditing, narrower than a certification
-   - OS names are a compatibility statement, not a certification, so they sit in a note. */
-
-export const hardwareCompliance = [
-  { k: 'FCC',      v: 'Certified' },
-  { k: 'CE',       v: 'Certified' },
-  { k: 'UL',       v: 'Certified' },
-  { k: 'ISO 9000', v: 'Certified' },
-]
+/* Compliance & certifications, as confirmed by the team (2026-12-11).
+   - Platform (software): the security and data-protection marks.
+     Shown on the home page.
+   - CommandCore (hardware): FCC, CE and UL cover the electronics; ISO 9001
+     covers how it is built. Shown on the CommandCore page.
+   Each mark carries the designation the team gave it - keep them exact.
+   ISO 27001 is "Compliant", not certified: never upgrade the label without
+   the certificate. */
 
 export const softwareCompliance = [
-  { k: 'ISO 27000', v: 'Certified' },
-  { k: 'CERT-In',   v: 'Empanelled' },
-  { k: 'GDPR',      v: 'Compliant' },
-  { k: 'HIPAA',     v: 'Compliant' },
+  { k: 'CERT-In',   v: 'Certified' },
+  { k: 'GDPR',      v: 'Ready' },
+  { k: 'HIPAA',     v: 'Compliant (on-prem)' },
+  { k: 'ISO 27001', v: 'Compliant' },
 ]
 
-export const complianceGroups = [
-  {
-    key: 'hardware',
-    label: 'CommandCore',
-    items: hardwareCompliance,
-    note: 'Compatible with Windows and Linux',
-  },
-  {
-    key: 'software',
-    label: 'Platform',
-    items: softwareCompliance,
-  },
+export const hardwareCompliance = [
+  { k: 'FCC',       v: 'Certified' },
+  { k: 'CE',        v: 'Certified' },
+  { k: 'UL',        v: 'Certified' },
+  { k: 'ISO 9001',  v: 'Certified' },
 ]
+
+export const softwareGroup = {
+  key: 'software',
+  label: 'Platform',
+  sub: 'Software',
+  items: softwareCompliance,
+}
+
+export const hardwareGroup = {
+  key: 'hardware',
+  label: 'CommandCore',
+  sub: 'Hardware',
+  items: hardwareCompliance,
+}
+
+export const complianceGroups = [softwareGroup, hardwareGroup]
