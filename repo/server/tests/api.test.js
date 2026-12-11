@@ -43,6 +43,14 @@ describe('SEO endpoints', () => {
     expect(res.text).toContain('Sitemap: https://www.arinox.ai/sitemap.xml');
     expect(res.text).toContain('/llms.txt');
   });
+
+  it('GET /robots.txt explicitly allows AI crawlers', async () => {
+    const res = await request(app).get('/robots.txt');
+    for (const ua of ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'CCBot']) {
+      expect(res.text).toContain(`User-agent: ${ua}\nAllow: /`);
+    }
+    expect(res.text).not.toMatch(/Disallow: \/\s/);
+  });
 });
 
 describe('error handling', () => {

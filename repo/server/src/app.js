@@ -98,9 +98,34 @@ ${blogSlugs.map((s) => url(`/blog/${s}`, '0.6')).join('\n')}
   res.header('Content-Type', 'application/xml').send(xml);
 });
 
+// AI crawlers named explicitly so they are welcome for both AI search and
+// training. A crawler that matches a named group ignores `User-agent: *`, so
+// each group must carry its own rules.
+const AI_BOTS = [
+  'GPTBot', 'OAI-SearchBot', 'ChatGPT-User',          // OpenAI
+  'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'anthropic-ai', // Anthropic
+  'PerplexityBot', 'Perplexity-User',                  // Perplexity
+  'Google-Extended', 'GoogleOther',                    // Google (Gemini / AI)
+  'Applebot', 'Applebot-Extended',                     // Apple Intelligence
+  'Amazonbot',                                         // Amazon
+  'Meta-ExternalAgent', 'Meta-ExternalFetcher', 'FacebookBot', // Meta
+  'Bingbot',                                           // Microsoft Copilot
+  'CCBot',                                             // Common Crawl
+  'cohere-ai', 'cohere-training-data-crawler',         // Cohere
+  'MistralAI-User',                                    // Mistral
+  'DuckAssistBot',                                     // DuckDuckGo
+  'YouBot',                                            // You.com
+];
+
 app.get('/robots.txt', (req, res) => {
   const base = seoOrigin();
-  res.type('text/plain').send(`User-agent: *\nAllow: /\n\n# Plain-text site summary for AI answer engines\n# ${base}/llms.txt\n\nSitemap: ${base}/sitemap.xml\n`);
+  const aiGroups = AI_BOTS.map((ua) => `User-agent: ${ua}\nAllow: /\n`).join('\n');
+  res.type('text/plain').send(
+    `User-agent: *\nAllow: /\n\n` +
+    `# AI search and training crawlers: explicitly allowed\n${aiGroups}\n` +
+    `# Plain-text site summary for AI answer engines\n# ${base}/llms.txt\n\n` +
+    `Sitemap: ${base}/sitemap.xml\n`
+  );
 });
 
 app.get('/health', (req, res) => res.json({ status: 'ok', env: process.env.NODE_ENV }));
