@@ -5,7 +5,7 @@
     {
       "src": "api/index.js",
       "use": "@vercel/node",
-      "config": { "includeFiles": ["client/src/data/caseStudies.js"] }
+      "config": { "includeFiles": ["client/src/data/caseStudies.js", "client/package.json"] }
     },
     {
       "src": "package.json",
