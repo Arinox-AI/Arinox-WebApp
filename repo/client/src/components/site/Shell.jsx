@@ -110,7 +110,7 @@ function FooterLink({ children, to }) {
 function FooterCol({ title, children }) {
   return (
     <div>
-      <h5 className="mb-3.5 text-sm font-medium text-ink-faint">{title}</h5>
+      <h2 className="mb-3.5 text-sm font-medium text-ink-faint">{title}</h2>
       {children}
     </div>
   )

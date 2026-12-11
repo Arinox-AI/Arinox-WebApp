@@ -8,8 +8,10 @@ update the reference. `/images/*` is served with a one-year browser cache
 picture to returning visitors. Width/height for every `<img>` come from
 `src/data/imageSizes.json`, which the build regenerates from these files.
 
-Logos and brand marks are served as right-sized `.avif` (2x their display
-size); the large `.png`/`.webp` originals stay as masters and for email.
+Logos and brand marks are served as `.avif` at their display size, plus a
+`<name>@2x.avif` for retina screens; `<Img>` adds the srcset automatically
+when the @2x file exists. The large `.png`/`.webp` originals stay as masters
+and for email.
 
 ```
 public/images/

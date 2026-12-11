@@ -43,7 +43,7 @@ const PageTransition = ({ children }) => (
 );
 
 const Loader = () => (
-  <div className="relative flex min-h-[70vh] items-center justify-center overflow-hidden">
+  <div className="relative flex min-h-screen items-center justify-center overflow-hidden">
     {/* Brand beat, not a generic spinner: ember halftone on paper. */}
     <div className="pointer-events-none absolute inset-0 opacity-50" aria-hidden>
       <HalftoneBackground dotSize={3} spacing={18} dotColor="#ff6301" opacity={0.3} gradient={{ type: 'linear', angle: 90 }} />

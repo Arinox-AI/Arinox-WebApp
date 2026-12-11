@@ -26,7 +26,7 @@ const partners = [
   { name: 'Informage', logo: '/images/logos/informage.avif', w: 133, h: 31 },
   { name: 'Dataquark', logo: '/images/logos/dataquark.avif', w: 66, h: 44 },
   { name: 'LS Digital', logo: '/images/logos/lsdigital.avif', w: 52, h: 44 },
-  { name: 'Coforge', logo: '/images/logos/Coforge.webp', w: 138, h: 30 },
+  { name: 'Coforge', logo: '/images/logos/Coforge.avif', w: 138, h: 30 },
   { name: 'Celkon', logo: '/images/logos/celkon.avif', w: 147, h: 28 },
   { name: 'Nikom', logo: '/images/logos/nikom.avif', w: 124, h: 34 },
   { name: 'Langoor', logo: '/images/logos/langoor.png', w: 150, h: 15 },

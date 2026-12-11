@@ -1,3 +1,4 @@
+import { Img } from '../components/ui/Img'
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../components/ui/SEO'
@@ -24,20 +25,20 @@ const trustedLogos = [
   { src: '/images/logos/hpe.svg', alt: 'HPE', w: 100, h: 42 },
   { src: '/images/logos/hcltech.svg', alt: 'HCL Tech', w: 150, h: 27 },
   { src: '/images/logos/hitachi.svg', alt: 'Hitachi Systems', w: 150, h: 23 },
-  { src: '/images/logos/Coforge.webp', alt: 'Coforge', w: 138, h: 30 },
+  { src: '/images/logos/Coforge.avif', alt: 'Coforge', w: 138, h: 30 },
   { src: '/images/logos/minera.svg', alt: 'Minera Steel and Power', w: 119, h: 35 },
-  { src: '/images/logos/blackberrys.png', alt: 'Blackberrys', w: 150, h: 19 },
-  { src: '/images/logos/lsdigital.png', alt: 'LS Digital', w: 52, h: 44 },
+  { src: '/images/logos/blackberrys.avif', alt: 'Blackberrys', w: 150, h: 19 },
+  { src: '/images/logos/lsdigital.avif', alt: 'LS Digital', w: 52, h: 44 },
   { src: '/images/logos/hul.svg', alt: 'Hindustan Unilever', w: 112, h: 37 },
   { src: '/images/logos/centuryply.svg', alt: 'Century Ply', w: 97, h: 43 },
-  { src: '/images/logos/innocean.png', alt: 'Innocean', w: 150, h: 22 },
-  { src: '/images/logos/celkon.webp', alt: 'Celkon Mobile', w: 148, h: 29 },
-  { src: '/images/logos/nikom.png', alt: 'Nikom', w: 124, h: 34 },
+  { src: '/images/logos/innocean.avif', alt: 'Innocean', w: 150, h: 22 },
+  { src: '/images/logos/celkon.avif', alt: 'Celkon Mobile', w: 148, h: 29 },
+  { src: '/images/logos/nikom.avif', alt: 'Nikom', w: 124, h: 34 },
   { src: '/images/logos/langoor.png', alt: 'Langoor', w: 150, h: 15 },
-  { src: '/images/logos/indian-army.png', alt: 'Indian Army', w: 58, h: 44 },
-  { src: '/images/logos/sunmobility.png', alt: 'Sun Mobility', w: 113, h: 37 },
-  { src: '/images/logos/kosmoderma.png', alt: 'Kosmoderma Clinics', w: 150, h: 27 },
-  { src: '/images/logos/informage.png', alt: 'Informage', w: 133, h: 31 },
+  { src: '/images/logos/indian-army.avif', alt: 'Indian Army', w: 58, h: 44 },
+  { src: '/images/logos/sunmobility.avif', alt: 'Sun Mobility', w: 113, h: 37 },
+  { src: '/images/logos/kosmoderma.avif', alt: 'Kosmoderma Clinics', w: 150, h: 27 },
+  { src: '/images/logos/informage.avif', alt: 'Informage', w: 133, h: 31 },
 ]
 
 /* Customers: slug + metric label come from home.proof; the figure is read from the case data */
@@ -125,7 +126,7 @@ const Home = () => {
           <Marquee duration={44}>
             <div className="flex items-center gap-16 pr-16">
               {trustedLogos.map((l) => (
-                <img
+                <Img
                   key={l.alt}
                   src={l.src}
                   alt={l.alt}
@@ -176,7 +177,7 @@ const Home = () => {
             <div key={m.n} className="border-t border-ink/80 pt-7">
               <p className="num font-display text-[48px] leading-none tracking-[-0.03em] text-ink">{m.n}</p>
               <div className="mt-7 flex h-[136px] items-center">
-                <img src={m.image} alt="" loading="lazy" className="max-h-full w-full object-contain object-left" />
+                <Img src={m.image} alt="" loading="lazy" className="max-h-full w-full object-contain object-left" />
               </div>
               <h3 className="mt-6 font-display text-[24px] tracking-[-0.01em]">{m.t}</h3>
               <p className="mt-3 text-[15.5px] leading-relaxed text-ink-soft">{m.d}</p>
@@ -250,7 +251,7 @@ const Home = () => {
           {deployOptions.map((d) => (
             <div key={d.t} className="border-t border-ink/80 pt-7">
               <div className="flex h-[136px] items-center">
-                <img src={d.image} alt="" loading="lazy" className="max-h-full w-full object-contain object-left" />
+                <Img src={d.image} alt="" loading="lazy" className="max-h-full w-full object-contain object-left" />
               </div>
               <div className="mt-6 flex items-center justify-between gap-4">
                 <h3 className="font-display text-[22px] tracking-[-0.01em]">{d.t}</h3>
@@ -288,7 +289,7 @@ const Home = () => {
           {powerUseCases.map((s) => (
             <div key={s.sector} className="border-t border-ink/80 pt-7">
               <div className="flex h-[136px] items-center">
-                <img src={s.image} alt="" loading="lazy" className="max-h-full w-full object-contain object-left" />
+                <Img src={s.image} alt="" loading="lazy" className="max-h-full w-full object-contain object-left" />
               </div>
               <p className="eyebrow mt-5 text-ember-deep">{s.sector}</p>
               <ul className="mt-3 space-y-2">
@@ -318,7 +319,7 @@ const Home = () => {
             <div key={c.slug} className="relative flex flex-col pt-6">
               <DrawRule />
               <div className="mb-6 flex h-[120px] items-center">
-                <img src={c.image} alt="" loading="lazy" className="max-h-full w-auto max-w-full object-contain object-left" />
+                <Img src={c.image} alt="" loading="lazy" className="max-h-full w-auto max-w-full object-contain object-left" />
               </div>
               <CountUp value={c.value} className="num block font-display text-[48px] leading-none tracking-[-0.03em] text-ink" />
               <p className="mt-3 font-mono text-[11.5px] uppercase tracking-[0.1em] text-ink-faint">{c.metric}</p>
@@ -328,7 +329,8 @@ const Home = () => {
                 to={`/case-studies/${c.slug}`}
                 className="mt-auto self-start pt-5 border-b border-ink/40 pb-0.5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-ink transition-colors hover:border-ember hover:text-ember-deep"
               >
-                {home.proof.linkLabel} {'→'}
+                {home.proof.linkLabel}
+                <span className="sr-only">: {c.title}</span> <span aria-hidden>{'→'}</span>
               </Link>
             </div>
           ))}
