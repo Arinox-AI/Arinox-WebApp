@@ -8,6 +8,7 @@ const SEO = ({
   type = 'website',
   keywords = 'AI transformation, private AI, enterprise AI, on-premises AI, CommandCore, KOGO, agentic AI, AI consulting, sovereign AI, India AI company',
   jsonLd,
+  noindex = false,
 }) => {
   const fullTitle = title.includes('Arinox') ? title : `${title} | Arinox AI`;
 
@@ -42,7 +43,7 @@ const SEO = ({
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
       <meta name="keywords" content={keywords} />
-      <meta name="robots" content="index, follow" />
+      <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
       <meta name="author" content="Arinox AI" />
       <link rel="canonical" href={canonical} />
 

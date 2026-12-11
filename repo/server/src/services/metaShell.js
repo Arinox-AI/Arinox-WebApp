@@ -79,17 +79,22 @@ const fetchOrigin = async (file) => {
   }
 };
 
-const originShell = async (pathname) => {
+/* The page prerendered at build for this path, or null. */
+const getPrerender = async (pathname) => {
   const pre = prerenderPath(pathname);
-  return (pre && (await fetchOrigin(pre))) || fetchOrigin('/shell.html');
+  if (!pre) return null;
+  const local = readDist(pre);
+  if (local || process.env.VITEST || readDist('/shell.html')) return local;
+  return fetchOrigin(pre);
 };
 
-/* In tests never go to the network — the local dist read covers this repo. */
+/* The prerendered page for this path, else the empty-root shell. In tests
+   never go to the network — the local dist read covers this repo. */
 const getShell = async (pathname) => {
   const local = localShell(pathname);
   if (local) return local;
   if (process.env.VITEST) return null;
-  return originShell(pathname);
+  return (await getPrerender(pathname)) || fetchOrigin('/shell.html');
 };
 
 /* Rewrite the head of the real index.html for one request. */
@@ -111,6 +116,7 @@ const injectMeta = (html, meta) => {
   put('name', 'twitter:description', meta.description);
   put('name', 'twitter:image', meta.image);
   put('name', 'description', meta.description);
+  if (meta.noindex) put('name', 'robots', 'noindex, follow');
 
   const canonical = `<link rel="canonical" href="${esc(meta.canonical)}" />`;
   if (/<link[^>]+rel=["']canonical["'][^>]*>/i.test(out)) {
@@ -146,4 +152,4 @@ const minimalShell = (meta) => `<!DOCTYPE html>
 <body><p>Redirecting to <a href="${esc(meta.canonical)}">Arinox AI</a>&hellip;</p></body>
 </html>`;
 
-module.exports = { getShell, injectMeta, minimalShell, esc, seoOrigin };
+module.exports = { getShell, getPrerender, injectMeta, minimalShell, esc, seoOrigin };

@@ -1,11 +1,13 @@
 /**
  * seoController — server-rendered meta shells + RSS for the blog surfaces,
  * plus the slug list used by /sitemap.xml. Everything degrades gracefully:
- * no Supabase → generic blog metas; DB hiccup/timeout → same; a post that
- * is unknown → canonical points at /blog (never a 404 for crawlers).
+ * no Supabase → generic blog metas; DB hiccup/timeout → same (status 200,
+ * since the slug cannot be judged). A slug known not to exist (the DB says
+ * so and nothing was prerendered; a case study or industry not in the data)
+ * is a real 404 with noindex.
  */
 const supabase = require('../config/supabase');
-const { getShell, injectMeta, minimalShell, esc, seoOrigin } = require('../services/metaShell');
+const { getShell, getPrerender, injectMeta, minimalShell, esc, seoOrigin } = require('../services/metaShell');
 
 const BLOG_DESC = 'Field notes from the AI transformation frontier. Strategy, case studies, technology insights, and research from the Arinox AI team.';
 
@@ -38,14 +40,49 @@ const articleJsonLd = (post, base) => ({
   mainEntityOfPage: { '@type': 'WebPage', '@id': `${base}/blog/${post.slug}` },
 });
 
-const sendShell = async (meta, res, next) => {
+const sendShell = async (meta, res, next, status = 200) => {
   try {
     // The page prerendered at build for this path, else the empty shell.
-    const shell = await getShell(res.req?.path);
+    // A 404 always gets the empty shell: the page renders its own
+    // "not found" view in the browser.
+    const shell = status === 404 ? await getShell(null) : await getShell(res.req?.path);
     // The shell path is per-request; never let a CDN cache a rewritten page.
     res.setHeader('Cache-Control', 'no-store');
-    res.type('html').send(shell ? injectMeta(shell, meta) : minimalShell(meta));
+    res.status(status).type('html').send(shell ? injectMeta(shell, meta) : minimalShell(meta));
   } catch (err) { next(err); }
+};
+
+/* A page prerendered at build already carries its own title, metas and
+   JSON-LD (react-helmet); send it untouched. Returns false if there is none. */
+const sendPrerendered = async (res) => {
+  const html = await getPrerender(res.req?.path);
+  if (!html) return false;
+  res.setHeader('Cache-Control', 'no-store');
+  res.type('html').send(html);
+  return true;
+};
+
+const notFoundMeta = (base, what, hub) => ({
+  title: `${what} not found | Arinox AI`,
+  description: 'This page is not on arinox.ai. It may have moved, or the link may be mistyped.',
+  canonical: `${base}${hub}`,
+  image: `${base}/og-image.jpg`,
+  type: 'website',
+  noindex: true,
+});
+
+/* The case-study slugs, read from the client's data map itself (a plain
+   ESM module with no imports), so there is no second copy to keep in step. */
+let caseSlugsLoad = null;
+const caseSlugs = () => {
+  caseSlugsLoad ??= import('../../../client/src/data/caseStudies.js')
+    .then((m) => new Set(m.caseIndex.map((c) => c.slug)))
+    .catch((err) => {
+      console.warn('[seo] case-study slugs unavailable:', err.message);
+      caseSlugsLoad = null; // try again next request
+      return null;
+    });
+  return caseSlugsLoad;
 };
 
 const blogIndexMeta = async (base) => ({
@@ -84,7 +121,14 @@ const blogSlug = async (req, res, next) => {
         jsonLd: articleJsonLd(post, base),
       }, res, next);
     }
-    // Unknown slug / DB unavailable: blog-index metas keep crawlers healthy.
+    // Bundled posts (client/src/data/blogPosts.js) are not in the DB but
+    // were prerendered at build.
+    if (await sendPrerendered(res)) return;
+    // The DB answered and has no such post: a real 404.
+    if (supabase && result && !result.error) {
+      return sendShell(notFoundMeta(base, 'Post', '/blog'), res, next, 404);
+    }
+    // DB unavailable, so the slug cannot be judged: blog-index metas, 200.
     sendShell(await blogIndexMeta(base), res, next);
   } catch (err) { next(err); }
 };
@@ -149,6 +193,11 @@ const caseStudySlug = async (req, res, next) => {
   try {
     const base = seoOrigin();
     const slug = String(req.params.slug || '').slice(0, 200);
+    const known = await caseSlugs();
+    if (known && !known.has(slug)) {
+      return sendShell(notFoundMeta(base, 'Case study', '/case-studies'), res, next, 404);
+    }
+    if (await sendPrerendered(res)) return;
     sendShell({
       title: 'Case Study | Private AI in Production | Arinox AI',
       description: 'Deployed inside the perimeter. Private AI case studies across BFSI, Healthcare, Manufacturing, Defence, Government, FMCG, and Retail, verified where published.',
@@ -161,8 +210,8 @@ const caseStudySlug = async (req, res, next) => {
 
 /* GET /industry/:id — per-industry metas. The 7 industries are a small fixed
    list, so the label + summary are mirrored here, word for word from
-   client/src/data/industryProfiles.js (keep them in step); an unknown id falls back to the
-   case-studies hub so crawlers never get a broken canonical. */
+   client/src/data/industryProfiles.js (keep them in step); an unknown id is
+   a 404 (noindex, canonical to the case-studies hub). */
 const INDUSTRIES = {
   bfsi: ['BFSI', 'Across banking and financial services: an AI-orchestrated contact floor live at a PSU bank, autonomous tax data retrieval for mortgage operations, and an expense agent that pushes approved claims straight into the ERP with an audit trail of every action.'],
   healthcare: ['Healthcare', 'Agents for hospitals and healthcare operations: first-touch patient queries handled inside the hospital network, claims processed at roughly double the throughput, and clinical protocols kept through staff turnover with every answer cited to its source.'],
@@ -179,13 +228,7 @@ const industrySlug = async (req, res, next) => {
     const id = String(req.params.id || '').slice(0, 60).toLowerCase();
     const hit = Object.prototype.hasOwnProperty.call(INDUSTRIES, id) ? INDUSTRIES[id] : null;
     if (!hit) {
-      return sendShell({
-        title: 'Case Studies | Private AI in Production | Arinox AI',
-        description: 'Deployed inside the perimeter. Private AI case studies across BFSI, Healthcare, Manufacturing, Defence, Government, FMCG, and Retail, verified where published.',
-        canonical: `${base}/case-studies`,
-        image: `${base}/og-image.jpg`,
-        type: 'website',
-      }, res, next);
+      return sendShell(notFoundMeta(base, 'Industry', '/case-studies'), res, next, 404);
     }
     const [label, description] = hit;
     sendShell({

@@ -88,6 +88,13 @@ describe('blog SEO surfaces', () => {
     expect(res.text).toContain('rel="canonical" href="https://www.arinox.ai/case-studies/situational-awareness"');
   });
 
+  it('GET /case-studies/:unknown is a real 404, noindex', async () => {
+    const res = await request(app).get('/case-studies/not-a-real-case');
+    expect(res.status).toBe(404);
+    expect(res.headers['content-type']).toMatch(/html/);
+    expect(res.text).toMatch(/name="robots" content="noindex/);
+  });
+
   it('GET /case-studies serves the industries index shell with an ItemList', async () => {
     const res = await request(app).get('/case-studies');
     expect(res.status).toBe(200);
@@ -103,9 +110,10 @@ describe('blog SEO surfaces', () => {
     expect(res.text).toContain('Private AI for Defence');
   });
 
-  it('GET /industry/:unknown falls back to the case-studies canonical', async () => {
+  it('GET /industry/:unknown is a real 404 with the case-studies canonical', async () => {
     const res = await request(app).get('/industry/nope');
-    expect(res.status).toBe(200);
+    expect(res.status).toBe(404);
+    expect(res.text).toMatch(/name="robots" content="noindex/);
     expect(res.text).toContain('rel="canonical" href="https://www.arinox.ai/case-studies"');
   });
 

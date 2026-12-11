@@ -8,6 +8,7 @@
      shell.html                 the untouched build: empty #root. SPA fallback
                                 for unknown URLs, and the server's template
                                 (server/src/services/metaShell.js).
+     404.html                   the Not Found page, served with status 404.
      index.html, <route>/index.html
                                 static pages, served by Vercel straight from
                                 the filesystem.
@@ -67,6 +68,14 @@ for (const [routes, prefix] of [[staticRoutes, ''], [apiRoutes, '_ssr']]) {
     writeFileSync(file, page(html, helmet));
     n++;
   }
+}
+/* 404.html: the Not Found page (any unmatched path renders it). Vercel
+   serves it with status 404 for every URL nothing else claims; the browser
+   then hydrates the same NotFound route at the requested URL. */
+{
+  const { html, helmet } = await render('/__not-found__');
+  writeFileSync(join(dist, '404.html'), page(html, helmet));
+  n++;
 }
 console.log(`prerender: ${n} pages`);
 if (!existsSync(join(dist, 'index.html'))) throw new Error('prerender: no index.html');

@@ -23,8 +23,18 @@ describe('prerendered routes', () => {
     for (const route of apiRoutes) expect(rx.test(route), route).toBe(false);
   });
 
-  it('unknown URLs fall back to the empty shell, not the prerendered home', () => {
-    expect(vercel.routes.at(-1)).toEqual({ src: '/(.*)', dest: '/shell.html' });
+  it('unknown URLs get the Not Found page with a real 404 status', () => {
+    expect(vercel.routes.at(-1)).toEqual({ src: '/(.*)', dest: '/404.html', status: 404 });
+  });
+
+  it("every <Navigate> in App.jsx is a real 308 redirect in vercel.json", () => {
+    const navs = [...app.matchAll(/<Route path="([^"]+)" element=\{<Navigate to="([^"]+)"/g)];
+    expect(navs.length).toBeGreaterThan(0);
+    for (const [, from, to] of navs) {
+      const r = vercel.routes.find((x) => x.status === 308 && new RegExp(x.src).test(from));
+      expect(r, from).toBeTruthy();
+      expect(r.headers.Location, from).toBe(to);
+    }
   });
 
   it('every static page route in App.jsx is prerendered', () => {
