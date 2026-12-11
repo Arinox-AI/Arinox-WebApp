@@ -69,7 +69,7 @@ const Blog = () => {
                 onClick={() => setCategory(c)}
                 className={`chip rounded-full border px-3.5 py-1.5 transition-colors ${
                   category === c
-                    ? 'border-ember bg-ember text-white'
+                    ? 'border-ember bg-ember text-void'
                     : 'border-line text-ink-soft hover:border-ink hover:text-ink'
                 }`}
               >

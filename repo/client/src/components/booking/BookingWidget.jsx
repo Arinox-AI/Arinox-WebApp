@@ -298,7 +298,7 @@ export default function BookingWidget() {
                 {daySlots.map((iso) => (
                   <button
                     key={iso} type="button" onClick={() => setSlot(iso)} aria-pressed={slot === iso}
-                    className={`rounded-lg border px-2 py-2.5 font-mono text-[12.5px] transition-colors ${slot === iso ? 'border-ember bg-ember text-white' : 'border-line bg-white hover:border-ink'}`}
+                    className={`rounded-lg border px-2 py-2.5 font-mono text-[12.5px] transition-colors ${slot === iso ? 'border-ember bg-ember text-void' : 'border-line bg-white hover:border-ink'}`}
                   >
                     {timeLabel(iso)}
                   </button>

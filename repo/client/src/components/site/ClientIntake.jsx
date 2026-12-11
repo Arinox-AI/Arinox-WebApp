@@ -131,7 +131,7 @@ function StepOptions({ question, value, onPick, capNote, currency, onCurrency })
             <span
               aria-hidden
               className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
-                sel ? 'border-ember bg-ember text-white' : 'border-line'
+                sel ? 'border-ember bg-ember text-void' : 'border-line'
               }`}
             >
               {sel && <Check size={11} strokeWidth={3} />}

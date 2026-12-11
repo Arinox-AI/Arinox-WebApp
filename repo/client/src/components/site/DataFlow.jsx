@@ -26,7 +26,7 @@ const ICONS = [
 
 const DOT = {
   light: 'border-line bg-white text-ink-faint',
-  ember: 'border-ember bg-ember text-white',
+  ember: 'border-ember bg-ember text-void',
   dark: 'border-void bg-void text-phos',
   tint: 'border-ember/40 bg-white text-ember-deep',
 }

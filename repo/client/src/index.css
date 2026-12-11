@@ -417,12 +417,14 @@ h1, h2, h3, h4, h5, h6 {
    reaches 2.66:1. Deep ember #b84300 clears AA (4.88:1 on paper,
    5.47:1 on white). On void/carbon panels the bright accent is
    used instead (#ff8a4a = 8.4:1).
-   Ember fills carry white text by brand direction.
+   Ember fills carry dark (void) text: white on #ff6301 is 2.98:1, void
+   is 6.6:1. Where a hover deepens the fill to ember-deep, the text turns
+   white (5.47:1), see Button's ember variant.
    ═══════════════════════════════════════════════════════════ */
 .text-ember { color: #b84300; }
 .bg-void .text-ember,
 .product-stage .text-ember { color: #ff8a4a; }
 
-.bg-ember { color: #ffffff; }
-.bg-ember:hover { color: #ffffff; }
-.bg-ember .text-white { color: #ffffff; }
+.bg-ember { color: #0b0b0d; }
+.bg-ember.text-white,
+.bg-ember .text-white { color: #0b0b0d; }
