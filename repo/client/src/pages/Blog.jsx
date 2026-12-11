@@ -13,12 +13,14 @@ const categories = ['All', 'Events', 'AI Strategy', 'Case Study', 'Technology', 
 
 const formatDate = (dateStr) => {
   const d = new Date(dateStr);
-  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 };
 
 const Blog = () => {
-  const [posts, setPosts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  // Start from the bundled posts so the prerendered HTML (and the first
+  // paint) already lists them; the API call below merges database posts in.
+  const [posts, setPosts] = useState(blogPosts);
+  const [loading, setLoading] = useState(false);
   const [category, setCategory] = useState('All');
 
   useEffect(() => {

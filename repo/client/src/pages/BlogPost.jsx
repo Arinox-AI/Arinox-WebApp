@@ -8,7 +8,7 @@ import ShareRow from '../components/site/ShareRow';
 import { blogPosts } from '../data/blogPosts';
 import { Img } from '../components/ui/Img';
 
-const formatDate = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const formatDate = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 const BlogPost = () => {
   const { slug } = useParams();
