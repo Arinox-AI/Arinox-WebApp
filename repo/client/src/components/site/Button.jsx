@@ -56,3 +56,22 @@ export function TextLink({ children, to, dark = false }) {
   }`
   return <Link to={to} className={cls}>{children}</Link>
 }
+
+/** Quiet secondary action: mono label + arrow, no fill, no border box.
+ *  Use for every action that is not the one filled primary in a view.
+ *  Renders a router Link (`to`), an anchor (`href`) or a button (`onClick`). */
+export function ArrowLink({ children, to, href, onClick, download, dark = false, arrow = 'after', className = '' }) {
+  const cls = `inline-flex min-h-[44px] items-center gap-2 font-mono text-[12px] uppercase tracking-[0.08em] transition-colors ${
+    dark ? 'text-phos hover:text-ember' : 'text-ink hover:text-ember-deep'
+  } ${className}`
+  const inner = (
+    <>
+      {arrow === 'before' ? <span aria-hidden>{'←'}</span> : null}
+      {children}
+      {arrow === 'after' ? <span aria-hidden>{'→'}</span> : null}
+    </>
+  )
+  if (to) return <Link to={to} className={cls} onClick={onClick}>{inner}</Link>
+  if (href) return <a href={href} className={cls} download={download || undefined} onClick={onClick}>{inner}</a>
+  return <button type="button" onClick={onClick} className={cls}>{inner}</button>
+}

@@ -4,8 +4,7 @@
   "builds": [
     {
       "src": "api/index.js",
-      "use": "@vercel/node",
-      "config": { "includeFiles": ["client/src/data/caseStudies.js", "client/package.json"] }
+      "use": "@vercel/node"
     },
     {
       "src": "package.json",
@@ -17,7 +16,7 @@
   ],
   "routes": [
     {
-      "src": "^/(?!api/|blog(?:/|$)|case-studies(?:/|$)|industry/|sitemap\\.xml$|rss\\.xml$|robots\\.txt$|health$).*",
+      "src": "^/(?!api/|sitemap\\.xml$|rss\\.xml$|robots\\.txt$|health$).*",
       "headers": {
         "X-Frame-Options": "SAMEORIGIN",
         "Content-Security-Policy": "frame-ancestors 'self'",
@@ -29,54 +28,117 @@
     },
     {
       "src": "^/assets/(.*)",
-      "headers": { "Cache-Control": "public, max-age=31536000, immutable" },
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      },
       "continue": true
     },
     {
       "src": "^/fonts/(.*)",
-      "headers": { "Cache-Control": "public, max-age=31536000, immutable" },
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      },
       "continue": true
     },
     {
       "src": "^/images/(.*)",
-      "headers": { "Cache-Control": "public, max-age=31536000, stale-while-revalidate=86400" },
-      "continue": true
-    },
-    {
-      "src": "^/(favicon[^/]*\\.(?:ico|png)|apple-touch-icon\\.png)$",
-      "headers": { "Cache-Control": "public, max-age=31536000" },
-      "continue": true
-    },
-    {
-      "src": "^/\\.well-known/ard\\.json$",
       "headers": {
-        "Content-Type": "application/json; charset=utf-8",
-        "Access-Control-Allow-Origin": "*",
-        "Cache-Control": "public, max-age=3600"
+        "Cache-Control": "public, max-age=2592000, stale-while-revalidate=604800"
       },
       "continue": true
     },
-    { "src": "^/pricing/discovery/?$", "status": 308, "headers": { "Location": "/get-started" } },
-    { "src": "^/survey/?$", "status": 308, "headers": { "Location": "/get-started" } },
-    { "src": "^/industries/apparel/?$", "status": 308, "headers": { "Location": "/industries/fashion-lifestyle" } },
-    { "src": "^/solutions/?$", "status": 308, "headers": { "Location": "/commandcore" } },
-    { "src": "^/about/?$", "status": 308, "headers": { "Location": "/" } },
-    { "src": "^/company/?$", "status": 308, "headers": { "Location": "/" } },
-    { "src": "/api/(.*)", "dest": "/api/index.js" },
-    { "src": "/sitemap.xml", "dest": "/api/index.js" },
-    { "src": "/rss.xml", "dest": "/api/index.js" },
-    { "src": "/robots.txt", "dest": "/api/index.js" },
-    { "src": "/health", "dest": "/api/index.js" },
-    { "src": "/blog", "dest": "/api/index.js" },
-    { "src": "/blog/(.*)", "dest": "/api/index.js" },
-    { "src": "/case-studies", "dest": "/api/index.js" },
-    { "src": "/case-studies/(.*)", "dest": "/api/index.js" },
-    { "src": "/industry/(.*)", "dest": "/api/index.js" },
     {
-      "src": "^/(commandcore|pricing|industries|industries/(?:marketing|fashion-lifestyle|industrial|construction|secure|digital-twin)|partners|get-started|people|careers|contact|privacy|terms)/?$",
-      "dest": "/$1/index.html"
+      "src": "^/index\\.html$",
+      "status": 308,
+      "headers": {
+        "Location": "/"
+      }
     },
-    { "handle": "filesystem" },
-    { "src": "/(.*)", "dest": "/404.html", "status": 404 }
+    {
+      "src": "^/solutions/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/commandcore"
+      }
+    },
+    {
+      "src": "^/about/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/"
+      }
+    },
+    {
+      "src": "^/company/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/"
+      }
+    },
+    {
+      "src": "^/survey/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/get-started"
+      }
+    },
+    {
+      "src": "^/pricing/discovery/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/get-started"
+      }
+    },
+    {
+      "src": "^/industries/apparel/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/industries/fashion-lifestyle"
+      }
+    },
+    {
+      "src": "^/(?!api/)(.+)/$",
+      "status": 308,
+      "headers": {
+        "Location": "/$1"
+      }
+    },
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "/sitemap.xml",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "/rss.xml",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "/robots.txt",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "/health",
+      "dest": "/api/index.js"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "^/(.+)$",
+      "dest": "/$1/index.html",
+      "check": true
+    },
+    {
+      "src": "^/blog/(.+)$",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/404.html",
+      "status": 404
+    }
   ]
 }

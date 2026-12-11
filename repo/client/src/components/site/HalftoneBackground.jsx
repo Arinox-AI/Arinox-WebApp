@@ -1,5 +1,9 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { halftoneDots } from '../../lib/halftone'
+
+// Layout effect in the browser (measure before paint), plain effect in the
+// build-time prerender, where layout effects cannot run.
+const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 /**
  * HalftoneBackground, drop-in behind any positioned section.
@@ -44,7 +48,7 @@ export function HalftoneBackground({
 /** Tracks the parent's size, one RO callback per actual resize, rAF-batched. */
 export function useElementSize(ref) {
   const [size, setSize] = useState([0, 0])
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     const el = ref.current
     if (!el) return
     let frame = 0

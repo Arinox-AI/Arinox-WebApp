@@ -50,7 +50,9 @@ export function VideoEmbed({ id, title, duration, poster }) {
         <span className="relative block aspect-video w-full overflow-hidden rounded-card border border-line bg-paper-2 transition-shadow duration-300 group-hover:shadow-[0_24px_60px_-28px_rgba(11,11,13,0.45)]">
           <Img
             src={thumb}
-            alt=""
+            alt={`Video thumbnail: ${title}`}
+            width="1280"
+            height="720"
             loading="eager"
             className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.015]"
           />

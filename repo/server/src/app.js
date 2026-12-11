@@ -65,6 +65,7 @@ app.use('/api/v1/inquiries', require('./routes/inquiries'));
 app.use('/api/v1/contact', require('./routes/contact'));
 app.use('/api/v1/leads', require('./routes/leads'));
 app.use('/api/v1/booking', require('./routes/booking'));
+app.use('/api/v1/consent', require('./routes/consent'));
 
 // Canonical origin used in SEO output (sitemap, robots, RSS, meta shells),
 // shared with the serverless controllers via utils/seoOrigin.
@@ -73,6 +74,19 @@ const { seoOrigin } = require('./utils/seoOrigin');
 // Digest-limbo routes (below) like /sitemap.xml stay non-HTML; these are the
 // HTML meta shells social crawlers parse for blog deep links.
 const seo = require('./controllers/seoController');
+const { STATIC_PAGES, CASE_STUDY_SLUGS, CASE_STUDIES_LASTMOD, BLOG_POSTS, LEGACY_REDIRECTS } = require('./data/sitemap');
+
+// Moved pages answer with a permanent redirect (vercel.json mirrors this).
+app.get(Object.keys(LEGACY_REDIRECTS), (req, res) => res.redirect(308, LEGACY_REDIRECTS[req.path]));
+// One URL per page: /pricing/ -> /pricing (query string kept).
+app.get(/^\/(?!api\/).+\/$/, (req, res) => {
+  const qs = req.originalUrl.slice(req.path.length);
+  res.redirect(308, req.path.replace(/\/+$/, '') + qs);
+});
+// Build-time prerendered pages (client/dist/<route>/index.html) come first;
+// the meta-shell handlers below cover anything without a prerendered file.
+app.get('*', seo.prerendered);
+
 app.get('/blog', seo.blogIndex);
 app.get('/blog/:slug', seo.blogSlug);
 app.get('/case-studies', seo.caseStudiesIndex);
@@ -80,52 +94,39 @@ app.get('/case-studies/:slug', seo.caseStudySlug);
 app.get('/industry/:id', seo.industrySlug);
 app.get('/rss.xml', seo.blogRss);
 
+// Indexable SPA routes need server-side canonicals as well as the client-side
+// Helmet tags. This serves correct first-response metadata to non-JS crawlers.
+app.get([
+  '/', '/commandcore', '/case-studies', '/industries',
+  '/industries/marketing', '/industries/fashion-lifestyle',
+  '/industries/industrial', '/industries/construction', '/industries/secure', '/industries/digital-twin',
+  '/partners', '/people', '/get-started', '/contact', '/pricing', '/careers',
+  '/privacy', '/terms', '/cookies',
+], seo.staticPage);
+
 // Sitemap XML (SEO) - static page URLs + published blog slugs (best effort).
 app.get('/sitemap.xml', async (req, res) => {
   const base = seoOrigin();
-  const lastmod = new Date().toISOString().split('T')[0];
-  const pages = ['', '/commandcore', '/case-studies', '/industry/bfsi', '/industry/healthcare', '/industry/manufacturing', '/industry/defence', '/industry/government', '/industry/fmcg', '/industry/retail', '/industries', '/industries/marketing', '/industries/fashion-lifestyle', '/industries/industrial', '/industries/construction', '/industries/secure', '/industries/digital-twin', '/partners', '/people', '/get-started', '/pricing', '/blog', '/careers', '/contact', '/privacy', '/terms'];
   let blogSlugs = [];
   try {
     blogSlugs = await seo.publishedSlugs();
   } catch { blogSlugs = []; } // DB unavailable → static pages only
-  const url = (p, priority) => `  <url><loc>${base}${p}</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>${priority}</priority></url>`;
+  // lastmod = when the page content last changed (data/sitemap.js), never the
+  // request date. Blog posts carry none until the table exposes an update date.
+  const url = (p, lastmod) => `  <url><loc>${base}${p}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`;
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map((p) => url(p, p === '' ? '1.0' : '0.8')).join('\n')}
-${blogSlugs.map((s) => url(`/blog/${s}`, '0.6')).join('\n')}
+${STATIC_PAGES.map((p) => url(p.path, p.lastmod)).join('\n')}
+${CASE_STUDY_SLUGS.map((slug) => url(`/case-studies/${slug}`, CASE_STUDIES_LASTMOD)).join('\n')}
+${BLOG_POSTS.map((p) => url(`/blog/${p.slug}`, p.lastmod)).join('\n')}
+${blogSlugs.filter((slug) => !BLOG_POSTS.some((p) => p.slug === slug)).map((slug) => url(`/blog/${slug}`)).join('\n')}
 </urlset>`;
   res.header('Content-Type', 'application/xml').send(xml);
 });
 
-// AI crawlers named explicitly so they are welcome for both AI search and
-// training. A crawler that matches a named group ignores `User-agent: *`, so
-// each group must carry its own rules.
-const AI_BOTS = [
-  'GPTBot', 'OAI-SearchBot', 'ChatGPT-User',          // OpenAI
-  'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'anthropic-ai', // Anthropic
-  'PerplexityBot', 'Perplexity-User',                  // Perplexity
-  'Google-Extended', 'GoogleOther',                    // Google (Gemini / AI)
-  'Applebot', 'Applebot-Extended',                     // Apple Intelligence
-  'Amazonbot',                                         // Amazon
-  'Meta-ExternalAgent', 'Meta-ExternalFetcher', 'FacebookBot', // Meta
-  'Bingbot',                                           // Microsoft Copilot
-  'CCBot',                                             // Common Crawl
-  'cohere-ai', 'cohere-training-data-crawler',         // Cohere
-  'MistralAI-User',                                    // Mistral
-  'DuckAssistBot',                                     // DuckDuckGo
-  'YouBot',                                            // You.com
-];
-
 app.get('/robots.txt', (req, res) => {
   const base = seoOrigin();
-  const aiGroups = AI_BOTS.map((ua) => `User-agent: ${ua}\nAllow: /\n`).join('\n');
-  res.type('text/plain').send(
-    `User-agent: *\nAllow: /\n\n` +
-    `# AI search and training crawlers: explicitly allowed\n${aiGroups}\n` +
-    `# Plain-text site summary for AI answer engines\n# ${base}/llms.txt\n\n` +
-    `Sitemap: ${base}/sitemap.xml\n`
-  );
+  res.type('text/plain').send(`# Arinox AI permits public-site discovery by search and AI crawlers.\n# Plain-text site summary for AI answer engines: ${base}/llms.txt\n\nUser-agent: *\nAllow: /\nDisallow: /api/\n\n# OpenAI: ChatGPT search and foundation-model crawling.\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /api/\n\nUser-agent: GPTBot\nAllow: /\nDisallow: /api/\n\n# Anthropic: public-web search and Claude crawling.\nUser-agent: Claude-SearchBot\nAllow: /\nDisallow: /api/\n\nUser-agent: ClaudeBot\nAllow: /\nDisallow: /api/\n\n# Perplexity: answer-engine search crawler.\nUser-agent: PerplexityBot\nAllow: /\nDisallow: /api/\n\nSitemap: ${base}/sitemap.xml\n`);
 });
 
 app.get('/health', (req, res) => res.json({ status: 'ok', env: process.env.NODE_ENV }));
@@ -155,26 +156,13 @@ if (process.env.NODE_ENV === 'production') {
     },
   }));
 
-  // Legacy URLs: real redirects (mirrors vercel.json and App.jsx's <Navigate>s).
-  const LEGACY = {
-    '/pricing/discovery': '/get-started', '/survey': '/get-started',
-    '/industries/apparel': '/industries/fashion-lifestyle', '/solutions': '/commandcore',
-    '/about': '/', '/company': '/',
-  };
-  app.get(Object.keys(LEGACY), (req, res) => res.redirect(308, LEGACY[req.path.replace(/\/+$/, '')]));
-
   app.get('*', (req, res, next) => {
     // API paths are never the SPA - let them fall through to the JSON 404
-    // handler instead of serving index.html.
+    // handler instead of serving HTML.
     if (req.path.startsWith('/api/')) return next();
+    // Anything else is not a page: the prerendered NotFound with a real 404.
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-    // Prerendered page for this path if there is one; anything else is a
-    // real 404 with the prerendered Not Found page (mirrors vercel.json).
-    const rel = req.path.replace(/\/+$/, '');
-    const pre = /^(\/[a-z0-9-]+)+$/i.test(rel) ? path.join(clientBuild, rel, 'index.html') : null;
-    if (pre && fs.existsSync(pre)) return res.sendFile(pre);
-    const notFound = path.join(clientBuild, '404.html');
-    res.status(404).sendFile(fs.existsSync(notFound) ? notFound : path.join(clientBuild, 'shell.html'));
+    res.status(404).sendFile(path.join(clientBuild, '404.html'));
   });
   }
 }

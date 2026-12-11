@@ -1,4 +1,4 @@
-/* Copy for the discovery-session booking widget (Contact page). Edit here,
+/* Copy for the discovery-session booking widget (Step 3 of /get-started). Edit here,
    not in the component. Times are shown in the visitor's own timezone. */
 export const booking = {
   /* The contact page opens on the calendar; one text link switches to the
@@ -7,6 +7,7 @@ export const booking = {
   switchToBook: { lead: 'Rather talk it through?', link: 'Book a time' },
   messageLead: 'Tell us what you need and the team will come back to you.',
   eyebrow: '30-minute discovery session',
+  bookingAs: 'Booking as',
   topicLabel: 'What would you like to talk about?',
   topics: [
     'General / not sure yet',
@@ -21,9 +22,9 @@ export const booking = {
   pickDay: 'Select a day to see times.',
   none: 'No time selected',
   loading: 'Checking the calendar…',
-  loadingNote: 'Reading the team’s free times — this takes a second.',
+  loadingNote: 'Reading the team’s free times. This takes a second.',
   loadError: 'We could not load open times right now.',
-  empty: 'No open times in the next 30 days — please send us a message instead.',
+  empty: 'No open times in the next 30 days. Please send us a message instead.',
   cta: { continue: 'Continue →', back: '← Change time', confirm: 'Confirm booking', confirming: 'Booking…' },
   fields: {
     name: 'Full name',

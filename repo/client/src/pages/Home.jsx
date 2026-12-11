@@ -13,6 +13,8 @@ import { CountUp, DrawRule } from '../components/site/CountUp'
 import { SplitText } from '../components/site/motion/SplitText'
 import { Magnet } from '../components/site/motion/Magnet'
 import { ComplianceBadges } from '../components/site/ComplianceBadges'
+import { Testimonials } from '../components/site/Testimonials'
+import { testimonials } from '../data/testimonials'
 import { softwareGroup } from '../data/compliance'
 import { startHere } from '../data/inquiries'
 import { deployOptions, home } from '../data/site'
@@ -151,7 +153,7 @@ const Home = () => {
         <p className="mt-12 font-mono text-[11.5px] uppercase tracking-[0.1em] text-ghost">{home.problem.heard}</p>
         <div className="mt-5 grid gap-x-16 gap-y-10 md:grid-cols-3">
           {home.problem.rows.map((r) => (
-            <div key={r.who} className="border-t border-white/20 pt-6">
+            <div key={r.who} data-problem-row className="border-t border-white/20 pt-6">
               <p className="font-mono text-[11.5px] uppercase tracking-[0.1em] text-phos">{r.who}</p>
               <p className="mt-4 font-display text-[24px] leading-[1.2] tracking-[-0.01em] text-phos">
                 {'“'}{r.objection}{'”'}
@@ -340,6 +342,9 @@ const Home = () => {
           <Button to="/case-studies" variant="ghost" size="sm">{home.proof.button}</Button>
         </div>
       </Section>
+
+      {/* Customer voices: the last proof before the certifications and the closing ask */}
+      <Testimonials items={testimonials} />
 
       {/* Certifications: one slim row of the platform's marks. The appliance's
           hardware marks are on /commandcore. */}

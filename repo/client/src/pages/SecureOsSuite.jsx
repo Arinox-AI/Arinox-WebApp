@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, FileDown } from 'lucide-react';
-import SEO from '../components/ui/SEO';
+import SEO, { serviceJsonLd } from '../components/ui/SEO';
 import { Label } from '../components/site/Layout';
 import { Section } from '../components/site/Section';
 import { HalftoneBackground } from '../components/site/HalftoneBackground';
@@ -17,12 +17,19 @@ import { Img } from '../components/ui/Img';
    control plane → the deck. All sections share the ledger style:
    hairline rules, square corners, no card grids. */
 
+/* One description for the meta tags and the page's Service/VideoObject schema. */
+const PAGE_DESCRIPTION = "Secure OS: one AI-native control plane for security operations, with attack and defense agents, honeypot intelligence and local-model DLP.";
+
 const SecureOsSuite = () => (
   <>
     <SEO
-      title="Secure OS | The AI way to run security operations | Arinox AI"
-      description="Secure OS is one AI-native control plane for security operations — autonomous attack and defense agents on the standard pentest toolkit, honeypot intelligence, real-time data-loss prevention on local models and compliance monitoring in seconds. Request the deck by email."
+      title="Secure OS: AI for Security Operations | Arinox AI"
+      description={PAGE_DESCRIPTION}
       canonical="https://www.arinox.ai/industries/secure"
+      breadcrumbs={[{ name: 'Products', url: 'https://www.arinox.ai/industries' }]}
+      jsonLd={[
+        serviceJsonLd({ name: 'Secure OS', description: PAGE_DESCRIPTION, url: 'https://www.arinox.ai/industries/secure', serviceType: 'AI security operations platform' }),
+      ]}
     />
 
     {/* Hero */}
@@ -36,7 +43,7 @@ const SecureOsSuite = () => (
           className="-my-3 inline-flex items-center gap-2 py-3 font-mono text-[11.5px] uppercase tracking-[0.08em] text-ink-faint transition-colors hover:text-ink"
         >
           <ArrowLeft size={13} strokeWidth={2.2} />
-          All products
+          All solutions
         </Link>
 
         <div className="mt-8 grid items-center gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10">
@@ -54,7 +61,7 @@ const SecureOsSuite = () => (
                 {secureOsSuite.request.ctaButton}
               </Button>
               <Link
-                to="/contact"
+                to="/get-started?start=book"
                 className="inline-flex items-center gap-2 border-b border-line pb-1 font-mono text-[12px] uppercase tracking-[0.08em] text-ink transition-colors hover:border-ink"
               >
                 Book a call
@@ -67,8 +74,6 @@ const SecureOsSuite = () => (
             <Img
               src="/images/industries/secure-os.svg"
               alt="A person standing guard beside a large shield in front of a server rack"
-              loading="eager"
-              className="mx-auto w-full max-w-[480px]"
             />
           </div>
         </div>
@@ -96,17 +101,9 @@ const SecureOsSuite = () => (
 
     {/* What changed — the statement, and the watch list it produces */}
     <Section id="changed" dark border={false} dense className="relative overflow-hidden">
-      {/* backdrop: ember glow + faint grid, the depth layer under the text */}
+      {/* backdrop: the soft ember radial only */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-[radial-gradient(55%_45%_at_15%_0%,rgba(255,99,1,0.14),transparent_70%)]" />
-        <div
-          className="absolute inset-0 opacity-[0.35] [mask-image:radial-gradient(ellipse_85%_65%_at_50%_0%,black_25%,transparent_80%)]"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)',
-            backgroundSize: '44px 44px',
-          }}
-        />
       </div>
 
       <div className="relative">
@@ -177,9 +174,9 @@ const SecureOsSuite = () => (
           </h2>
           <p className="mt-4 max-w-md text-[15.5px] leading-relaxed text-ink-soft">{secureOsSuite.request.note}</p>
 
-          <div className="relative mt-10 max-w-md">
-            <div className="relative flex items-center gap-5 rounded-xl border border-line bg-white p-5 shadow-[0_20px_50px_-38px_rgba(11,11,13,0.6)]">
-              <div aria-hidden className="flex h-16 w-[5.75rem] shrink-0 flex-col justify-between rounded-md bg-ink p-2.5">
+          <div className="mt-10 max-w-md">
+            <div className="flex items-center gap-5 border-y border-line py-5">
+              <div aria-hidden className="flex h-16 w-[5.75rem] shrink-0 flex-col justify-between bg-ink p-2.5">
                 <span className="font-mono text-[6.5px] uppercase tracking-[0.16em] text-ember">Secure OS</span>
                 <span className="block h-px w-6 bg-ember/80" />
                 <span className="font-mono text-[6px] uppercase tracking-[0.16em] text-white/75">The playbook</span>
@@ -207,7 +204,7 @@ const SecureOsSuite = () => (
           </div>
         </div>
 
-        <div className="card-light p-8 md:p-10">
+        <div className="border-t border-ink/80 pt-7">
           <p className="eyebrow text-ink-faint">{inquiries.hubCard.eyebrow}</p>
           <p className="mt-4 text-[15.5px] leading-relaxed text-ink-soft">{inquiries.hubCard.body}</p>
           <Button to={inquiries.deckHref(secureOsSuite.request.asset)} variant="ember" className="mt-7 w-full sm:w-auto">

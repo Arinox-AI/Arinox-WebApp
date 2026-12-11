@@ -85,7 +85,7 @@ const Partners = () => (
           parts, and orchestrated by us, so what you run is one governed system.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <Button to="/contact?intent=partnership" variant="dark">
+          <Button to="/get-started?intent=partnership" variant="dark">
             Partner with us <ArrowUpRight size={14} strokeWidth={2.2} />
           </Button>
           <a href={company.linkedin} target="_blank" rel="noopener noreferrer" className="-my-3 inline-flex items-center gap-2 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-faint transition-colors hover:text-ink">
@@ -96,16 +96,15 @@ const Partners = () => (
         <Img
           src="/images/industries/partners-hero.svg"
           alt="A person fitting orange building blocks into place on a large board"
-          loading="eager"
-          className="mx-auto w-full max-w-[460px]"
         />
       </div>
     </section>
 
     <Section border={false}>
       {/* The partner wall: borderless, centred rows so a short last row reads
-          as intentional (19 logos never form a full grid). Logos stay in full
-          brand colour; hover/focus scales the logo and shows a mono name tag. */}
+          as intentional (19 logos never form a full grid). Logos sit in one ink
+          tone (user-approved 2026-11-27); hover/focus restores brand colour and
+          shows a mono name tag. */}
       <div className="flex flex-col gap-2 border-b border-ink/80 pb-4 md:flex-row md:items-center md:justify-between md:gap-4">
         <Label>The stack</Label>
         <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-faint">
@@ -123,8 +122,10 @@ const Partners = () => (
               src={p.logo}
               alt={p.name}
               loading="lazy"
+              width={p.w}
+              height={p.h}
               style={{ width: p.w, height: p.h }}
-              className="max-w-full shrink-0 object-contain transition duration-300 group-hover:scale-105"
+              className="max-w-full shrink-0 object-contain opacity-75 mix-blend-multiply contrast-125 grayscale transition duration-300 group-hover:scale-105 group-hover:opacity-100 group-hover:filter-none group-focus-visible:opacity-100 group-focus-visible:filter-none motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
             <span
               aria-hidden

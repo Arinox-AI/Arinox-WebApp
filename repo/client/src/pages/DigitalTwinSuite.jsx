@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, FileDown } from 'lucide-react';
-import SEO from '../components/ui/SEO';
+import SEO, { serviceJsonLd, videoJsonLd } from '../components/ui/SEO';
 import { Label } from '../components/site/Layout';
 import { Section } from '../components/site/Section';
 import { HalftoneBackground } from '../components/site/HalftoneBackground';
@@ -17,12 +17,20 @@ import { digitalTwinSuite } from '../data/digitalTwinSuite';
    what changed (dark) → the control plane → the brief. Ledger style:
    hairline rules, square corners, no card grids. */
 
+/* One description for the meta tags and the page's Service/VideoObject schema. */
+const PAGE_DESCRIPTION = "Sovereign, AI-native digital twin for critical sites: one live picture that predicts what happens next, human-approved at every step. Air-gapped.";
+
 const DigitalTwinSuite = () => (
   <>
     <SEO
-      title="Digital Twin++ | The sovereign AI digital twin for government and defence | Arinox AI"
-      description="Arinox Digital Twin++ is a sovereign, AI-native digital twin for critical sites: one live picture that predicts what happens next and acts on it with a human approving every step, air-gapped on hardware you own. Built for airports, defence bases, ports, rail, power and secure campuses. Request the brief by email."
+      title="Digital Twin++: Sovereign AI Digital Twin | Arinox AI"
+      description={PAGE_DESCRIPTION}
       canonical="https://www.arinox.ai/industries/digital-twin"
+      breadcrumbs={[{ name: 'Products', url: 'https://www.arinox.ai/industries' }]}
+      jsonLd={[
+        serviceJsonLd({ name: 'Digital Twin++', description: PAGE_DESCRIPTION, url: 'https://www.arinox.ai/industries/digital-twin', serviceType: 'Sovereign AI digital twin' }),
+        videoJsonLd(digitalTwinSuite.film, PAGE_DESCRIPTION),
+      ]}
     />
 
     {/* Hero */}
@@ -36,7 +44,7 @@ const DigitalTwinSuite = () => (
           className="-my-3 inline-flex items-center gap-2 py-3 font-mono text-[11.5px] uppercase tracking-[0.08em] text-ink-faint transition-colors hover:text-ink"
         >
           <ArrowLeft size={13} strokeWidth={2.2} />
-          All products
+          All solutions
         </Link>
 
         <div className="mt-8 grid items-center gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10">
@@ -54,7 +62,7 @@ const DigitalTwinSuite = () => (
                 {digitalTwinSuite.request.ctaButton}
               </Button>
               <Link
-                to="/contact"
+                to="/get-started?start=book"
                 className="inline-flex items-center gap-2 border-b border-line pb-1 font-mono text-[12px] uppercase tracking-[0.08em] text-ink transition-colors hover:border-ink"
               >
                 Book a call
@@ -100,11 +108,11 @@ const DigitalTwinSuite = () => (
         <Label>{digitalTwinSuite.levels.label}</Label>
         <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-faint">{digitalTwinSuite.levels.note}</span>
       </div>
-      <ol className="mt-8 grid border-l border-t border-ink/80 sm:grid-cols-2 lg:grid-cols-4">
+      <ol className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
         {digitalTwinSuite.levels.items.map((l) => (
           <li
             key={l.t}
-            className={`border-b border-r border-line p-6 md:p-7 ${l.hot ? 'bg-ember/10' : 'bg-white'}`}
+            className={`border-t pb-6 pt-6 md:pt-7 ${l.hot ? 'border-ember' : 'border-ink/80'}`}
           >
             <span className="num font-display text-[44px] leading-none text-ember">{l.n}</span>
             <h3 className="mt-4 font-display text-[22px] tracking-[-0.01em]">{l.t}</h3>
@@ -159,17 +167,9 @@ const DigitalTwinSuite = () => (
 
     {/* What changed — the statement, and the watch list it produces */}
     <Section id="changed" dark border={false} dense className="relative overflow-hidden">
-      {/* backdrop: ember glow + faint grid, the depth layer under the text */}
+      {/* backdrop: the soft ember radial only */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-[radial-gradient(55%_45%_at_15%_0%,rgba(255,99,1,0.14),transparent_70%)]" />
-        <div
-          className="absolute inset-0 opacity-[0.35] [mask-image:radial-gradient(ellipse_85%_65%_at_50%_0%,black_25%,transparent_80%)]"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)',
-            backgroundSize: '44px 44px',
-          }}
-        />
       </div>
 
       <div className="relative">
@@ -240,9 +240,9 @@ const DigitalTwinSuite = () => (
           </h2>
           <p className="mt-4 max-w-md text-[15.5px] leading-relaxed text-ink-soft">{digitalTwinSuite.request.note}</p>
 
-          <div className="relative mt-10 max-w-md">
-            <div className="relative flex items-center gap-5 rounded-xl border border-line bg-white p-5 shadow-[0_20px_50px_-38px_rgba(11,11,13,0.6)]">
-              <div aria-hidden className="flex h-16 w-[5.75rem] shrink-0 flex-col justify-between rounded-md bg-ink p-2.5">
+          <div className="mt-10 max-w-md">
+            <div className="flex items-center gap-5 border-y border-line py-5">
+              <div aria-hidden className="flex h-16 w-[5.75rem] shrink-0 flex-col justify-between bg-ink p-2.5">
                 <span className="font-mono text-[6.5px] uppercase tracking-[0.16em] text-ember">Digital Twin++</span>
                 <span className="block h-px w-6 bg-ember/80" />
                 <span className="font-mono text-[6px] uppercase tracking-[0.16em] text-white/75">The brief</span>
@@ -270,7 +270,7 @@ const DigitalTwinSuite = () => (
           </div>
         </div>
 
-        <div className="card-light p-8 md:p-10">
+        <div className="border-t border-ink/80 pt-7">
           <p className="eyebrow text-ink-faint">{inquiries.hubCard.eyebrow}</p>
           <p className="mt-4 text-[15.5px] leading-relaxed text-ink-soft">{inquiries.hubCard.body}</p>
           <Button to={inquiries.deckHref(digitalTwinSuite.request.asset)} variant="ember" className="mt-7 w-full sm:w-auto">

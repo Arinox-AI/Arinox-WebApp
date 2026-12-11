@@ -39,6 +39,8 @@ export const IMAGES = {
   'ansr-workshop':    '/images/events/ansr-tech-workshop.webp',
   'nvidia-workshop':  '/images/events/nvidia-workshop.webp',
   'indian-gov':       '/images/events/indian-government.webp',
+  'uae-india-roundtable': '/images/events/uae-india-roundtable.webp',
+  'uae-india-roundtable-session': '/images/events/uae-india-roundtable-session.webp',
 
   /* industries/, sector photography (blog imagery) */
   banking:    '/images/industries/banking.webp',

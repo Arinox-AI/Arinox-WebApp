@@ -7,7 +7,18 @@ import { Label } from '../components/site/Layout';
 import { CtaBand } from '../components/site/Shell';
 import { ComplianceBadges } from '../components/site/ComplianceBadges';
 import { hardwareGroup } from '../data/compliance';
-import { tiers, headlineClaims, governance, kogo, businessApps, appsIntro } from '../data/commandcore';
+import { tiers, headlineClaims, governance, kogo, businessApps, appsIntro, commandCoreFaq } from '../data/commandcore';
+import { PricingFaq } from '../components/pricing/PricingFaq';
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: commandCoreFaq.items.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 import { Img } from '../components/ui/Img';
 
 const SPECS_PDF = '/downloads/arinox-commandcore-specs.pdf';
@@ -24,7 +35,7 @@ const CommandCore = () => (
       title="CommandCore™ | Sovereign AI Platform | Arinox AI"
       description="CommandCore is Arinox's sovereign AI micro-datacenter: compute, models, the KOGO agentic layer, and governance inside your perimeter. 100% AI, 0% internet, fully air-gapped."
       canonical="https://www.arinox.ai/commandcore"
-      jsonLd={{
+      jsonLd={[faqJsonLd, {
         '@context': 'https://schema.org',
         '@type': 'Product',
         name: 'CommandCore',
@@ -33,7 +44,7 @@ const CommandCore = () => (
           'Self-contained AI micro-datacenter, compute, models, the KOGO agentic layer, and governance inside your perimeter. Fully air-gapped, built in India.',
         brand: { '@type': 'Brand', name: 'Arinox AI' },
         manufacturer: { '@type': 'Organization', name: 'Arinox AI', url: 'https://www.arinox.ai' },
-      }}
+      }]}
     />
 
     <section className="relative overflow-hidden px-7 pb-8 pt-20 md:pt-28">
@@ -197,6 +208,14 @@ const CommandCore = () => (
       <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
         <Button to="/contact" variant="ghostDark" size="sm">{appsIntro.cta}</Button>
         <span className="font-mono text-[11.5px] uppercase tracking-[0.08em] text-ghost">{appsIntro.foot}</span>
+      </div>
+    </Section>
+
+    <Section border id="faq" className="scroll-mt-[72px]">
+      <Label>FAQ</Label>
+      <h2 className="mt-5 font-display text-3xl tracking-[-0.01em] md:text-[40px]">{commandCoreFaq.title}</h2>
+      <div className="mt-8 max-w-[860px]">
+        <PricingFaq items={commandCoreFaq.items} />
       </div>
     </Section>
 

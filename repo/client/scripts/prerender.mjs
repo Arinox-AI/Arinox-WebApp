@@ -1,81 +1,114 @@
-/* Prerenders every known route to static HTML, so crawlers and AI agents
-   that do not run JavaScript get the page's real content (and its own
-   title/metas/JSON-LD), and the browser hydrates instead of rendering from
-   an empty <div id="root">. Runs after `vite build` and the SSR build of
-   src/entry-server.jsx (npm "build").
+/* Build step 3 of 3 (after `vite build` and `vite build --ssr`): write one
+   real HTML file per static route into client/dist, so the first response of
+   every page carries its content, links, JSON-LD and its own <head> tags.
 
-   Output, in client/dist:
-     shell.html                 the untouched build: empty #root. SPA fallback
-                                for unknown URLs, and the server's template
-                                (server/src/services/metaShell.js).
-     404.html                   the Not Found page, served with status 404.
-     index.html, <route>/index.html
-                                static pages, served by Vercel straight from
-                                the filesystem.
-     _ssr/<route>/index.html    pages Vercel routes to the API (/blog,
-                                /case-studies, /industry): metaShell serves
-                                this file when it exists, else the shell. */
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+   Outputs
+     dist/index.html               Home, prerendered
+     dist/<route>/index.html       every other static route, case studies, blog posts
+     dist/404.html                 NotFound page (served with status 404)
+     dist/shell.html               the bare SPA template (blog posts + the
+                                   server meta shell still use it)
+
+   Per page it also (1) inlines the one stylesheet as <style> so no CSS request
+   blocks first paint, and (2) adds <link rel="modulepreload"> for the route's
+   lazy page chunk and its shared deps, read from dist/.vite/manifest.json, so
+   the browser fetches them in parallel with the entry script instead of after
+   it runs (a shorter critical request chain). dist/shell.html keeps the plain
+   stylesheet link and no page preloads.
+
+   The build fails if a route renders without an <h1> or a <title>, so a
+   broken page can never ship as an empty prerender. */
+import fs from 'node:fs';
+import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-// PRERENDER_DIST=<dir> prerenders another build (e.g. an unminified one,
-// to read React's full hydration warnings while debugging).
-const dist = process.env.PRERENDER_DIST ? join(root, process.env.PRERENDER_DIST) : join(root, 'dist');
-const shellPath = join(dist, 'shell.html');
+const here = path.dirname(fileURLToPath(import.meta.url));
+const dist = path.resolve(here, '..', 'dist');
+const ssrEntry = path.resolve(here, '..', 'dist-ssr', 'entry-server.js');
 
-// The build writes an empty-root index.html; keep it as the shell before
-// index.html is overwritten with the prerendered home page.
-copyFileSync(join(dist, 'index.html'), shellPath);
-const shell = readFileSync(shellPath, 'utf8');
-if (!shell.includes('<div id="root"></div>')) throw new Error('prerender: shell has no empty #root');
-
-const { render, staticRoutes, apiRoutes } = await import(pathToFileURL(join(root, 'dist-ssr', 'entry-server.js')).href);
-
-/* Helmet supplies each page's own title, description, canonical, Open
-   Graph, Twitter and JSON-LD; drop the shell's generic copies of those. */
-const PAGE_HEAD = [
-  /\s*<title>[\s\S]*?<\/title>/i,
-  /\s*<meta\s+name="(?:description|keywords|robots|author)"[^>]*>/gi,
-  /\s*<meta\s+property="og:[^"]*"[^>]*>/gi,
-  /\s*<meta\s+name="twitter:[^"]*"[^>]*>/gi,
-  /\s*<link\s+rel="canonical"[^>]*>/gi,
-];
-
-function page(html, helmet) {
-  let head = '';
-  if (helmet) {
-    head = ['title', 'meta', 'link', 'script'].map((k) => helmet[k].toString()).filter(Boolean).join('\n    ');
-  }
-  let out = shell;
-  if (head) {
-    for (const rx of PAGE_HEAD) out = out.replace(rx, '');
-    out = out.replace('</head>', `    ${head}\n  </head>`);
-  }
-  return out.replace('<div id="root"></div>', () => `<div id="root">${html}</div>`);
+const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+if (!template.includes('<div id="root"></div>')) {
+  throw new Error('prerender: dist/index.html has no empty #root; was it already prerendered?');
 }
+fs.writeFileSync(path.join(dist, 'shell.html'), template);
 
-const outFile = (route, prefix = '') => join(dist, prefix, route === '/' ? '' : route, 'index.html');
+/* Inline the stylesheet (the build emits a single CSS file, no per-chunk CSS). */
+const cssLink = template.match(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/);
+const inlineCss = cssLink ? fs.readFileSync(path.join(dist, cssLink[1]), 'utf8') : null;
 
-let n = 0;
-for (const [routes, prefix] of [[staticRoutes, ''], [apiRoutes, '_ssr']]) {
-  for (const route of routes) {
-    const { html, helmet } = await render(route);
-    if (!html || html.length < 200) throw new Error(`prerender: ${route} rendered almost nothing`);
-    const file = outFile(route, prefix);
-    mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, page(html, helmet));
-    n++;
-  }
+/* Route -> lazy page chunk, from App.jsx + the client build manifest. */
+const manifestPath = path.join(dist, '.vite', 'manifest.json');
+const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : {};
+const appSrc = fs.readFileSync(path.resolve(here, '..', 'src', 'App.jsx'), 'utf8');
+const pageOf = Object.fromEntries(
+  [...appSrc.matchAll(/const (\w+) = lazy\(\(\) => import\('\.\/pages\/(\w+)'\)\)/g)].map((m) => [m[1], m[2]]),
+);
+const routeTable = [...appSrc.matchAll(/<Route path="([^"]+)" element=\{<PageTransition><(\w+) \/>/g)]
+  .map((m) => ({
+    re: new RegExp(`^${m[1].replace(/:[^/]+/g, '[^/]+').replace(/\*/g, '.*')}$`),
+    page: pageOf[m[2]],
+  }))
+  .filter((r) => r.page);
+const entryKey = Object.keys(manifest).find((k) => manifest[k].isEntry);
+const chunkDeps = (key, seen = new Set()) => {
+  const item = manifest[key];
+  if (!item || seen.has(key)) return seen;
+  seen.add(key);
+  (item.imports || []).forEach((k) => chunkDeps(k, seen));
+  return seen;
+};
+const entryFiles = new Set(entryKey ? [...chunkDeps(entryKey)].map((k) => manifest[k].file) : []);
+
+let notFoundRoute = '';
+const preloadsFor = (route) => {
+  /* The 404 page renders for a path no route matches, so look it up as such. */
+  const lookup = route === notFoundRoute ? '/__no-such-route__' : route;
+  const hit = routeTable.find((r) => r.re.test(lookup));
+  const pageKey = hit && `src/pages/${hit.page}.jsx`;
+  if (!pageKey || !manifest[pageKey]) return '';
+  return [...chunkDeps(pageKey)]
+    .map((k) => manifest[k].file)
+    .filter((file) => !entryFiles.has(file))
+    .map((file) => `<link rel="modulepreload" crossorigin href="/${file}">`)
+    .join('\n    ');
+};
+
+/* The template's default title + Helmet-managed tags are replaced per page. */
+const baseHead = template
+  .replace(/<title>[\s\S]*?<\/title>\s*/i, '')
+  .replace(/[ \t]*<(meta|link) data-rh="true"[^>]*>\s*\n?/gi, '');
+
+const { render, STATIC_ROUTES, CASE_STUDY_ROUTES, BLOG_ROUTES, NOT_FOUND_ROUTE } = await import(pathToFileURL(ssrEntry).href);
+notFoundRoute = NOT_FOUND_ROUTE;
+
+const page = async (route) => {
+  const { html, helmet } = await render(route);
+  if (!helmet) throw new Error(`prerender: no Helmet output for ${route}`);
+  const title = helmet.title.toString();
+  if (!/<title[^>]*>[^<]+<\/title>/.test(title)) throw new Error(`prerender: empty <title> for ${route}`);
+  if (!/<h1[\s>]/.test(html)) throw new Error(`prerender: no <h1> rendered for ${route}`);
+  const preload = preloadsFor(route);
+  const head = [preload, title, helmet.meta.toString(), helmet.link.toString(), helmet.script.toString()]
+    .filter(Boolean).join('\n    ');
+  const withCss = inlineCss ? baseHead.replace(cssLink[0], () => `<style>${inlineCss}</style>`) : baseHead;
+  return withCss
+    .replace('</head>', () => `    ${head}\n  </head>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${html}</div>`);
+};
+
+const outFile = (route) => (route === '/'
+  ? path.join(dist, 'index.html')
+  : path.join(dist, ...route.split('/').filter(Boolean), 'index.html'));
+
+const routes = [...STATIC_ROUTES, ...CASE_STUDY_ROUTES, ...BLOG_ROUTES];
+for (const route of routes) {
+  const file = outFile(route);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, await page(route));
 }
-/* 404.html: the Not Found page (any unmatched path renders it). Vercel
-   serves it with status 404 for every URL nothing else claims; the browser
-   then hydrates the same NotFound route at the requested URL. */
-{
-  const { html, helmet } = await render('/__not-found__');
-  writeFileSync(join(dist, '404.html'), page(html, helmet));
-  n++;
-}
-console.log(`prerender: ${n} pages`);
-if (!existsSync(join(dist, 'index.html'))) throw new Error('prerender: no index.html');
+fs.writeFileSync(path.join(dist, '404.html'), await page(NOT_FOUND_ROUTE));
+
+console.log(`prerender: ${routes.length} routes + 404.html + shell.html written to client/dist`);
+
+/* Not served: the manifest only feeds the preload step above. */
+fs.rmSync(path.join(dist, '.vite'), { recursive: true, force: true });

@@ -222,9 +222,9 @@ export function Nav() {
 
   const mobile = nav.flatMap((item) =>
     item.mega && !item.group
-      ? [{ label: item.label, to: item.to, heading: true }, ...industryList.map((s) => ({ to: `/industry/${s.id}`, label: s.label }))]
+      ? [{ label: item.label, to: item.to, heading: true }, ...industryList.map((s) => ({ to: `/industry/${s.id}`, label: s.label })), ...(item.allLabel ? [{ label: item.allLabel, to: item.to }] : [])]
       : item.group
-        ? [{ label: item.label, to: item.to, heading: true }, ...item.group]
+        ? [{ label: item.label, to: item.to, heading: true }, ...item.group, ...(item.allLabel ? [{ label: item.allLabel, to: item.to }] : [])]
         : [item]
   )
 
@@ -251,16 +251,15 @@ export function Nav() {
           ))}
         </nav>
 
-        {/* Always visible, no animation. The roadmap button shows from xl; Book a call always. */}
+        {/* One button, always visible, no animation. */}
         <div className="hidden items-center gap-2.5 lg:flex">
-          <Button to="/get-started" variant="ghost" size="sm" className="hidden whitespace-nowrap xl:inline-flex">Get your AI roadmap</Button>
-          <Button to="/contact" variant="dark" size="sm" className="whitespace-nowrap">Book a call</Button>
+          <Button to="/get-started" variant="dark" size="sm" className="whitespace-nowrap">Get your AI roadmap</Button>
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <Button to="/contact" variant="dark" size="sm" className="whitespace-nowrap">Book a call</Button>
+          <Button to="/get-started" variant="dark" size="sm" className="hidden whitespace-nowrap md:inline-flex">Get your AI roadmap</Button>
         <button
-          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
+          className="-mr-2 flex h-11 w-11 flex-col items-center justify-center gap-1.5 lg:hidden"
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -287,7 +286,9 @@ export function Nav() {
             data-open={open}
           >
             <nav className="flex flex-col" aria-label="Mobile">
-              {mobile.map((l, i) => (
+              {mobile.map((l, i) => l.sub ? (
+                <p key={`s-${l.label}`} className="pb-1 pt-5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-faint">{l.label}</p>
+              ) : (
                 <NavLink
                   style={{ '--i': i }}
                   key={`${l.heading ? 'h' : 'l'}-${l.to}-${l.label}`}
@@ -308,11 +309,8 @@ export function Nav() {
               ))}
             </nav>
             <div className="mt-7 flex flex-col gap-3">
-              <Button to="/get-started" variant="ghost" className="w-full" onClick={() => setOpen(false)}>
+              <Button to="/get-started" variant="ember" className="w-full" onClick={() => setOpen(false)}>
                 Get your AI roadmap
-              </Button>
-              <Button to="/contact" variant="ember" className="w-full" onClick={() => setOpen(false)}>
-                Book a call
               </Button>
             </div>
           </div>
