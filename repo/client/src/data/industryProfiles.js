@@ -6,55 +6,44 @@
    never duplicated. `specialist-agents` is a product family, not an
    industry, so it is left out of the Industries menu. */
 import { sectors, caseSlug, metricBasis } from './caseStudies.js';
+import { industryMenu } from './industryMenu.js';
+
+const menuOf = Object.fromEntries(industryMenu.map((m) => [m.id, m]));
 
 const profiles = {
   bfsi: {
     h1Lead: 'Banking AI, already',
     h1Accent: 'in production.',
-    line: 'Contact floor, tax data and expenses.',
-    icon: 'Landmark',
     summary: 'Across banking and financial services: an AI-orchestrated contact floor live at a PSU bank, autonomous tax data retrieval for mortgage operations, and an expense agent that pushes approved claims straight into the ERP with an audit trail of every action.',
   },
   healthcare: {
     h1Lead: 'Clinical AI inside',
     h1Accent: 'the hospital network.',
-    line: 'Triage, claims and clinical knowledge.',
-    icon: 'HeartPulse',
     summary: 'Agents for hospitals and healthcare operations: first-touch patient queries handled inside the hospital network, claims processed at roughly double the throughput, and clinical protocols kept through staff turnover with every answer cited to its source.',
   },
   manufacturing: {
     h1Lead: 'From the demand forecast',
     h1Accent: 'to the plant floor.',
-    line: 'Forecasting, maintenance and scheduling.',
-    icon: 'Factory',
     summary: 'Agents for factories and manufacturers: demand forecasting that cuts surplus inventory, predictive maintenance that flags drift before failure, constraint-aware production scheduling, and a multi-agent pipeline that processes 100K+ part lines without adding headcount.',
   },
   defence: {
     h1Lead: 'Intelligence that never',
     h1Accent: 'phones home.',
-    line: 'Air-gapped awareness and threat detection.',
-    icon: 'ShieldCheck',
     summary: 'Deployed on classified, air-gapped networks with zero cloud dependency: multi-source situational awareness with the National Data Centre, geospatial analysis on edge hardware, a live ledger of critical assets, and drone threat detection that gives the operator a ranked, explainable read.',
   },
   government: {
     h1Lead: 'AI for tenders, policy',
     h1Accent: 'and public services.',
-    line: 'Tenders, policy and public services.',
-    icon: 'Building2',
     summary: 'Agents for public bodies: round-the-clock tender monitoring with alerts within hours of publication, policy precedents kept through officer rotation with answers cited to source, and cross-department analytics across disconnected citizen databases.',
   },
   fmcg: {
     h1Lead: 'From the forecast',
     h1Accent: 'to the shelf.',
-    line: 'Demand, route-to-market and the shelf.',
-    icon: 'ShoppingBasket',
     summary: 'Agents across the FMCG chain: demand forecasting and replenishment, live distributor visibility for route-to-market, outlet-level shelf and out-of-stock detection, and one governed data layer across seven-plus business units.',
   },
   retail: {
     h1Lead: 'Every call scored,',
     h1Accent: 'every camera put to work.',
-    line: 'Calls, incentives and store video.',
-    icon: 'Store',
     summary: 'Agents for stores and contact centres: every customer call scored instead of a sample, incentive payouts computed with a full audit trail, and existing CCTV turned into a decision layer for staffing, service and sales.',
   },
 };
@@ -71,7 +60,7 @@ const highlightsOf = (s) =>
 
 export const industryList = sectors
   .filter((s) => profiles[s.id])
-  .map((s) => ({ ...s, ...profiles[s.id], highlights: highlightsOf(s) }));
+  .map((s) => ({ ...s, ...menuOf[s.id], ...profiles[s.id], highlights: highlightsOf(s) }));
 
 export const getIndustry = (id) => industryList.find((s) => s.id === id);
 export { caseSlug };

@@ -7,6 +7,7 @@ import { LayerStack } from '../components/site/LayerStack';
 import { Label } from '../components/site/Layout';
 import { CtaBand } from '../components/site/Shell';
 import { tiers, headlineClaims, governance, kogo, businessApps, deployOptions, stackIntro, appsIntro } from '../data/commandcore';
+import { Img } from '../components/ui/Img';
 
 const SPECS_PDF = '/downloads/arinox-commandcore-specs.pdf';
 
@@ -63,7 +64,7 @@ const CommandCore = () => (
         </div>
 
         <div className="product-stage relative mx-auto w-full max-w-[520px] overflow-hidden rounded-2xl border border-line p-8">
-          <img src={tierImages.xl} alt="CommandCore XL" className="mx-auto w-full drop-shadow-[0_34px_54px_rgba(11,11,13,0.25)]" />
+          <Img src={tierImages.xl} alt="CommandCore XL" className="mx-auto w-full drop-shadow-[0_34px_54px_rgba(11,11,13,0.25)]" />
         </div>
       </div>
     </section>
@@ -98,7 +99,7 @@ const CommandCore = () => (
         {tiers.map((m) => (
           <div key={m.id} className="grid items-center gap-8 border-b border-line py-8 md:grid-cols-[0.9fr_1.1fr] md:gap-14">
             <div className="product-stage relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl border border-line p-8">
-              <img
+              <Img
                 src={tierImages[m.id]}
                 alt={m.name}
                 loading="lazy"

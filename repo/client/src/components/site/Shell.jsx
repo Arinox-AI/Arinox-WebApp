@@ -1,9 +1,10 @@
+import { Img } from '../ui/Img'
 import { Link } from 'react-router-dom'
 import { Button } from './Button'
 import { HalftoneBackground } from './HalftoneBackground'
 import { LinkedinIcon, YoutubeIcon } from './Icons'
 import { company } from '../../data/site'
-import { industryList } from '../../data/industryProfiles'
+import { industryMenu as industryList } from '../../data/industryMenu'
 
 export function CtaBand({ title, offer, primary = { label: 'Book a call', to: '/contact' }, secondary, facts }) {
   return (
@@ -38,8 +39,8 @@ export function CtaBand({ title, offer, primary = { label: 'Book a call', to: '/
 export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-line bg-paper">
-      <img
-        src="/images/brand/arinox-a-orange.png"
+      <Img
+        src="/images/brand/arinox-a-orange.avif"
         alt=""
         loading="lazy"
         aria-hidden
@@ -48,7 +49,7 @@ export function Footer() {
       <div className="relative z-10 mx-auto max-w-6xl px-7 pb-12 pt-16">
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3 lg:grid-cols-[1.5fr_repeat(5,1fr)]">
           <div className="col-span-2 md:col-span-3 lg:col-span-1">
-            <img src="/images/brand/logo-black.webp" alt="Arinox" loading="lazy" className="mb-4 h-[22px] w-auto" />
+            <Img src="/images/brand/logo-black.avif" alt="Arinox" loading="lazy" className="mb-4 h-[22px] w-auto" />
             <p className="max-w-[240px] text-sm text-ink-soft">
               Enterprise AI that runs the work, not the deck.
             </p>

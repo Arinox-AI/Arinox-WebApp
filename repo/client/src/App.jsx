@@ -1,6 +1,6 @@
 ﻿import { useEffect, Suspense, lazy } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m as motion } from 'framer-motion';
 import { Analytics } from '@vercel/analytics/react';
 import { Nav } from './components/site/Nav';
 import { HalftoneBackground } from './components/site/HalftoneBackground';

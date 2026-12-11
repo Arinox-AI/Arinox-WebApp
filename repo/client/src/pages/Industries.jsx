@@ -7,6 +7,7 @@ import { HalftoneBackground } from '../components/site/HalftoneBackground';
 import { Pill } from '../components/site/Pill';
 import { CtaBand } from '../components/site/Shell';
 import { industriesMeta, products } from '../data/industries';
+import { Img } from '../components/ui/Img';
 
 /* ─── All products (hub) ────────────────────────────────────
    One tight row per product: numeral, serif name, one line, CTA,
@@ -41,7 +42,7 @@ const LedgerRow = ({ p, index }) => (
     {/* the illustration, height-normalised so the rows optically match */}
     {p.visual ? (
       <div className="flex h-[180px] items-center justify-center lg:h-[200px]">
-        <img
+        <Img
           src={p.visual}
           alt={p.visualAlt}
           loading="lazy"

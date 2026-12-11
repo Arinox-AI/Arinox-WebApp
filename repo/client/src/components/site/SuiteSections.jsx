@@ -62,7 +62,7 @@ export function WatchListCard({ suite }) {
       <ul className="mt-4 border-t border-white/25">
         {gap.watch.rows.map((r) => (
           <li key={r.t} className="grid grid-cols-[5.5rem_1fr] items-start gap-x-4 border-b border-white/10 py-3.5">
-            <span className="pt-0.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ghost/60">{r.t}</span>
+            <span className="pt-0.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ghost">{r.t}</span>
             <span className="text-[14px] leading-relaxed text-ghost">{r.d}</span>
           </li>
         ))}

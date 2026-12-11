@@ -31,25 +31,28 @@ const AI_LINKS = new Set([3, 5, 9]);
 
 export function ThreadRail({ thread }) {
   return (
-    <ol className="relative ml-1.5 border-l border-line pl-7 lg:ml-0 lg:grid lg:grid-cols-10 lg:border-l-0 lg:pl-0">
+    /* The rail sits beside the list, not inside it: an <ol> may only hold <li>. */
+    <div className="relative">
       <span aria-hidden className="absolute left-0 right-0 top-[9px] hidden h-px bg-line lg:block" />
-      {thread.nodes.map((n, i) => {
-        const ai = AI_LINKS.has(i);
-        return (
-          <li key={n} className="relative pb-7 last:pb-0 lg:pb-0 lg:pr-3">
-            <span
-              aria-hidden
-              className={`absolute -left-[37px] top-0.5 z-10 h-[15px] w-[15px] rounded-full border-2 lg:static lg:mb-4 lg:block ${
-                ai ? 'border-ember bg-ember' : 'border-ink/35 bg-paper'
-              }`}
-            />
-            <span className="num block font-mono text-[11px] text-ink-faint">{String(i + 1).padStart(2, '0')}</span>
-            <span className="mt-1 block font-display text-[17px] leading-snug tracking-[-0.01em]">{n}</span>
-            {ai && <span className="mt-1.5 block font-mono text-[10.5px] uppercase tracking-[0.1em] text-ember-deep">AI verifies</span>}
-          </li>
-        );
-      })}
-    </ol>
+      <ol className="relative ml-1.5 border-l border-line pl-7 lg:ml-0 lg:grid lg:grid-cols-10 lg:border-l-0 lg:pl-0">
+        {thread.nodes.map((n, i) => {
+          const ai = AI_LINKS.has(i);
+          return (
+            <li key={n} className="relative pb-7 last:pb-0 lg:pb-0 lg:pr-3">
+              <span
+                aria-hidden
+                className={`absolute -left-[37px] top-0.5 z-10 h-[15px] w-[15px] rounded-full border-2 lg:static lg:mb-4 lg:block ${
+                  ai ? 'border-ember bg-ember' : 'border-ink/35 bg-paper'
+                }`}
+              />
+              <span className="num block font-mono text-[11px] text-ink-faint">{String(i + 1).padStart(2, '0')}</span>
+              <span className="mt-1 block font-display text-[17px] leading-snug tracking-[-0.01em]">{n}</span>
+              {ai && <span className="mt-1.5 block font-mono text-[10.5px] uppercase tracking-[0.1em] text-ember-deep">AI verifies</span>}
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }
 
@@ -75,7 +78,7 @@ export function RuleList({ thread }) {
 export function LadderRail({ control }) {
   return (
     <div>
-      <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-ghost/70">
+      <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-ghost">
         <span>AI acts alone</span>
         <span>People decide</span>
       </div>

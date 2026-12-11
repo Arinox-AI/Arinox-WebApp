@@ -1,6 +1,6 @@
 ﻿import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m as motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
 import toast from 'react-hot-toast';
 import {
@@ -14,6 +14,7 @@ import { HalftoneBackground } from '../components/site/HalftoneBackground';
 import { CtaBand } from '../components/site/Shell';
 import HumanCheck from '../components/site/HumanCheck';
 import { perks as perksData, roles as rolesData } from '../data/careers';
+import { Img } from '../components/ui/Img';
 
 // Prefer a match that actually carries a JD, so API roles (which may not store
 // one) still fall back to the structured JD held in data/careers.js.
@@ -229,7 +230,7 @@ const Careers = () => {
             {perks.map(({ image, title, desc }) => (
               <div key={title} className="group border-t border-ink/80 pt-6">
                 <div className="flex h-[150px] items-center">
-                  <img
+                  <Img
                     src={image}
                     alt=""
                     loading="lazy"

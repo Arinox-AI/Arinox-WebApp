@@ -1,3 +1,4 @@
+import { Img } from '../components/ui/Img'
 import SEO from '../components/ui/SEO'
 import { Section } from '../components/site/Section'
 import { Label } from '../components/site/Layout'
@@ -20,7 +21,7 @@ function PersonGroup({ label, list }) {
         {list.map((p) => (
           <div key={p.name} className="group">
             <div className="aspect-square overflow-hidden bg-paper-2">
-              <img
+              <Img
                 src={p.photo}
                 alt={p.name}
                 loading="lazy"
@@ -72,7 +73,7 @@ const People = () => (
       <div className="grid gap-x-10 gap-y-8 lg:grid-cols-12">
         <figure className="lg:col-span-8">
           <div className="aspect-[3/2] overflow-hidden bg-paper-2">
-            <img src={img(lead.photo)} alt={`${lead.event}: ${lead.caption}`} loading="lazy" className="h-full w-full object-cover" />
+            <Img src={img(lead.photo)} alt={`${lead.event}: ${lead.caption}`} loading="lazy" className="h-full w-full object-cover" />
           </div>
         </figure>
         <div className="border-t border-ink/80 pt-4 lg:col-span-4 lg:self-end">
@@ -84,7 +85,7 @@ const People = () => (
         {rest.map((g) => (
           <figure key={g.photo}>
             <div className="aspect-[4/3] overflow-hidden bg-paper-2">
-              <img src={img(g.photo)} alt={`${g.event}: ${g.caption}`} loading="lazy" className="h-full w-full object-cover" />
+              <Img src={img(g.photo)} alt={`${g.event}: ${g.caption}`} loading="lazy" className="h-full w-full object-cover" />
             </div>
             <figcaption className="mt-3 border-t border-line pt-3">
               <span className="block font-mono text-[11.5px] uppercase tracking-[0.1em] text-ink-faint">{g.event}</span>

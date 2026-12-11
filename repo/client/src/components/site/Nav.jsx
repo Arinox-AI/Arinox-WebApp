@@ -1,9 +1,10 @@
+import { Img } from '../ui/Img'
 import { useState, useEffect, useRef } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ChevronDown, ArrowRight, Landmark, HeartPulse, Factory, ShieldCheck, Building2, ShoppingBasket, Store, Cpu, Megaphone, Shirt, HardHat, Shield, Layers3, Users, Handshake, Briefcase } from 'lucide-react'
 import { Button } from './Button'
 import { nav } from '../../data/site'
-import { industryList } from '../../data/industryProfiles'
+import { industryMenu as industryList } from '../../data/industryMenu'
 
 /* Minimal dropdown: opens on hover and on keyboard focus, closes on leave,
    blur or Escape. The panel sits inside the header so there is no hover gap. */
@@ -227,7 +228,7 @@ export function Nav() {
     <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur-[10px]">
       <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-4 px-7">
         <Link to="/" aria-label="Arinox home" className="shrink-0">
-          <img src="/images/brand/logo-orange.webp" alt="Arinox" className="h-[26px] w-auto" />
+          <Img src="/images/brand/logo-orange.avif" alt="Arinox" className="h-[26px] w-auto" />
         </Link>
 
         <nav className="chip hidden items-center gap-5 lg:flex xl:gap-8" aria-label="Main">

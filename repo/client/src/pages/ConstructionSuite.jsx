@@ -191,7 +191,7 @@ const ConstructionSuite = () => (
               <div aria-hidden className="flex h-16 w-[5.75rem] shrink-0 flex-col justify-between rounded-md bg-ink p-2.5">
                 <span className="font-mono text-[6.5px] uppercase tracking-[0.16em] text-ember">Construction OS</span>
                 <span className="block h-px w-6 bg-ember/80" />
-                <span className="font-mono text-[6px] uppercase tracking-[0.16em] text-white/40">The deck</span>
+                <span className="font-mono text-[6px] uppercase tracking-[0.16em] text-white/75">The deck</span>
               </div>
               <div className="min-w-0">
                 <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember-deep">Construction OS</p>

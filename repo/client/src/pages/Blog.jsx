@@ -7,6 +7,7 @@ import { Label } from '../components/site/Layout';
 import { HalftoneBackground } from '../components/site/HalftoneBackground';
 import { CtaBand } from '../components/site/Shell';
 import { blogPosts } from '../data/blogPosts';
+import { Img } from '../components/ui/Img';
 
 const categories = ['All', 'Events', 'AI Strategy', 'Case Study', 'Technology', 'Industry Insights', 'Research'];
 
@@ -93,7 +94,7 @@ const Blog = () => {
                 >
                   <div className="aspect-[16/10] overflow-hidden border-b border-line bg-paper-2">
                     {(post.image ?? post.coverImage) && (
-                      <img
+                      <Img
                         src={post.image ?? post.coverImage}
                         alt={post.title}
                         loading="lazy"

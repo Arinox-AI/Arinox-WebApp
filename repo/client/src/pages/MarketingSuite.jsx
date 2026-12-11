@@ -9,6 +9,7 @@ import { Button } from '../components/site/Button';
 import { IndexStrip } from '../components/site/IndexStrip';
 import { LoopBoard } from '../components/site/SuiteSections';
 import { marketingSuite } from '../data/marketingSuite';
+import { Img } from '../components/ui/Img';
 
 /* Marketing OS — brief page. Copy is the deck's own lines, kept minimal.
    Composition: hero → on-page index → the leak ledger (dark) → the loop
@@ -27,7 +28,7 @@ const MultiplyMotif = () => {
             aria-hidden
             className="h-14 w-14 rounded-full bg-ember sm:h-16 sm:w-16"
           />
-          <span className="whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.16em] text-ghost/70">
+          <span className="whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.16em] text-ghost">
             One output
           </span>
         </div>
@@ -51,7 +52,7 @@ const MultiplyMotif = () => {
               />
             ))}
           </div>
-          <p className="mt-3 text-right font-mono text-[11px] uppercase tracking-[0.16em] text-ghost/70">
+          <p className="mt-3 text-right font-mono text-[11px] uppercase tracking-[0.16em] text-ghost">
             The watch list
           </p>
         </div>
@@ -108,7 +109,7 @@ const MarketingSuite = () => (
           </div>
 
           <div className="relative">
-            <img
+            <Img
               src="/images/industries/marketing-signals.svg"
               alt="Two people at a large analytics chart on a screen — one presenting, one reviewing the growth curve"
               loading="eager"
@@ -180,7 +181,7 @@ const MarketingSuite = () => (
           </ol>
         </div>
 
-        <p className="mt-10 inline-flex items-center gap-3 font-mono text-[11.5px] uppercase tracking-[0.12em] text-ghost/70">
+        <p className="mt-10 inline-flex items-center gap-3 font-mono text-[11.5px] uppercase tracking-[0.12em] text-ghost">
           Without a cockpit, this is where the money goes.
         </p>
       </div>
@@ -216,7 +217,7 @@ const MarketingSuite = () => (
               <div aria-hidden className="flex h-16 w-[5.75rem] shrink-0 flex-col justify-between rounded-md bg-ink p-2.5">
                 <span className="font-mono text-[6.5px] uppercase tracking-[0.16em] text-ember">Marketing OS</span>
                 <span className="block h-px w-6 bg-ember/80" />
-                <span className="font-mono text-[6px] uppercase tracking-[0.16em] text-white/40">The deck</span>
+                <span className="font-mono text-[6px] uppercase tracking-[0.16em] text-white/75">The deck</span>
               </div>
               <div className="min-w-0">
                 <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember-deep">Marketing OS</p>

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import SEO from '../components/ui/SEO';
 import { HalftoneBackground } from '../components/site/HalftoneBackground';
 

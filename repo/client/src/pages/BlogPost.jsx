@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import axios from 'axios';
 import { ArrowLeft } from 'lucide-react';
 import SEO from '../components/ui/SEO';
 import ShareRow from '../components/site/ShareRow';
 import { blogPosts } from '../data/blogPosts';
+import { Img } from '../components/ui/Img';
 
 const formatDate = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -125,7 +126,7 @@ const BlogPost = () => {
 
         {/* Hero image */}
         <div className="img-frame mb-8 aspect-[16/9] overflow-hidden rounded-2xl border border-line">
-          <img
+          <Img
             src={post.image}
             alt={post.title}
             className="h-full w-full object-cover"

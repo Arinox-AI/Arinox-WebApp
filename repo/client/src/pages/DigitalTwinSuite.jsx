@@ -209,7 +209,7 @@ const DigitalTwinSuite = () => (
           </ol>
         </div>
 
-        <p className="mt-10 inline-flex items-center gap-3 font-mono text-[11.5px] uppercase tracking-[0.12em] text-ghost/70">
+        <p className="mt-10 inline-flex items-center gap-3 font-mono text-[11.5px] uppercase tracking-[0.12em] text-ghost">
           Without one picture, this is where the time goes.
         </p>
       </div>
@@ -245,7 +245,7 @@ const DigitalTwinSuite = () => (
               <div aria-hidden className="flex h-16 w-[5.75rem] shrink-0 flex-col justify-between rounded-md bg-ink p-2.5">
                 <span className="font-mono text-[6.5px] uppercase tracking-[0.16em] text-ember">Digital Twin++</span>
                 <span className="block h-px w-6 bg-ember/80" />
-                <span className="font-mono text-[6px] uppercase tracking-[0.16em] text-white/40">The brief</span>
+                <span className="font-mono text-[6px] uppercase tracking-[0.16em] text-white/75">The brief</span>
               </div>
               <div className="min-w-0">
                 <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember-deep">Digital Twin++</p>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m as motion, useReducedMotion } from 'framer-motion'
 import { Check, ShieldCheck, Clock, UserCheck } from 'lucide-react'
 import axios from 'axios'
 import HumanCheck from './HumanCheck'
@@ -182,7 +182,7 @@ function ProfileCard({ answers, activeKey, restored, onStartOver }) {
             }`}
           >
             <dt className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint">{r.label}</dt>
-            <dd className={`line-clamp-2 text-[13px] leading-snug ${r.value ? 'text-ink' : 'text-ink-faint/60'}`}>
+            <dd className={`line-clamp-2 text-[13px] leading-snug ${r.value ? 'text-ink' : 'text-ink-faint'}`}>
               {r.value || '—'}
             </dd>
           </div>

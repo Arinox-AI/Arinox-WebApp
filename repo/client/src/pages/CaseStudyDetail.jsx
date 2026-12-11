@@ -88,7 +88,7 @@ const CaseStudyDetail = () => {
                       </p>
                       <p className="mt-1.5 font-mono text-[11px] uppercase leading-snug tracking-[0.1em] text-ink-faint">{m.label}</p>
                       {basis && (
-                        <p className="mt-1 font-mono text-[11px] uppercase leading-none tracking-[0.14em] text-ink-faint/70" title={basis.title}>
+                        <p className="mt-1 font-mono text-[11px] uppercase leading-none tracking-[0.14em] text-ink-faint" title={basis.title}>
                           {basis.tag}
                         </p>
                       )}

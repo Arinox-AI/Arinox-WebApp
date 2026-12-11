@@ -1,7 +1,15 @@
 # Image library
 
-All content imagery lives here so swapping a picture is just **replacing the file** — no code change.
-Reference images by URL: `/images/<folder>/<file>`.
+All content imagery lives here. Reference images by URL: `/images/<folder>/<file>`.
+
+**Swapping a picture: give the new file a new name** (e.g. `ajay-2027.webp`) and
+update the reference. `/images/*` is served with a one-year browser cache
+(`vercel.json`), so a file replaced under the same name keeps showing the old
+picture to returning visitors. Width/height for every `<img>` come from
+`src/data/imageSizes.json`, which the build regenerates from these files.
+
+Logos and brand marks are served as right-sized `.avif` (2x their display
+size); the large `.png`/`.webp` originals stay as masters and for email.
 
 ```
 public/images/

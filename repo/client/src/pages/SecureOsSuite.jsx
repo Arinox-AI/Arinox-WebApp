@@ -10,6 +10,7 @@ import { IndexStrip } from '../components/site/IndexStrip';
 import { ProductTour } from '../components/site/ProductTour';
 import { SystemsPanel, WatchListCard, LoopBoard } from '../components/site/SuiteSections';
 import { secureOsSuite } from '../data/secureOsSuite';
+import { Img } from '../components/ui/Img';
 
 /* Secure OS — suite page. Composition: hero → on-page index → the
    capabilities ledger → the perimeter tour → what changed (dark) → the
@@ -63,7 +64,7 @@ const SecureOsSuite = () => (
           </div>
 
           <div className="relative">
-            <img
+            <Img
               src="/images/industries/secure-os.svg"
               alt="A person standing guard beside a large shield in front of a server rack"
               loading="eager"
@@ -145,7 +146,7 @@ const SecureOsSuite = () => (
           </ol>
         </div>
 
-        <p className="mt-10 inline-flex items-center gap-3 font-mono text-[11.5px] uppercase tracking-[0.12em] text-ghost/70">
+        <p className="mt-10 inline-flex items-center gap-3 font-mono text-[11.5px] uppercase tracking-[0.12em] text-ghost">
           Without a control plane, this is where the margin goes.
         </p>
       </div>
@@ -181,7 +182,7 @@ const SecureOsSuite = () => (
               <div aria-hidden className="flex h-16 w-[5.75rem] shrink-0 flex-col justify-between rounded-md bg-ink p-2.5">
                 <span className="font-mono text-[6.5px] uppercase tracking-[0.16em] text-ember">Secure OS</span>
                 <span className="block h-px w-6 bg-ember/80" />
-                <span className="font-mono text-[6px] uppercase tracking-[0.16em] text-white/40">The playbook</span>
+                <span className="font-mono text-[6px] uppercase tracking-[0.16em] text-white/75">The playbook</span>
               </div>
               <div className="min-w-0">
                 <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember-deep">Secure OS</p>

@@ -13,6 +13,7 @@ import { PricingFaq } from '../components/pricing/PricingFaq';
 import { discoveryHref } from '../components/pricing/links';
 import { track } from '../components/pricing/track';
 import { deployOptions } from '../data/site';
+import { Img } from '../components/ui/Img';
 import {
   pricingHero,
   plans,
@@ -89,7 +90,7 @@ export default function Pricing() {
             </p>
           </Reveal>
           <Reveal delay={0.08} className="hidden self-center md:block">
-            <img
+            <Img
               src="/images/industries/pricing-budget.svg"
               alt="A person adjusting three price sliders"
               loading="eager"
@@ -151,7 +152,7 @@ export default function Pricing() {
           {deployOptions.map((d) => (
             <div key={d.t} className="border-t border-ink/80 pt-7">
               <div className="flex h-[136px] items-center">
-                <img src={d.image} alt="" loading="lazy" className="max-h-full w-full object-contain object-left" />
+                <Img src={d.image} alt="" loading="lazy" className="max-h-full w-full object-contain object-left" />
               </div>
               <div className="mt-6 flex items-center justify-between gap-4">
                 <h3 className="font-display text-[22px] tracking-[-0.01em]">{d.t}</h3>

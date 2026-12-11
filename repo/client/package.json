@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "prebuild": "node scripts/build-llms.mjs",
+    "prebuild": "node scripts/build-llms.mjs && node scripts/build-image-sizes.mjs",
     "build:llms": "node scripts/build-llms.mjs"
   },
   "dependencies": {

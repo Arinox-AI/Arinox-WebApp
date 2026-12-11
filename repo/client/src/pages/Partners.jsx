@@ -6,6 +6,7 @@ import { Button } from '../components/site/Button';
 import { HalftoneBackground } from '../components/site/HalftoneBackground';
 import { CtaBand } from '../components/site/Shell';
 import { company } from '../data/site';
+import { Img } from '../components/ui/Img';
 
 /* Partner logos - one flat set, no categories.
    Each item carries explicit w/h (equal ~4,200px² footprint, max 150×44)
@@ -13,7 +14,7 @@ import { company } from '../data/site';
    height makes wide wordmarks dwarf square marks. Sizes are pre-computed
    from each file's ratio; object-contain guards against drift. */
 const partners = [
-  { name: 'E2E Cloud', logo: '/images/logos/e2e-networks.png', w: 65, h: 44 },
+  { name: 'E2E Cloud', logo: '/images/logos/e2e-networks.avif', w: 65, h: 44 },
   { name: 'Altos', logo: '/images/logos/altos.svg', w: 126, h: 33 },
   { name: 'HPE', logo: '/images/logos/hpe.svg', w: 100, h: 42 },
   { name: 'IBM', logo: '/images/logos/ibm.svg', w: 106, h: 40 },
@@ -22,19 +23,19 @@ const partners = [
   { name: 'Qualcomm', logo: '/images/logos/qualcomm.svg', w: 150, h: 28 },
   { name: 'TechData', logo: '/images/logos/techdata.svg', w: 124, h: 34 },
   { name: 'Redington', logo: '/images/logos/redington.svg', w: 127, h: 33 },
-  { name: 'Informage', logo: '/images/logos/informage.png', w: 133, h: 31 },
-  { name: 'Dataquark', logo: '/images/logos/dataquark.png', w: 66, h: 44 },
-  { name: 'LS Digital', logo: '/images/logos/lsdigital.png', w: 52, h: 44 },
+  { name: 'Informage', logo: '/images/logos/informage.avif', w: 133, h: 31 },
+  { name: 'Dataquark', logo: '/images/logos/dataquark.avif', w: 66, h: 44 },
+  { name: 'LS Digital', logo: '/images/logos/lsdigital.avif', w: 52, h: 44 },
   { name: 'Coforge', logo: '/images/logos/Coforge.webp', w: 138, h: 30 },
-  { name: 'Celkon', logo: '/images/logos/celkon.webp', w: 147, h: 28 },
-  { name: 'Nikom', logo: '/images/logos/nikom.png', w: 124, h: 34 },
+  { name: 'Celkon', logo: '/images/logos/celkon.avif', w: 147, h: 28 },
+  { name: 'Nikom', logo: '/images/logos/nikom.avif', w: 124, h: 34 },
   { name: 'Langoor', logo: '/images/logos/langoor.png', w: 150, h: 15 },
-  { name: 'BloxBitz', logo: '/images/logos/bloxbitz.png', w: 116, h: 36 },
-  { name: 'Ai-ERA', logo: '/images/logos/ai-era.png', w: 114, h: 37 },
+  { name: 'BloxBitz', logo: '/images/logos/bloxbitz.avif', w: 116, h: 36 },
+  { name: 'Ai-ERA', logo: '/images/logos/ai-era.avif', w: 114, h: 37 },
   /* Official, unmodified logo (from thephygitalstudio.com). The file carries
      ~16% transparent padding, hence the inflated w/h to match the ~4,200px²
      footprint of the others. */
-  { name: 'The Phygital Studio', logo: '/images/logos/phygital-studio.png', w: 120, h: 55 },
+  { name: 'The Phygital Studio', logo: '/images/logos/phygital-studio.avif', w: 120, h: 55 },
 ];
 
 const tracks = [
@@ -92,7 +93,7 @@ const Partners = () => (
           </a>
         </div>
         </div>
-        <img
+        <Img
           src="/images/industries/partners-hero.svg"
           alt="A person fitting orange building blocks into place on a large board"
           loading="eager"
@@ -118,7 +119,7 @@ const Partners = () => (
             tabIndex={0}
             className="group relative flex h-28 basis-1/2 items-center justify-center px-4 outline-none focus-visible:ring-2 focus-visible:ring-ember md:h-32 md:basis-1/4 lg:basis-1/5"
           >
-            <img
+            <Img
               src={p.logo}
               alt={p.name}
               loading="lazy"

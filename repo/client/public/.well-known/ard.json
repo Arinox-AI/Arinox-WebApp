@@ -1,0 +1,42 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:www.arinox.ai:site:llms-txt",
+      "displayName": "Arinox AI site summary (llms.txt)",
+      "type": "text/markdown",
+      "url": "https://www.arinox.ai/llms.txt",
+      "description": "Plain-text summary of Arinox AI for AI agents and answer engines: company facts, products, industries and every case study, with links to the canonical pages. Generated from the same data the site renders.",
+      "tags": ["company", "products", "case-studies", "enterprise-ai", "private-ai"],
+      "representativeQueries": [
+        "What does Arinox AI do?",
+        "Which industries has Arinox deployed private AI in?",
+        "What is CommandCore?",
+        "Where can I read Arinox case studies?"
+      ]
+    },
+    {
+      "identifier": "urn:air:www.arinox.ai:site:sitemap",
+      "displayName": "Arinox AI sitemap",
+      "type": "application/xml",
+      "url": "https://www.arinox.ai/sitemap.xml",
+      "description": "XML sitemap of every public page on www.arinox.ai: products, industries, case studies, blog posts and company pages.",
+      "tags": ["sitemap", "navigation"],
+      "representativeQueries": [
+        "List all pages on the Arinox AI website",
+        "Find the Arinox AI page for a specific industry"
+      ]
+    },
+    {
+      "identifier": "urn:air:www.arinox.ai:site:blog-rss",
+      "displayName": "Arinox AI blog feed",
+      "type": "application/rss+xml",
+      "url": "https://www.arinox.ai/rss.xml",
+      "description": "RSS feed of Arinox AI blog posts on enterprise and private AI.",
+      "tags": ["blog", "news", "rss"],
+      "representativeQueries": [
+        "What has Arinox AI published recently?",
+        "Latest Arinox AI blog posts"
+      ]
+    }
+  ]
+}

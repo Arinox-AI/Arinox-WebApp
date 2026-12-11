@@ -216,7 +216,7 @@ export default function BookingWidget() {
         key={d} type="button" disabled={!has} aria-pressed={!!sel}
         onClick={() => { setDay(dt); setSlot(null); }}
         className={`relative aspect-square rounded-lg border text-sm transition-colors ${
-          sel ? 'border-ink bg-ink text-white' : has ? 'border-line bg-white hover:border-ink' : 'border-transparent text-ink-faint/50'
+          sel ? 'border-ink bg-ink text-white' : has ? 'border-line bg-white hover:border-ink' : 'border-transparent text-ink-faint'
         }`}
       >
         {d}

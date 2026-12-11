@@ -1,25 +1,29 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { m as motion, useReducedMotion } from 'framer-motion';
 
 /* SplitText — headline words rise in, one by one, when scrolled into view.
    Technique: ReactBits "Split Text" (MIT), kept on framer-motion only.
    `words` = [{ t: 'plain words', accent: 'optional classes on that unit' }].
-   A single aria-label keeps the heading readable to AT. */
+   The words are aria-hidden (one span per word would read badly); the
+   heading's accessible text is a single sr-only copy of the sentence.
+   (aria-label on a plain <span> is ignored: generic elements cannot be
+   named.) */
 export function SplitText({ words, className = '', tag: Tag = 'h1', step = 0.055 }) {
   const reduced = useReducedMotion();
 
   let cursor = 0;
   return (
     <Tag className={className}>
+      <span className="sr-only">{words.map((w) => w.t).join(' ')}</span>
       <motion.span
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: '-40px' }}
         variants={{ hidden: {}, show: {} }}
-        aria-label={words.map((w) => w.t).join(' ')}
+        aria-hidden
         className="block"
       >
         {words.map((w) => (
-          <span key={w.t} className={w.accent || undefined} aria-hidden>
+          <span key={w.t} className={w.accent || undefined}>
             {w.t.split(/\s+/).filter(Boolean).map((word) => {
               const i = cursor++;
               return (
