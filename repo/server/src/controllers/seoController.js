@@ -7,7 +7,7 @@
  * is a real 404 with noindex.
  */
 const supabase = require('../config/supabase');
-const { getShell, getPrerender, injectMeta, minimalShell, esc, seoOrigin } = require('../services/metaShell');
+const { getShell, getPrerender, hasPrerender, injectMeta, minimalShell, esc, seoOrigin } = require('../services/metaShell');
 
 const BLOG_DESC = 'Field notes from the AI transformation frontier. Strategy, case studies, technology insights, and research from the Arinox AI team.';
 
@@ -193,8 +193,12 @@ const caseStudySlug = async (req, res, next) => {
   try {
     const base = seoOrigin();
     const slug = String(req.params.slug || '').slice(0, 200);
+    // Unknown slug -> 404. The case data decides; where it cannot be loaded
+    // (it is not always in the serverless bundle), whether the build
+    // prerendered a page for the slug decides, since it prerenders every case.
     const known = await caseSlugs();
-    if (known && !known.has(slug)) {
+    const missing = known ? !known.has(slug) : (await hasPrerender(res.req?.path)) === false;
+    if (missing) {
       return sendShell(notFoundMeta(base, 'Case study', '/case-studies'), res, next, 404);
     }
     if (await sendPrerendered(res)) return;

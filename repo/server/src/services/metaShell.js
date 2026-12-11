@@ -58,25 +58,43 @@ const localShell = (pathname) => {
   return (pre && readDist(pre)) || readDist('/shell.html');
 };
 
-const originCache = new Map(); // file path -> { html, fetchedAt }
+const originCache = new Map(); // file path -> { html, status, fetchedAt }
 
-const fetchOrigin = async (file) => {
+/* Fetch a static file from the deployed site. Resolves { html, status }:
+   status is the HTTP status, or null when the origin could not be reached
+   (so "missing" and "unknown" stay distinguishable). */
+const fetchOriginFile = async (file) => {
   const hit = originCache.get(file);
-  if (hit && Date.now() - hit.fetchedAt < SHELL_TTL_MS) return hit.html;
+  if (hit && Date.now() - hit.fetchedAt < SHELL_TTL_MS) return hit;
   const origin = process.env.SITE_URL || PROD_ORIGIN_FALLBACK;
-  if (/localhost|127\.0\.0\.1/.test(origin)) return null; // never loop in dev
+  if (/localhost|127\.0\.0\.1/.test(origin)) return { html: null, status: null }; // never loop in dev
+  let entry;
   try {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), SHELL_FETCH_TIMEOUT_MS);
     const res = await fetch(`${origin.replace(/\/+$/, '')}${file}`, { signal: ctrl.signal });
     clearTimeout(timer);
-    const html = res.ok ? await res.text() : null;
-    originCache.set(file, { html, fetchedAt: Date.now() });
-    return html;
+    entry = { html: res.ok ? await res.text() : null, status: res.status, fetchedAt: Date.now() };
   } catch (err) {
     console.warn(`[metaShell] origin ${file} unavailable:`, err.message);
-    return null;
+    return { html: null, status: null };
   }
+  originCache.set(file, entry);
+  return entry;
+};
+
+const fetchOrigin = async (file) => (await fetchOriginFile(file)).html;
+
+/* Was a page for this path prerendered at build? true / false, or null when
+   that cannot be told (no local build and the origin is unreachable). */
+const hasPrerender = async (pathname) => {
+  const pre = prerenderPath(pathname);
+  if (!pre) return false;
+  if (readDist(pre)) return true;
+  if (readDist('/shell.html') || process.env.VITEST) return readDist('/shell.html') ? false : null;
+  const { html, status } = await fetchOriginFile(pre);
+  if (html) return true;
+  return status === 404 ? false : null;
 };
 
 /* The page prerendered at build for this path, or null. */
@@ -152,4 +170,4 @@ const minimalShell = (meta) => `<!DOCTYPE html>
 <body><p>Redirecting to <a href="${esc(meta.canonical)}">Arinox AI</a>&hellip;</p></body>
 </html>`;
 
-module.exports = { getShell, getPrerender, injectMeta, minimalShell, esc, seoOrigin };
+module.exports = { getShell, getPrerender, hasPrerender, injectMeta, minimalShell, esc, seoOrigin };
