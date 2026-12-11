@@ -1,28 +1,35 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, FileDown } from 'lucide-react';
-import SEO from '../components/ui/SEO';
+import { ArrowLeft, FileDown } from 'lucide-react';
+import SEO, { serviceJsonLd } from '../components/ui/SEO';
 import { Label } from '../components/site/Layout';
 import { Section } from '../components/site/Section';
 import { HalftoneBackground } from '../components/site/HalftoneBackground';
 import { inquiries } from '../data/inquiries';
-import { Button } from '../components/site/Button';
+import { Button, ArrowLink } from '../components/site/Button';
 import { IndexStrip } from '../components/site/IndexStrip';
 import { ProductTour } from '../components/site/ProductTour';
 import { SystemsPanel, WatchListCard, LoopBoard } from '../components/site/SuiteSections';
 import { industrialSuite } from '../data/industrialSuite';
-import { Img } from '../components/ui/Img';
+import Illustration from '../components/site/Illustration';
 
 /* Manufacturing OS — brief page. Composition: hero → on-page index → the
    capabilities ledger → the lifecycle tour → what changed (dark) → the
    control plane → the deck. All sections share the ledger style:
    hairline rules, square corners, no card grids. */
 
+/* One description for the meta tags and the page's Service/VideoObject schema. */
+const PAGE_DESCRIPTION = "Manufacturing OS: one AI-native control plane for steel, garments, automotive, electronics, food and furniture. Planning to quality, read together.";
+
 const IndustrialSuite = () => (
   <>
     <SEO
-      title="Manufacturing OS | The AI way to run manufacturing operations | Arinox AI"
-      description="Manufacturing OS is one AI-native control plane for manufacturing across industries — steel, garments, automotive, electronics, food and furniture. Planning, production, machines, materials, quality and maintenance read together. Request the deck by email."
+      title="Manufacturing OS: AI for Manufacturing Ops | Arinox AI"
+      description={PAGE_DESCRIPTION}
       canonical="https://www.arinox.ai/industries/industrial"
+      breadcrumbs={[{ name: 'Products', url: 'https://www.arinox.ai/industries' }]}
+      jsonLd={[
+        serviceJsonLd({ name: 'Manufacturing OS', description: PAGE_DESCRIPTION, url: 'https://www.arinox.ai/industries/industrial', serviceType: 'AI manufacturing operations platform' }),
+      ]}
     />
 
     {/* Hero */}
@@ -36,7 +43,7 @@ const IndustrialSuite = () => (
           className="-my-3 inline-flex items-center gap-2 py-3 font-mono text-[11.5px] uppercase tracking-[0.08em] text-ink-faint transition-colors hover:text-ink"
         >
           <ArrowLeft size={13} strokeWidth={2.2} />
-          All products
+          All solutions
         </Link>
 
         <div className="mt-8 grid items-center gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10">
@@ -53,22 +60,16 @@ const IndustrialSuite = () => (
                 <FileDown size={16} strokeWidth={2.2} />
                 {industrialSuite.request.ctaButton}
               </Button>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 border-b border-line pb-1 font-mono text-[12px] uppercase tracking-[0.08em] text-ink transition-colors hover:border-ink"
-              >
-                Book a call
-                <ArrowRight size={14} strokeWidth={2.2} />
-              </Link>
+              <ArrowLink to="/get-started?start=book">Book a call</ArrowLink>
             </div>
           </div>
 
           <div className="relative">
-            <Img
+            <Illustration
+              variant="hero"
+              eager
               src="/images/industries/industrial-line.svg"
               alt="A factory building with smokestacks and a delivery truck outside"
-              loading="eager"
-              className="mx-auto w-full max-w-[480px]"
             />
           </div>
         </div>
@@ -90,23 +91,15 @@ const IndustrialSuite = () => (
     </Section>
 
     {/* The lifecycle tour — stage by stage, with the OS's own console */}
-    <Section id="tour" border dense>
-      <ProductTour tour={industrialSuite.tour} />
+    <Section id="tour" border dense margin eyebrow={industrialSuite.tour.label}>
+      <ProductTour tour={industrialSuite.tour} hideLabel />
     </Section>
 
     {/* What changed — the statement, and the watch list it produces */}
     <Section id="changed" dark border={false} dense className="relative overflow-hidden">
-      {/* backdrop: ember glow + faint grid, the depth layer under the text */}
+      {/* backdrop: the soft ember radial only */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-[radial-gradient(55%_45%_at_15%_0%,rgba(255,99,1,0.14),transparent_70%)]" />
-        <div
-          className="absolute inset-0 opacity-[0.35] [mask-image:radial-gradient(ellipse_85%_65%_at_50%_0%,black_25%,transparent_80%)]"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)',
-            backgroundSize: '44px 44px',
-          }}
-        />
       </div>
 
       <div className="relative">
@@ -146,7 +139,7 @@ const IndustrialSuite = () => (
           </ol>
         </div>
 
-        <p className="mt-10 inline-flex items-center gap-3 font-mono text-[11.5px] uppercase tracking-[0.12em] text-ghost">
+        <p className="mt-10 font-mono text-[11.5px] uppercase tracking-[0.12em] text-ghost">
           Without a control plane, this is where the margin goes.
         </p>
       </div>
@@ -168,18 +161,17 @@ const IndustrialSuite = () => (
     </Section>
 
     {/* The deck */}
-    <Section border dense>
-      <div className="grid items-start gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+    <Section border dense margin eyebrow={industrialSuite.request.label}>
+      <div className="mt-5 grid items-start gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
         <div>
-          <Label>{industrialSuite.request.label}</Label>
-          <h2 className="mt-5 max-w-md font-display text-[30px] leading-tight tracking-[-0.01em] md:text-[40px]">
+          <h2 className="max-w-md font-display text-[30px] leading-tight tracking-[-0.01em] md:text-[40px]">
             {industrialSuite.request.title}
           </h2>
           <p className="mt-4 max-w-md text-[15.5px] leading-relaxed text-ink-soft">{industrialSuite.request.note}</p>
 
-          <div className="relative mt-10 max-w-md">
-            <div className="relative flex items-center gap-5 rounded-xl border border-line bg-white p-5 shadow-[0_20px_50px_-38px_rgba(11,11,13,0.6)]">
-              <div aria-hidden className="flex h-16 w-[5.75rem] shrink-0 flex-col justify-between rounded-md bg-ink p-2.5">
+          <div className="mt-10 max-w-md">
+            <div className="flex items-center gap-5 border-y border-line py-5">
+              <div aria-hidden className="flex h-16 w-[5.75rem] shrink-0 flex-col justify-between bg-ink p-2.5">
                 <span className="font-mono text-[6.5px] uppercase tracking-[0.16em] text-ember">Manufacturing OS</span>
                 <span className="block h-px w-6 bg-ember/80" />
                 <span className="font-mono text-[6px] uppercase tracking-[0.16em] text-white/75">The deck</span>
@@ -207,7 +199,7 @@ const IndustrialSuite = () => (
           </div>
         </div>
 
-        <div className="card-light p-8 md:p-10">
+        <div className="border-t border-ink/80 pt-7">
           <p className="eyebrow text-ink-faint">{inquiries.hubCard.eyebrow}</p>
           <p className="mt-4 text-[15.5px] leading-relaxed text-ink-soft">{inquiries.hubCard.body}</p>
           <Button to={inquiries.deckHref(industrialSuite.request.asset)} variant="ember" className="mt-7 w-full sm:w-auto">

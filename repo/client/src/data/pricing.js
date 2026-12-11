@@ -2,8 +2,8 @@
  *
  * Copy is final per the design brief. Prices stay hidden by design: the page
  * never shows a price figure; the number is shared in a conversation.
- * (The "where it runs" copy lives in data/site.js `deployOptions`, shared
- * with Home.)
+ * The "where it runs" comparison (`deployTable`) restates the deployment copy
+ * that lives in full on /commandcore: facts only, no new claims.
  */
 
 /* How many questions the intake asks. Copy below quotes it;
@@ -66,7 +66,7 @@ export const plans = {
       ],
       priced: 'Custom pricing \u00B7 90-day sprint to production',
       cta: 'Book a call',
-      to: '/contact',
+      to: '/get-started?start=book',
     },
   ],
 };
@@ -75,6 +75,25 @@ export const deployIntro = {
   eyebrow: 'Where it runs',
   title: 'Where it runs is your call.',
   note: 'Whichever you choose, the platform and agents are the same.',
+};
+
+/* Compact comparison of the three deployment options. Every cell restates
+   a fact already in the deployment copy (data/commandcore.js deployOptions,
+   the CommandCore hero, pricingFaq, plans.note); rows we could not source
+   (e.g. egress for the cloud options) are left out on purpose. */
+export const deployTable = {
+  columns: [
+    { t: 'Public cloud' },
+    { t: 'Private cloud (VPC)' },
+    { t: 'CommandCore™ (on-prem)', sovereign: true },
+  ],
+  sovereignLabel: 'Max sovereignty',
+  rows: [
+    { label: 'Where it runs', cells: ['Deploys into your cloud', 'Hosted by us in a private VPC', 'In your building'] },
+    { label: 'Hardware', cells: ['The estate you already run', 'No hardware to own or manage', 'Runs on your own hardware'] },
+    { label: 'Isolation', cells: ['Isolated tenancy', 'Dedicated, not shared', 'Air-gapped, zero data egress'] },
+    { label: 'Plans', cells: ['Every plan', 'Every plan', 'Every plan'] },
+  ],
 };
 
 export const factors = {
@@ -292,7 +311,7 @@ export const wizard = {
       { name: 'name', label: 'Full name', type: 'text', autoComplete: 'name', required: true },
       { name: 'email', label: 'Work email', type: 'email', autoComplete: 'email', required: true },
       { name: 'company', label: 'Company', type: 'text', autoComplete: 'organization', required: true },
-      { name: 'role', label: 'Your role', type: 'text', autoComplete: 'organization-title', required: true },
+      { name: 'role', label: 'Your role (optional)', type: 'text', autoComplete: 'organization-title', required: false },
     ],
     notesLabel: 'Anything else we should know? (optional)',
     notesPlaceholder: 'Timelines, constraints, anything useful.',

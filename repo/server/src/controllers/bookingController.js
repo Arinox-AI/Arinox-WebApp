@@ -5,7 +5,7 @@ const { generateSlots } = require('../booking/availability');
 const google = require('../booking/googleCalendar');
 const { buildInvite } = require('../booking/ics');
 const store = require('../booking/store');
-const { sendMail, teamCc, customerCc, bookingConfirmation, bookingNotification } = require('../utils/mailer');
+const { sendMail, teamCc, teamTo, bookingConfirmation, bookingNotification } = require('../utils/mailer');
 
 const str = (v, max = 500) => (v == null ? null : String(v).trim().slice(0, max)) || null;
 // Visitor text that lands in a Google event / invite: no angle brackets (so it can never render as markup or a link
@@ -66,6 +66,8 @@ const createBooking = async (req, res, next) => {
       topic: str(b.topic, 80),
       notes: str(b.notes, 2000),
     };
+    // Email-only flag (not a Bookings column): did they answer the ten questions first?
+    const profileDone = b.profileDone === true;
     if (clean.email) clean.email = clean.email.toLowerCase();
     if (!clean.name || !clean.email) return res.status(400).json({ success: false, message: 'Name and email are required.' });
     if (!validator.isEmail(clean.email)) return res.status(400).json({ success: false, message: 'Invalid email address.' });
@@ -104,7 +106,10 @@ const createBooking = async (req, res, next) => {
 
     const host = cfg.hostEmail();
     const attendees = [...new Set([host, clean.email.toLowerCase(), ...guests].map((a) => a.toLowerCase()))];
-    const summary = plain(`Arinox discovery session — ${clean.name}${clean.company ? ` (${clean.company})` : ''}`);
+    // Calendar title format (user call, 2026-11-27): "Arinox AI <> Company | Discovery Meeting";
+    // company is optional on the form, so fall back to the visitor's name.
+    // Only the visitor's text goes through plain(); the fixed "<>" is ours.
+    const summary = `Arinox AI <> ${plain(clean.company || clean.name)} | Discovery Meeting`;
     const description = plain(`30-minute discovery session with Arinox AI.\nVisitor: ${clean.name} (${clean.email})${clean.phone ? `, ${clean.phone}` : ''}${clean.company ? `, ${clean.company}` : ''}\nTopic: ${clean.topic || 'General'}${clean.notes ? `\nTo look at first: ${clean.notes}` : ''}${guests.length ? `\nGuests: ${guests.join(', ')}` : ''}`);
     const staticLink = process.env.BOOKING_MEET_LINK || null; // permanent video link, used when Google can't create one
 
@@ -140,17 +145,21 @@ const createBooking = async (req, res, next) => {
     const hostIcal = google.isConfigured() ? {} : ical;
 
     // Awaited so serverless doesn't freeze before SMTP finishes; failures never fail the booking.
+    const teamNotifyTo = [...new Set([...teamTo(), ...cfg.ccEmails()].map((a) => a.trim()).filter((a) => a && a.toLowerCase() !== 'solutions@arinox.ai'))];
     const results = await Promise.allSettled([
       sendMail({
-        to: clean.email, cc: [...new Set([...guests, ...customerCc(clean.email)])],
+        // Visitor confirmation goes to the visitor (+ their guests) only — no
+        // solutions@ CC (user call, 2026-11-27).
+        to: clean.email, cc: guests,
         subject: `Your discovery session — ${fmt(startAt, cfg.timezone, true)}`,
-        html: bookingConfirmation({ name: clean.name, when, visitorWhen, topic: clean.topic, meetLink }),
+        html: bookingConfirmation({ name: clean.name, when, visitorWhen, topic: clean.topic, meetLink, profileDone }),
         ...ical,
       }),
       sendMail({
-        to: host, cc: [...new Set([...cfg.ccEmails(), ...teamCc()])].filter((c) => c.toLowerCase() !== host.toLowerCase()), replyTo: clean.email,
+        // Team notice: To assist@ + vandana@ (+ BOOKING_CC), CC solutions@.
+        to: teamNotifyTo, cc: teamCc(teamNotifyTo), replyTo: clean.email,
         subject: `[Arinox] Discovery session booked — ${clean.name} · ${fmt(startAt, cfg.timezone, true)}`.replace(/[\r\n]/g, ' '),
-        html: bookingNotification({ ...clean, guests, when, meetLink }),
+        html: bookingNotification({ ...clean, guests, when, meetLink, profileDone }),
         ...hostIcal,
       }),
     ]);

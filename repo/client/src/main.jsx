@@ -1,6 +1,9 @@
+import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-import { Root } from './Root';
+import { HelmetProvider } from 'react-helmet-async';
+import App from './App';
+import { AppToaster } from './components/site/AppToaster';
 import { captureAttribution } from './lib/attribution';
 import './fonts.css';
 import './index.css';
@@ -9,10 +12,23 @@ import './index.css';
 // post. Session-scoped, no cookies, nothing personal.
 captureAttribution();
 
-/* Pages are prerendered at build (scripts/prerender.mjs), so #root usually
-   arrives filled with the page's HTML: hydrate it. The empty shell (unknown
-   routes, local dev) is rendered from scratch. */
-const container = document.getElementById('root');
-const tree = <Root Router={BrowserRouter} />;
-if (container.hasChildNodes()) ReactDOM.hydrateRoot(container, tree);
-else ReactDOM.createRoot(container).render(tree);
+const tree = (
+  <React.StrictMode>
+    <HelmetProvider>
+      <BrowserRouter>
+        <App />
+        <AppToaster />
+      </BrowserRouter>
+    </HelmetProvider>
+  </React.StrictMode>
+);
+
+// Prerendered pages (scripts/prerender.mjs) ship their markup in #root:
+// hydrate it so the page never flashes empty. The bare shell (blog posts,
+// local dev) has an empty root and renders from scratch.
+const root = document.getElementById('root');
+if (root.hasChildNodes()) {
+  ReactDOM.hydrateRoot(root, tree);
+} else {
+  ReactDOM.createRoot(root).render(tree);
+}

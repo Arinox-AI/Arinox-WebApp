@@ -31,11 +31,11 @@ export const whatItIs = [
   },
   {
     title: 'Work, not chat',
-    desc: 'Built-in KOGO OS runs purpose-built agents that execute real workflows, reviewing, reconciling, scheduling, deciding, with every action logged.',
+    desc: 'Built-in KOGO OS runs purpose-built agents that execute real workflows (reviewing, reconciling, scheduling, deciding) with every action logged.',
   },
   {
     title: 'Deploy in weeks, not years',
-    desc: 'A plug-and-play, self-contained AI micro-datacenter. Scale seamlessly from the edge to the datacenter without re-architecting your estate.',
+    desc: 'A plug-and-play, self-contained AI micro-datacenter. Scale from the edge to the datacenter without re-architecting your estate.',
   },
 ];
 
@@ -98,7 +98,7 @@ export const tiers = [
     tagline: 'Datacenter-grade meets private agentic AI',
     img: 'commandcore-xl',
     accelerator: '2× NVIDIA RTX PRO 6000 Blackwell',
-    desc: 'Built for large-scale, mission-critical AI workloads requiring maximum performance, reliability, and compliance, capable of running large models, multi-agent workflows, analytics pipelines, and AI governance systems, fully air-gapped.',
+    desc: 'Built for large, mission-critical AI workloads: large models, multi-agent workflows, analytics pipelines and AI governance systems, fully air-gapped.',
     highlight: true,
     bestFor: [
       'Secure AI operations hub',
@@ -134,17 +134,17 @@ export const governance = [
 ];
 
 export const deploymentSteps = [
-  { step: '01', title: 'Assess',      desc: 'We map where AI creates real advantage in your operations, constraints, data readiness, compliance needs.' },
-  { step: '02', title: 'Architect',   desc: 'We design the private AI stack for your environment, hardware footprint, agents, integrations, governance.' },
+  { step: '01', title: 'Assess',      desc: 'We map where AI creates real advantage in your operations: constraints, data readiness, compliance needs.' },
+  { step: '02', title: 'Architect',   desc: 'We design the private AI stack for your environment: hardware footprint, agents, integrations, governance.' },
   { step: '03', title: 'Deploy',      desc: 'CommandCore is installed inside your perimeter; KOGO OS agents are configured, tested, and handed over.' },
-  { step: '04', title: 'Run & scale', desc: 'We operate, measure, and expand, new agents, new workflows, new sites, as your AI practice matures.' },
+  { step: '04', title: 'Run & scale', desc: 'We operate, measure and expand (new agents, new workflows, new sites) as your AI practice matures.' },
 ];
 
 /* KOGO OS, the agentic layer (built into CommandCore) */
 export const kogo = {
   name: 'KOGO OS',
   role: 'The agentic layer',
-  desc: 'KOGO OS is an agentic operating system: the layer between your infrastructure and your work. It builds agents, orchestrates them as a mesh, manages their memory and tools, and keeps every action accountable, so the work runs itself and every step stays auditable.',
+  desc: 'KOGO OS is an agentic operating system: the layer between your infrastructure and your work. It builds agents, orchestrates them as a mesh, manages their memory and tools, and logs every action, so the work runs itself and every step stays auditable.',
   badges: ['Built-in', '250+ models · 500+ connectors', 'No cloud lock-in', '100+ ready agents'],
   points: [
     'Agent Builder, low/no-code drag-and-drop workflows',
@@ -191,7 +191,7 @@ export const appsIntro = {
 /* Home summary of the agentic layer: the precise version of the KOGO
    section on /commandcore (#kogo), which keeps the full feature list. */
 export const kogoHome = {
-  label: 'The agentic layer · KOGO OS',
+  label: 'The agentic layer',
   title: 'Infrastructure becomes work.',
   lead: 'KOGO OS builds, runs and governs AI agents on your own infrastructure. Every step they take is logged and auditable.',
   stats: [
@@ -202,4 +202,32 @@ export const kogoHome = {
   ],
   appsLabel: 'Agents built into your business systems',
   link: { label: 'How KOGO works', to: '/commandcore#kogo' },
+};
+
+/* FAQ for /commandcore: visible on the page and emitted as FAQPage schema.
+   Every answer restates copy already on this site; nothing new is claimed. */
+export const commandCoreFaq = {
+  title: 'Questions buyers ask about CommandCore.',
+  items: [
+    {
+      q: 'What is CommandCore?',
+      a: 'CommandCore is our sovereign AI appliance: a self-contained micro-datacenter that brings compute, models, agentic intelligence and governance inside your perimeter. It is built in India and sits in your server room, branch office or plant floor.',
+    },
+    {
+      q: 'Does CommandCore work without internet?',
+      a: 'Yes. It is air-gapped by design: advanced AI runs with no internet access at any layer, and nothing leaves your perimeter by architecture, not by policy.',
+    },
+    {
+      q: 'What is KOGO OS, and how does it relate to CommandCore?',
+      a: 'KOGO OS is the agentic operating system built into CommandCore. It builds AI agents, orchestrates them as a mesh, manages their memory and tools, and logs every action so each step stays auditable.',
+    },
+    {
+      q: 'Does it have to run on-premises?',
+      a: 'No. The same platform can run in your own public cloud, or in a private cloud that we host for you, and your data stays under your control wherever it runs. CommandCore is the air-gapped option, and government and defence deployments are air-gapped.',
+    },
+    {
+      q: 'How are access and activity controlled and audited?',
+      a: 'Access uses SSO (SAML or OIDC) with MFA and role- and attribute-based controls. Data is protected with TLS 1.2+ in transit and AES-256 at rest, with customer-managed keys through KMS or HSM. Every agent decision is logged, and audit packs can be exported for every run.',
+    },
+  ],
 };

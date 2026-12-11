@@ -2,10 +2,12 @@ import { Img } from '../components/ui/Img'
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../components/ui/SEO'
-import { Button } from '../components/site/Button'
+import { Button, ArrowLink } from '../components/site/Button'
 import { Section } from '../components/site/Section'
 import { Label } from '../components/site/Layout'
 import { CtaBand } from '../components/site/Shell'
+import { Testimonials } from '../components/site/Testimonials'
+import { testimonials } from '../data/testimonials'
 import { PresenceGlobe } from '../components/site/PresenceGlobe'
 import { LayerStack } from '../components/site/LayerStack'
 import { Marquee } from '../components/site/Marquee'
@@ -18,6 +20,7 @@ import { startHere } from '../data/inquiries'
 import { deployOptions, home } from '../data/site'
 import { caseIndex } from '../data/caseStudies'
 import { powerUseCases, businessApps, kogoHome } from '../data/commandcore'
+import Illustration from '../components/site/Illustration';
 /* Trusted-by strip. Same sizing rule as the Partners page: explicit w/h
    per logo (equal ~4,200px² footprint, max 150×44) so wide wordmarks don't
    dwarf square marks and vice versa. The flex row center-aligns everything,
@@ -29,18 +32,18 @@ const trustedLogos = [
   { src: '/images/logos/hitachi.svg', alt: 'Hitachi Systems', w: 150, h: 23 },
   { src: '/images/logos/Coforge.avif', alt: 'Coforge', w: 138, h: 30 },
   { src: '/images/logos/minera.svg', alt: 'Minera Steel and Power', w: 119, h: 35 },
-  { src: '/images/logos/blackberrys.avif', alt: 'Blackberrys', w: 150, h: 19 },
-  { src: '/images/logos/lsdigital.avif', alt: 'LS Digital', w: 52, h: 44 },
+  { src: '/images/logos/blackberrys.png', alt: 'Blackberrys', w: 150, h: 19 },
+  { src: '/images/logos/lsdigital-sm.webp', alt: 'LS Digital', w: 52, h: 44 },
   { src: '/images/logos/hul.svg', alt: 'Hindustan Unilever', w: 112, h: 37 },
   { src: '/images/logos/centuryply.svg', alt: 'Century Ply', w: 97, h: 43 },
-  { src: '/images/logos/innocean.avif', alt: 'Innocean', w: 150, h: 22 },
-  { src: '/images/logos/celkon.avif', alt: 'Celkon Mobile', w: 148, h: 29 },
-  { src: '/images/logos/nikom.avif', alt: 'Nikom', w: 124, h: 34 },
+  { src: '/images/logos/innocean.png', alt: 'Innocean', w: 150, h: 22 },
+  { src: '/images/logos/celkon-sm.webp', alt: 'Celkon Mobile', w: 148, h: 29 },
+  { src: '/images/logos/nikom-sm.webp', alt: 'Nikom', w: 124, h: 34 },
   { src: '/images/logos/langoor.png', alt: 'Langoor', w: 150, h: 15 },
-  { src: '/images/logos/indian-army.avif', alt: 'Indian Army', w: 58, h: 44 },
-  { src: '/images/logos/sunmobility.avif', alt: 'Sun Mobility', w: 113, h: 37 },
-  { src: '/images/logos/kosmoderma.avif', alt: 'Kosmoderma Clinics', w: 150, h: 27 },
-  { src: '/images/logos/informage.avif', alt: 'Informage', w: 133, h: 31 },
+  { src: '/images/logos/indian-army-sm.webp', alt: 'Indian Army', w: 58, h: 44 },
+  { src: '/images/logos/sunmobility-sm.webp', alt: 'Sun Mobility', w: 113, h: 37 },
+  { src: '/images/logos/kosmoderma-sm.webp', alt: 'Kosmoderma Clinics', w: 150, h: 27 },
+  { src: '/images/logos/informage.png', alt: 'Informage', w: 133, h: 31 },
 ]
 
 /* Customers: slug + metric label come from home.proof; the figure is read from the case data */
@@ -68,7 +71,7 @@ const Home = () => {
     <>
       <SEO
         title="Arinox AI | AI Transformation, Implemented End-to-End"
-        description="Arinox is an AI transformation company. We build, deploy, and run private AI, on our CommandCore appliance or in your own infrastructure, orchestrated by KOGO, with zero data egress. Built in India."
+        description="Private AI implemented end to end with CommandCore and KOGO OS, air-gapped or in your cloud. Your data stays under your control wherever it runs."
         canonical="https://www.arinox.ai/"
       />
 
@@ -86,7 +89,7 @@ const Home = () => {
 
         <div className="relative mx-auto grid max-w-[68.5rem] items-center gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-8">
           <div className="text-center lg:text-left">
-            <Label className="justify-center lg:justify-start">AI transformation company</Label>
+            <Label className="justify-center lg:justify-start">Enterprise AI</Label>
             <SplitText
               className="mt-5 font-display text-[44px] leading-[1.02] font-normal tracking-[-0.02em] md:text-[64px] lg:text-[68px]"
               words={[
@@ -94,17 +97,13 @@ const Home = () => {
                 { t: 'AI native.', accent: 'italic text-ember' },
               ]}
             />
-            <p className="mt-5 hidden font-mono text-[12px] uppercase tracking-[0.16em] text-ink-soft sm:block">
-              AI transformation, implemented end-to-end.
-            </p>
             <p className="mx-auto mt-6 max-w-[560px] text-[17px] leading-relaxed text-ink-soft md:text-lg lg:mx-0">
-              From agentic automation and voice AI to sovereign on-premises compute and real-time
-              decision intelligence, Arinox delivers enterprise AI across every industry and domain, entirely within your environment.
+              {home.definition}
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
-              <Button to="/contact" variant="ember">Book a call</Button>
+              <Button to="/get-started?start=book" variant="ember">Book a call</Button>
               <Magnet>
-                <Button to="/case-studies" variant="ghost">Explore case studies</Button>
+                <ArrowLink to="/case-studies">Explore case studies</ArrowLink>
               </Magnet>
             </div>
           </div>
@@ -130,6 +129,8 @@ const Home = () => {
                   src={l.src}
                   alt={l.alt}
                   loading="lazy"
+                  width={l.w}
+                  height={l.h}
                   style={{ width: l.w, height: l.h }}
                   className="shrink-0 object-contain opacity-55 transition-opacity duration-200 hover:opacity-90"
                 />
@@ -142,21 +143,28 @@ const Home = () => {
       </section>
 
       {/* The problem, dark statement: the objections buyers voice */}
-      <Section dark border={false}>
-        <Label dark>{home.problem.label}</Label>
-        <h2 className="mt-5 max-w-3xl font-display text-[34px] leading-[1.08] tracking-[-0.02em] text-phos md:text-[52px]">
+      <Section dark border={false} margin eyebrow={home.problem.label}>
+        <h2 className="mt-5 font-display text-[34px] leading-[1.08] tracking-[-0.02em] text-phos md:text-[52px]">
           {home.problem.title}
         </h2>
         <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-ghost">{home.problem.lead}</p>
         <p className="mt-12 font-mono text-[11.5px] uppercase tracking-[0.1em] text-ghost">{home.problem.heard}</p>
-        <div className="mt-5 grid gap-x-16 gap-y-10 md:grid-cols-3">
+        <div className="mt-5" data-problem-rows>
           {home.problem.rows.map((r) => (
-            <div key={r.who} className="border-t border-white/20 pt-6">
+            <div
+              key={r.who}
+              className="relative grid gap-y-3 py-8 lg:grid-cols-[8.5rem_minmax(0,1.4fr)_minmax(0,1fr)] lg:items-baseline lg:gap-x-10 lg:py-10"
+              data-problem-row
+            >
+              <DrawRule className="!bg-white/20" />
               <p className="font-mono text-[11.5px] uppercase tracking-[0.1em] text-phos">{r.who}</p>
-              <p className="mt-4 font-display text-[24px] leading-[1.2] tracking-[-0.01em] text-phos">
+              <p className="hang-quote font-display text-[28px] leading-[1.15] tracking-[-0.01em] text-paper/70 md:text-[34px] lg:text-[36px]">
                 {'“'}{r.objection}{'”'}
               </p>
-              <p className="mt-4 text-[15px] leading-relaxed text-ghost">{r.answer}</p>
+              <p className="text-[16px] leading-relaxed text-phos">
+                <span className="mr-2 text-ember" aria-hidden="true">→</span>
+                {r.answer}
+              </p>
             </div>
           ))}
         </div>
@@ -175,9 +183,7 @@ const Home = () => {
           {home.method.steps.map((m) => (
             <div key={m.n} className="border-t border-ink/80 pt-7">
               <p className="num font-display text-[48px] leading-none tracking-[-0.03em] text-ink">{m.n}</p>
-              <div className="mt-7 flex h-[136px] items-center">
-                <Img src={m.image} alt="" loading="lazy" className="max-h-full w-full object-contain object-left" />
-              </div>
+              <Illustration src={m.image} alt={`Illustration: ${m.t} step of the Arinox method`} className="mt-7" />
               <h3 className="mt-6 font-display text-[24px] tracking-[-0.01em]">{m.t}</h3>
               <p className="mt-3 text-[15.5px] leading-relaxed text-ink-soft">{m.d}</p>
               <p className="mt-6 font-mono text-[11.5px] uppercase tracking-[0.1em] text-ink-faint">{m.tag}</p>
@@ -187,8 +193,7 @@ const Home = () => {
       </Section>
 
       {/* The stack */}
-      <Section border>
-        <Label>The stack</Label>
+      <Section border margin eyebrow="The stack">
         <h2 className="mt-5 max-w-2xl font-display text-[34px] leading-[1.08] tracking-[-0.02em] md:text-[46px]">
           The transformation stack, mapped.
         </h2>
@@ -202,44 +207,44 @@ const Home = () => {
         </div>
       </Section>
 
-      {/* The agentic layer: KOGO in brief; full detail on /commandcore#kogo */}
-      <Section border>
-        <Label>{kogoHome.label}</Label>
-        <div className="mt-5">
-          <h2 className="font-display text-[40px] leading-[1.02] tracking-[-0.025em] [text-wrap:balance] md:text-[60px]">
+      {/* The agentic layer: the precise KOGO summary; full detail on /commandcore#kogo */}
+      <Section dark border={false} margin eyebrow={kogoHome.label}>
+        <div className="mt-5 flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+          <h2 className="max-w-2xl font-display text-[34px] leading-[1.08] tracking-[-0.02em] text-phos md:text-[46px]">
             {kogoHome.title}
           </h2>
-          <p className="mt-7 max-w-xl text-[17px] leading-relaxed text-ink-soft">
-            {kogoHome.lead}
-          </p>
-          <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-ink-soft">
-            An agent can call on{' '}
-            <span className="num font-display text-[21px] text-ink">250+</span> AI models and{' '}
-            <span className="num font-display text-[21px] text-ink">500+</span> native tools, or start
-            from one of <span className="num font-display text-[21px] text-ink">100+</span> ready-made agents.
-            None of it depends on a vendor{'\u2019'}s cloud, so cloud lock-in is{' '}
-            <span className="num font-display text-[21px] text-ink">0</span>.
-          </p>
+          <p className="max-w-sm text-[15.5px] leading-relaxed text-ghost">{kogoHome.lead}</p>
         </div>
-        <div className="mt-12 border-t border-line pt-6">
-          <p className="font-mono text-[11.5px] uppercase tracking-[0.1em] text-ink-faint">{kogoHome.appsLabel}</p>
-          <p className="mt-3 flex flex-wrap font-display text-[21px] leading-snug tracking-[-0.01em] md:text-[23px]">
-            {businessApps.map((a, i) => (
-              <span key={a.name} className="whitespace-nowrap">
-                {i > 0 && <span className="px-2 text-ember" aria-hidden>·</span>}
+        <div className="mt-12 grid grid-cols-2 gap-x-12 gap-y-10 md:grid-cols-4">
+          {kogoHome.stats.map((s) => (
+            <div key={s.small} className="border-t border-white/25 pt-6">
+              <p className="num font-display text-[44px] leading-none tracking-[-0.03em] text-phos">{s.big}</p>
+              <p className="mt-3 font-mono text-[11.5px] uppercase tracking-[0.1em] text-ghost">{s.small}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-12 border-t border-white/10 pt-6">
+          <p className="font-mono text-[11.5px] uppercase tracking-[0.1em] text-ghost">{kogoHome.appsLabel}</p>
+          {/* A ruled grid, not an inline run: an inline list with "·" separators
+              wraps unevenly in the margin layout's narrower column. */}
+          <ul className="mt-4 grid grid-cols-2 gap-x-8 sm:grid-cols-3">
+            {businessApps.map((a) => (
+              <li
+                key={a.name}
+                className="border-t border-white/10 py-3 font-display text-[20px] leading-snug tracking-[-0.01em] text-phos md:text-[24px]"
+              >
                 {a.name}
-              </span>
+              </li>
             ))}
-          </p>
-          <div className="mt-9">
-            <Button to={kogoHome.link.to} variant="dark">{kogoHome.link.label}</Button>
-          </div>
+          </ul>
+        </div>
+        <div className="mt-10">
+          <ArrowLink dark to={kogoHome.link.to}>{kogoHome.link.label}</ArrowLink>
         </div>
       </Section>
 
       {/* Deployment: where it runs (light, so the illustrations read) */}
-      <Section border>
-        <Label>Deployment</Label>
+      <Section border margin eyebrow="Deployment">
         <div className="mt-5 flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
           <h2 className="max-w-2xl font-display text-[34px] leading-[1.08] tracking-[-0.02em] md:text-[46px]">
             Where it runs is your call.
@@ -251,9 +256,7 @@ const Home = () => {
         <div className="mt-12 grid gap-x-12 gap-y-12 md:grid-cols-3">
           {deployOptions.map((d) => (
             <div key={d.t} className="border-t border-ink/80 pt-7">
-              <div className="flex h-[136px] items-center">
-                <Img src={d.image} alt="" loading="lazy" className="max-h-full w-full object-contain object-left" />
-              </div>
+              <Illustration src={d.image} alt={`Illustration: ${d.t} deployment option`} />
               <div className="mt-6 flex items-center justify-between gap-4">
                 <h3 className="font-display text-[22px] tracking-[-0.01em]">{d.t}</h3>
                 {d.sovereign && (
@@ -270,13 +273,11 @@ const Home = () => {
           ))}
         </div>
       </Section>
-
       {/* Sectors */}
-      <Section border>
-        <div className="flex flex-wrap items-end justify-between gap-6">
+      <Section border margin eyebrow="Sectors">
+        <div className="mt-5 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <Label>Sectors</Label>
-            <h2 className="mt-5 max-w-2xl font-display text-[32px] leading-[1.08] tracking-[-0.02em] md:text-[42px]">
+            <h2 className="max-w-2xl font-display text-[32px] leading-[1.08] tracking-[-0.02em] md:text-[42px]">
               Deployed where the constraints are hardest.
             </h2>
           </div>
@@ -289,9 +290,7 @@ const Home = () => {
         <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {powerUseCases.map((s) => (
             <div key={s.sector} className="border-t border-ink/80 pt-7">
-              <div className="flex h-[136px] items-center">
-                <Img src={s.image} alt="" loading="lazy" className="max-h-full w-full object-contain object-left" />
-              </div>
+              <Illustration src={s.image} alt={`Illustration: ${s.sector} use cases`} />
               <p className="eyebrow mt-5 text-ember-deep">{s.sector}</p>
               <ul className="mt-3 space-y-2">
                 {s.items.map((it) => (
@@ -346,6 +345,8 @@ const Home = () => {
       <Section border={false} dense id="certifications">
         <ComplianceBadges label="Certifications" items={softwareGroup.items} />
       </Section>
+      {/* Customer voices: the last thing read before the closing ask */}
+      <Testimonials items={testimonials} />
 
       {/* Closing band: the intake and the booking, side by side */}
       <CtaBand

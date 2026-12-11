@@ -8,17 +8,10 @@
  * for every deep link. This module reloads the compiled index.html and
  * rewrites the <head> per request, keeping ONE file for both consumers.
  *
- * Which HTML, per request path:
- *   - the page prerendered at build, client/dist/_ssr/<path>/index.html
- *     (scripts/prerender.mjs), so crawlers get the real content; else
- *   - the empty-root shell, client/dist/shell.html. Never dist/index.html:
- *     that is now the prerendered HOME page.
- *
  * Providers, in order:
- *   1. local dev / self-hosted prod: read client/dist directly.
+ *   1. local dev / self-hosted prod: read client/dist/index.html directly.
  *   2. Vercel serverless (the static build is not part of the fn bundle):
- *      fetch the file from <origin> and cache it for 60 s. /_ssr/* and
- *      /shell.html are plain static files there, never routed back here.
+ *      fetch <origin>/index.html once and cache it for 60 s.
  *   3. neither available: a minimal HTML stub with correct metas + a
  *      redirect to the canonical URL (never silently serve home metas).
  */
@@ -36,84 +29,70 @@ const esc = (s) => String(s ?? '')
   .replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;');
 
-const DIST = path.join(__dirname, '..', '..', '..', 'client', 'dist');
+const originCache = {}; // file -> { html, fetchedAt }
 
-/* Only plain route paths map to a prerendered file (no dots, no '..'). */
-const prerenderPath = (pathname) => {
-  const p = String(pathname || '').replace(/\/+$/, '');
-  return /^(\/[a-z0-9-]+)+$/i.test(p) ? `/_ssr${p}/index.html` : null;
-};
+// server/src/services -> ../../.. = repo/ -> repo/client/dist
+const CLIENT_DIST = path.join(__dirname, '..', '..', '..', 'client', 'dist');
 
-const readDist = (rel) => {
+const readDist = (file) => {
   try {
-    return fs.readFileSync(path.join(DIST, ...rel.split('/').filter(Boolean)), 'utf8');
+    return fs.readFileSync(path.join(CLIENT_DIST, file), 'utf8');
   } catch {
     return null;
   }
 };
 
-const localShell = (pathname) => {
-  // server/src/services -> ../../.. = repo/ -> repo/client/dist
-  const pre = prerenderPath(pathname);
-  return (pre && readDist(pre)) || readDist('/shell.html');
+/* Prerendered page for a route, or null. Only plain route paths map to files
+   (no dots, so no traversal and no asset names). Tests point PRERENDER_DIR at
+   a fixture; under Vitest without it, lookups are off so suites stay hermetic. */
+const readPrerendered = (pathname) => {
+  const dir = process.env.PRERENDER_DIR || (process.env.VITEST ? null : CLIENT_DIST);
+  if (!dir || !/^\/[a-z0-9/-]*$/.test(pathname)) return null;
+  const parts = pathname.split('/').filter(Boolean);
+  try {
+    return fs.readFileSync(path.join(dir, ...parts, 'index.html'), 'utf8');
+  } catch {
+    return null;
+  }
 };
 
-const originCache = new Map(); // file path -> { html, status, fetchedAt }
-
-/* Fetch a static file from the deployed site. Resolves { html, status }:
-   status is the HTTP status, or null when the origin could not be reached
-   (so "missing" and "unknown" stay distinguishable). */
-const fetchOriginFile = async (file) => {
-  const hit = originCache.get(file);
-  if (hit && Date.now() - hit.fetchedAt < SHELL_TTL_MS) return hit;
+/* A build file fetched from the deployed site (Vercel: the static build is
+   not part of the function bundle), cached for 60 s. */
+const originFile = async (file) => {
+  const hit = originCache[file];
+  if (hit && Date.now() - hit.fetchedAt < SHELL_TTL_MS) return hit.html;
   const origin = process.env.SITE_URL || PROD_ORIGIN_FALLBACK;
-  if (/localhost|127\.0\.0\.1/.test(origin)) return { html: null, status: null }; // never loop in dev
-  let entry;
+  if (/localhost|127\.0\.0\.1/.test(origin)) return null; // never loop in dev
   try {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), SHELL_FETCH_TIMEOUT_MS);
-    const res = await fetch(`${origin.replace(/\/+$/, '')}${file}`, { signal: ctrl.signal });
+    const res = await fetch(`${origin.replace(/\/+$/, '')}/${file}`, { signal: ctrl.signal });
     clearTimeout(timer);
-    entry = { html: res.ok ? await res.text() : null, status: res.status, fetchedAt: Date.now() };
+    // 404.html is itself served with status 404 by the platform fallback.
+    if (!res.ok && !(file === '404.html' && res.status === 404)) throw new Error(`HTTP ${res.status}`);
+    const html = await res.text();
+    originCache[file] = { html, fetchedAt: Date.now() };
+    return html;
   } catch (err) {
     console.warn(`[metaShell] origin ${file} unavailable:`, err.message);
-    return { html: null, status: null };
+    return null;
   }
-  originCache.set(file, entry);
-  return entry;
 };
 
-const fetchOrigin = async (file) => (await fetchOriginFile(file)).html;
-
-/* Was a page for this path prerendered at build? true / false, or null when
-   that cannot be told (no local build and the origin is unreachable). */
-const hasPrerender = async (pathname) => {
-  const pre = prerenderPath(pathname);
-  if (!pre) return false;
-  if (readDist(pre)) return true;
-  if (readDist('/shell.html') || process.env.VITEST) return readDist('/shell.html') ? false : null;
-  const { html, status } = await fetchOriginFile(pre);
-  if (html) return true;
-  return status === 404 ? false : null;
-};
-
-/* The page prerendered at build for this path, or null. */
-const getPrerender = async (pathname) => {
-  const pre = prerenderPath(pathname);
-  if (!pre) return null;
-  const local = readDist(pre);
-  if (local || process.env.VITEST || readDist('/shell.html')) return local;
-  return fetchOrigin(pre);
-};
-
-/* The prerendered page for this path, else the empty-root shell. In tests
-   never go to the network — the local dist read covers this repo. */
-const getShell = async (pathname) => {
-  const local = localShell(pathname);
+/* Local build first; in tests never go to the network. */
+const buildFile = async (file) => {
+  const local = readDist(file);
   if (local) return local;
   if (process.env.VITEST) return null;
-  return (await getPrerender(pathname)) || fetchOrigin('/shell.html');
+  return originFile(file);
 };
+
+/* The bare SPA template. dist/index.html is the prerendered Home now, so the
+   build also writes the untouched template as dist/shell.html. */
+const getShell = () => buildFile('shell.html');
+
+/* The prerendered NotFound page (noindex), for real 404 responses. */
+const getNotFoundPage = () => buildFile('404.html');
 
 /* Rewrite the head of the real index.html for one request. */
 const injectMeta = (html, meta) => {
@@ -121,10 +100,12 @@ const injectMeta = (html, meta) => {
 
   const put = (which, key, value) => {
     const rx = new RegExp(`<meta[^>]+(?:property|name)=["']${key}["'][^>]*>`, 'i');
-    if (rx.test(out)) out = out.replace(rx, `<meta ${which}="${key}" content="${esc(value)}" />`);
+    // data-rh keeps the tag Helmet-managed, so the client replaces it rather
+    // than adding a duplicate after hydration.
+    if (rx.test(out)) out = out.replace(rx, () => `<meta data-rh="true" ${which}="${key}" content="${esc(value)}" />`);
   };
 
-  out = out.replace(/<title[^>]*>[\s\S]*?<\/title>/i, `<title>${esc(meta.title)}</title>`);
+  out = out.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(meta.title)}</title>`);
   put('property', 'og:title', meta.title);
   put('property', 'og:description', meta.description);
   put('property', 'og:url', meta.canonical);
@@ -134,9 +115,8 @@ const injectMeta = (html, meta) => {
   put('name', 'twitter:description', meta.description);
   put('name', 'twitter:image', meta.image);
   put('name', 'description', meta.description);
-  if (meta.noindex) put('name', 'robots', 'noindex, follow');
 
-  const canonical = `<link rel="canonical" href="${esc(meta.canonical)}" />`;
+  const canonical = `<link data-rh="true" rel="canonical" href="${esc(meta.canonical)}" />`;
   if (/<link[^>]+rel=["']canonical["'][^>]*>/i.test(out)) {
     out = out.replace(/<link[^>]+rel=["']canonical["'][^>]*>/i, canonical);
   } else {
@@ -160,14 +140,15 @@ const minimalShell = (meta) => `<!DOCTYPE html>
   <meta name="robots" content="noindex" />
   <title>${esc(meta.title)}</title>
   <meta name="description" content="${esc(meta.description)}" />
+  <link rel="canonical" href="${esc(meta.canonical)}" />
   <meta property="og:title" content="${esc(meta.title)}" />
   <meta property="og:description" content="${esc(meta.description)}" />
   <meta property="og:url" content="${esc(meta.canonical)}" />
   <meta property="og:image" content="${esc(meta.image)}" />
   <meta property="og:type" content="${esc(meta.type)}" />
   <meta http-equiv="refresh" content="0;url=${esc(meta.canonical)}" />
-</head>
+${meta.jsonLd ? `  <script type="application/ld+json">${JSON.stringify(meta.jsonLd).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body><p>Redirecting to <a href="${esc(meta.canonical)}">Arinox AI</a>&hellip;</p></body>
 </html>`;
 
-module.exports = { getShell, getPrerender, hasPrerender, injectMeta, minimalShell, esc, seoOrigin };
+module.exports = { getShell, getNotFoundPage, injectMeta, minimalShell, esc, seoOrigin, readPrerendered };

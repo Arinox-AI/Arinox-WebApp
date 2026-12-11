@@ -6,7 +6,7 @@ import { Button } from '../components/site/Button';
 import { HalftoneBackground } from '../components/site/HalftoneBackground';
 import { CtaBand } from '../components/site/Shell';
 import { company } from '../data/site';
-import { Img } from '../components/ui/Img';
+import Illustration from '../components/site/Illustration';
 
 /* Partner logos - one flat set, no categories.
    Each item carries explicit w/h (equal ~4,200px² footprint, max 150×44)
@@ -14,7 +14,7 @@ import { Img } from '../components/ui/Img';
    height makes wide wordmarks dwarf square marks. Sizes are pre-computed
    from each file's ratio; object-contain guards against drift. */
 const partners = [
-  { name: 'E2E Cloud', logo: '/images/logos/e2e-networks.avif', w: 65, h: 44 },
+  { name: 'E2E Cloud', logo: '/images/logos/e2e-networks.png', w: 65, h: 44 },
   { name: 'Altos', logo: '/images/logos/altos.svg', w: 126, h: 33 },
   { name: 'HPE', logo: '/images/logos/hpe.svg', w: 100, h: 42 },
   { name: 'IBM', logo: '/images/logos/ibm.svg', w: 106, h: 40 },
@@ -23,19 +23,19 @@ const partners = [
   { name: 'Qualcomm', logo: '/images/logos/qualcomm.svg', w: 150, h: 28 },
   { name: 'TechData', logo: '/images/logos/techdata.svg', w: 124, h: 34 },
   { name: 'Redington', logo: '/images/logos/redington.svg', w: 127, h: 33 },
-  { name: 'Informage', logo: '/images/logos/informage.avif', w: 133, h: 31 },
-  { name: 'Dataquark', logo: '/images/logos/dataquark.avif', w: 66, h: 44 },
-  { name: 'LS Digital', logo: '/images/logos/lsdigital.avif', w: 52, h: 44 },
-  { name: 'Coforge', logo: '/images/logos/Coforge.avif', w: 138, h: 30 },
-  { name: 'Celkon', logo: '/images/logos/celkon.avif', w: 147, h: 28 },
-  { name: 'Nikom', logo: '/images/logos/nikom.avif', w: 124, h: 34 },
+  { name: 'Informage', logo: '/images/logos/informage.png', w: 133, h: 31 },
+  { name: 'Dataquark', logo: '/images/logos/dataquark.png', w: 66, h: 44 },
+  { name: 'LS Digital', logo: '/images/logos/lsdigital-sm.webp', w: 52, h: 44 },
+  { name: 'Coforge', logo: '/images/logos/Coforge.webp', w: 138, h: 30 },
+  { name: 'Celkon', logo: '/images/logos/celkon-sm.webp', w: 147, h: 28 },
+  { name: 'Nikom', logo: '/images/logos/nikom-sm.webp', w: 124, h: 34 },
   { name: 'Langoor', logo: '/images/logos/langoor.png', w: 150, h: 15 },
-  { name: 'BloxBitz', logo: '/images/logos/bloxbitz.avif', w: 116, h: 36 },
-  { name: 'Ai-ERA', logo: '/images/logos/ai-era.avif', w: 114, h: 37 },
+  { name: 'BloxBitz', logo: '/images/logos/bloxbitz.png', w: 116, h: 36 },
+  { name: 'Ai-ERA', logo: '/images/logos/ai-era.png', w: 114, h: 37 },
   /* Official, unmodified logo (from thephygitalstudio.com). The file carries
      ~16% transparent padding, hence the inflated w/h to match the ~4,200px²
      footprint of the others. */
-  { name: 'The Phygital Studio', logo: '/images/logos/phygital-studio.avif', w: 120, h: 55 },
+  { name: 'The Phygital Studio', logo: '/images/logos/phygital-studio.png', w: 120, h: 55 },
 ];
 
 const tracks = [
@@ -85,7 +85,7 @@ const Partners = () => (
           parts, and orchestrated by us, so what you run is one governed system.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <Button to="/contact?intent=partnership" variant="dark">
+          <Button to="/get-started?intent=partnership" variant="dark">
             Partner with us <ArrowUpRight size={14} strokeWidth={2.2} />
           </Button>
           <a href={company.linkedin} target="_blank" rel="noopener noreferrer" className="-my-3 inline-flex items-center gap-2 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-faint transition-colors hover:text-ink">
@@ -93,19 +93,20 @@ const Partners = () => (
           </a>
         </div>
         </div>
-        <Img
+        <Illustration
+          variant="hero"
+          eager
           src="/images/industries/partners-hero.svg"
           alt="A person fitting orange building blocks into place on a large board"
-          loading="eager"
-          className="mx-auto w-full max-w-[460px]"
         />
       </div>
     </section>
 
     <Section border={false}>
       {/* The partner wall: borderless, centred rows so a short last row reads
-          as intentional (19 logos never form a full grid). Logos stay in full
-          brand colour; hover/focus scales the logo and shows a mono name tag. */}
+          as intentional (19 logos never form a full grid). Logos sit in one ink
+          tone (user-approved 2026-11-27); hover/focus restores brand colour and
+          shows a mono name tag. */}
       <div className="flex flex-col gap-2 border-b border-ink/80 pb-4 md:flex-row md:items-center md:justify-between md:gap-4">
         <Label>The stack</Label>
         <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-faint">
@@ -119,12 +120,14 @@ const Partners = () => (
             tabIndex={0}
             className="group relative flex h-28 basis-1/2 items-center justify-center px-4 outline-none focus-visible:ring-2 focus-visible:ring-ember md:h-32 md:basis-1/4 lg:basis-1/5"
           >
-            <Img
+            <img
               src={p.logo}
               alt={p.name}
               loading="lazy"
+              width={p.w}
+              height={p.h}
               style={{ width: p.w, height: p.h }}
-              className="max-w-full shrink-0 object-contain transition duration-300 group-hover:scale-105"
+              className="max-w-full shrink-0 object-contain opacity-75 mix-blend-multiply contrast-125 grayscale transition duration-300 group-hover:scale-105 group-hover:opacity-100 group-hover:filter-none group-focus-visible:opacity-100 group-focus-visible:filter-none motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
             <span
               aria-hidden

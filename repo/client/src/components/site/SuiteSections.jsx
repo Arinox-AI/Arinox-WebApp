@@ -5,20 +5,21 @@ import { ChevronDown, ChevronRight } from 'lucide-react';
    card shadows — the interior reads like a spec sheet, not SaaS cards.
    ──────────────────────────────────────────────────────────── */
 
-/** Flow connector: dashed drift on desktop, vertical rail on mobile. */
+/** Flow connector: a static dashed 1px rule — horizontal on desktop,
+    vertical on mobile. A diagram rule, not an animation. */
 const FlowArrow = () => (
   <div aria-hidden className="flex items-center justify-center">
-    <div className="hidden w-full items-center lg:flex">
-      <svg className="flow-dash h-2 min-w-0 flex-1" viewBox="0 0 40 8" preserveAspectRatio="none">
-        <line x1="0" y1="4" x2="40" y2="4" stroke="var(--color-line)" strokeWidth="1.4" strokeDasharray="4 10" />
+    <div className="hidden w-full items-center px-2 lg:flex">
+      <svg className="h-2 min-w-0 flex-1" viewBox="0 0 40 8" preserveAspectRatio="none">
+        <line x1="0" y1="4" x2="40" y2="4" stroke="var(--color-line)" strokeWidth="1" strokeDasharray="4 6" vectorEffect="non-scaling-stroke" />
       </svg>
-      <ChevronRight size={14} strokeWidth={2.4} className="shrink-0 text-ember" />
+      <ChevronRight size={14} strokeWidth={2} className="shrink-0 text-ink-faint" />
     </div>
     <div className="flex flex-col items-center py-3 lg:hidden">
-      <svg className="flow-dash h-7 w-2" viewBox="0 0 8 40" preserveAspectRatio="none">
-        <line x1="4" y1="0" x2="4" y2="40" stroke="var(--color-line)" strokeWidth="2" strokeDasharray="4 10" />
+      <svg className="h-7 w-2" viewBox="0 0 8 40" preserveAspectRatio="none">
+        <line x1="4" y1="0" x2="4" y2="40" stroke="var(--color-line)" strokeWidth="1" strokeDasharray="4 6" vectorEffect="non-scaling-stroke" />
       </svg>
-      <ChevronDown size={14} strokeWidth={2.4} className="shrink-0 text-ember" />
+      <ChevronDown size={14} strokeWidth={2} className="shrink-0 text-ink-faint" />
     </div>
   </div>
 );
@@ -72,8 +73,8 @@ export function WatchListCard({ suite }) {
   );
 }
 
-/** The control plane as a live loop, read left to right, looped back.
-    One ruled board — signals → agents → decisions → return rail. */
+/** The control plane as a loop, read left to right, looped back.
+    Three ruled columns — signals → agents → decisions — and a return rule. */
 export function LoopBoard({ suite }) {
   const { cockpit } = suite;
 
@@ -81,12 +82,12 @@ export function LoopBoard({ suite }) {
     <div className="mt-12">
       <div className="grid lg:grid-cols-[1fr_56px_minmax(280px,330px)_56px_1fr]">
         {/* Signals in */}
-        <div className="p-6 md:p-7">
+        <div>
           <p className="eyebrow text-ink-faint">Signals in</p>
           <ul className="mt-4 border-t border-ink/80">
             {cockpit.signalsIn.map((s) => (
-              <li key={s.t} className="group grid grid-cols-[1fr_auto] items-baseline gap-x-4 border-b border-line py-3.5">
-                <span className="font-display text-[18px] tracking-[-0.01em] transition-colors group-hover:text-ember-deep">{s.t}</span>
+              <li key={s.t} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 border-b border-line py-3.5">
+                <span className="font-display text-[18px] tracking-[-0.01em]">{s.t}</span>
                 <span className="text-right font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint">{s.d}</span>
               </li>
             ))}
@@ -98,7 +99,7 @@ export function LoopBoard({ suite }) {
         {/* The agents, the engine panel of the loop */}
         <div className="relative border-y border-line p-6 md:p-7 lg:border-x lg:border-y-0">
           <p className="eyebrow text-ember-deep">The agents</p>
-          <ol className="mt-4 border-t border-ember/30">
+          <ol className="mt-4 border-t border-ink/80">
             {cockpit.agents.map((a, i) => (
               <li key={a.t} className="grid grid-cols-[auto_1fr] items-start gap-x-3.5 border-b border-ember/20 py-4 last:border-b-0">
                 <span className="num mt-1 font-mono text-[11px] text-ember-deep">{String(i + 1).padStart(2, '0')}</span>
@@ -116,12 +117,12 @@ export function LoopBoard({ suite }) {
         <FlowArrow />
 
         {/* Decisions out */}
-        <div className="p-6 md:p-7">
+        <div>
           <p className="eyebrow text-ink-faint">Decisions out</p>
           <ul className="mt-4 border-t border-ink/80">
             {cockpit.decisionsOut.map((d) => (
-              <li key={d.t} className="group grid grid-cols-[1fr_auto] items-baseline gap-x-4 border-b border-line py-3.5">
-                <span className="font-display text-[18px] tracking-[-0.01em] transition-colors group-hover:text-ember-deep">{d.t}</span>
+              <li key={d.t} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 border-b border-line py-3.5">
+                <span className="font-display text-[18px] tracking-[-0.01em]">{d.t}</span>
                 <span className="text-right font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint">{d.d}</span>
               </li>
             ))}
