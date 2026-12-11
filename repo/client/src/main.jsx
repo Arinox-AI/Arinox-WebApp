@@ -1,10 +1,6 @@
-import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-import { HelmetProvider } from 'react-helmet-async';
-import { Toaster } from 'react-hot-toast';
-import { LazyMotion } from 'framer-motion';
-import App from './App';
+import { Root } from './Root';
 import { captureAttribution } from './lib/attribution';
 import './fonts.css';
 import './index.css';
@@ -13,28 +9,10 @@ import './index.css';
 // post. Session-scoped, no cookies, nothing personal.
 captureAttribution();
 
-// Animation features load after first paint (see lib/motionFeatures.js).
-const loadMotionFeatures = () => import('./lib/motionFeatures').then((mod) => mod.default);
-
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <HelmetProvider>
-      <LazyMotion features={loadMotionFeatures}>
-        <BrowserRouter>
-          <App />
-          <Toaster
-            position="top-right"
-            toastOptions={{
-              style: {
-                background: '#FFFDF9',
-                color: '#1F1A12',
-                border: '1px solid #DDD8CF',
-                fontWeight: 500,
-              },
-            }}
-          />
-        </BrowserRouter>
-      </LazyMotion>
-    </HelmetProvider>
-  </React.StrictMode>
-);
+/* Pages are prerendered at build (scripts/prerender.mjs), so #root usually
+   arrives filled with the page's HTML: hydrate it. The empty shell (unknown
+   routes, local dev) is rendered from scratch. */
+const container = document.getElementById('root');
+const tree = <Root Router={BrowserRouter} />;
+if (container.hasChildNodes()) ReactDOM.hydrateRoot(container, tree);
+else ReactDOM.createRoot(container).render(tree);

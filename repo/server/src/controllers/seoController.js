@@ -40,7 +40,8 @@ const articleJsonLd = (post, base) => ({
 
 const sendShell = async (meta, res, next) => {
   try {
-    const shell = await getShell();
+    // The page prerendered at build for this path, else the empty shell.
+    const shell = await getShell(res.req?.path);
     // The shell path is per-request; never let a CDN cache a rewritten page.
     res.setHeader('Cache-Control', 'no-store');
     res.type('html').send(shell ? injectMeta(shell, meta) : minimalShell(meta));

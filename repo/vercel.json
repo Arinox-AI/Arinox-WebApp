@@ -65,7 +65,11 @@
     { "src": "/case-studies", "dest": "/api/index.js" },
     { "src": "/case-studies/(.*)", "dest": "/api/index.js" },
     { "src": "/industry/(.*)", "dest": "/api/index.js" },
+    {
+      "src": "^/(commandcore|pricing|industries|industries/(?:marketing|fashion-lifestyle|industrial|construction|secure|digital-twin)|partners|get-started|people|careers|contact|privacy|terms)/?$",
+      "dest": "/$1/index.html"
+    },
     { "handle": "filesystem" },
-    { "src": "/(.*)", "dest": "/index.html" }
+    { "src": "/(.*)", "dest": "/shell.html" }
   ]
 }

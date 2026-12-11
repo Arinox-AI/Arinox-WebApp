@@ -135,7 +135,12 @@ if (process.env.NODE_ENV === 'production') {
     // handler instead of serving index.html.
     if (req.path.startsWith('/api/')) return next();
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-    res.sendFile(path.join(clientBuild, 'index.html'));
+    // Prerendered page for this path if there is one, else the empty shell
+    // (dist/index.html is the prerendered home page, not a generic shell).
+    const rel = req.path.replace(/\/+$/, '');
+    const pre = /^(\/[a-z0-9-]+)+$/i.test(rel) ? path.join(clientBuild, rel, 'index.html') : null;
+    const shell = path.join(clientBuild, 'shell.html');
+    res.sendFile(pre && fs.existsSync(pre) ? pre : fs.existsSync(shell) ? shell : path.join(clientBuild, 'index.html'));
   });
   }
 }

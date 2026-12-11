@@ -7,3 +7,4 @@ client/dist/
 
 # Local secrets (service-account keys) — never commit
 .secrets/
+client/dist-ssr/

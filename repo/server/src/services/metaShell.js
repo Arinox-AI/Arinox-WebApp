@@ -8,10 +8,17 @@
  * for every deep link. This module reloads the compiled index.html and
  * rewrites the <head> per request, keeping ONE file for both consumers.
  *
+ * Which HTML, per request path:
+ *   - the page prerendered at build, client/dist/_ssr/<path>/index.html
+ *     (scripts/prerender.mjs), so crawlers get the real content; else
+ *   - the empty-root shell, client/dist/shell.html. Never dist/index.html:
+ *     that is now the prerendered HOME page.
+ *
  * Providers, in order:
- *   1. local dev / self-hosted prod: read client/dist/index.html directly.
+ *   1. local dev / self-hosted prod: read client/dist directly.
  *   2. Vercel serverless (the static build is not part of the fn bundle):
- *      fetch <origin>/index.html once and cache it for 60 s.
+ *      fetch the file from <origin> and cache it for 60 s. /_ssr/* and
+ *      /shell.html are plain static files there, never routed back here.
  *   3. neither available: a minimal HTML stub with correct metas + a
  *      redirect to the canonical URL (never silently serve home metas).
  */
@@ -29,44 +36,60 @@ const esc = (s) => String(s ?? '')
   .replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;');
 
-let originShellCache = null; // { html, fetchedAt }
+const DIST = path.join(__dirname, '..', '..', '..', 'client', 'dist');
 
-const localShell = () => {
-  // server/src/services -> ../../.. = repo/ -> repo/client/dist/index.html
+/* Only plain route paths map to a prerendered file (no dots, no '..'). */
+const prerenderPath = (pathname) => {
+  const p = String(pathname || '').replace(/\/+$/, '');
+  return /^(\/[a-z0-9-]+)+$/i.test(p) ? `/_ssr${p}/index.html` : null;
+};
+
+const readDist = (rel) => {
   try {
-    return fs.readFileSync(path.join(__dirname, '..', '..', '..', 'client', 'dist', 'index.html'), 'utf8');
+    return fs.readFileSync(path.join(DIST, ...rel.split('/').filter(Boolean)), 'utf8');
   } catch {
     return null;
   }
 };
 
-const originShell = async () => {
-  if (originShellCache && Date.now() - originShellCache.fetchedAt < SHELL_TTL_MS) {
-    return originShellCache.html;
-  }
+const localShell = (pathname) => {
+  // server/src/services -> ../../.. = repo/ -> repo/client/dist
+  const pre = prerenderPath(pathname);
+  return (pre && readDist(pre)) || readDist('/shell.html');
+};
+
+const originCache = new Map(); // file path -> { html, fetchedAt }
+
+const fetchOrigin = async (file) => {
+  const hit = originCache.get(file);
+  if (hit && Date.now() - hit.fetchedAt < SHELL_TTL_MS) return hit.html;
   const origin = process.env.SITE_URL || PROD_ORIGIN_FALLBACK;
   if (/localhost|127\.0\.0\.1/.test(origin)) return null; // never loop in dev
   try {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), SHELL_FETCH_TIMEOUT_MS);
-    const res = await fetch(`${origin.replace(/\/+$/, '')}/index.html`, { signal: ctrl.signal });
+    const res = await fetch(`${origin.replace(/\/+$/, '')}${file}`, { signal: ctrl.signal });
     clearTimeout(timer);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const html = await res.text();
-    originShellCache = { html, fetchedAt: Date.now() };
+    const html = res.ok ? await res.text() : null;
+    originCache.set(file, { html, fetchedAt: Date.now() });
     return html;
   } catch (err) {
-    console.warn('[metaShell] origin index.html unavailable:', err.message);
+    console.warn(`[metaShell] origin ${file} unavailable:`, err.message);
     return null;
   }
 };
 
+const originShell = async (pathname) => {
+  const pre = prerenderPath(pathname);
+  return (pre && (await fetchOrigin(pre))) || fetchOrigin('/shell.html');
+};
+
 /* In tests never go to the network — the local dist read covers this repo. */
-const getShell = async () => {
-  const local = localShell();
+const getShell = async (pathname) => {
+  const local = localShell(pathname);
   if (local) return local;
   if (process.env.VITEST) return null;
-  return originShell();
+  return originShell(pathname);
 };
 
 /* Rewrite the head of the real index.html for one request. */
@@ -78,7 +101,7 @@ const injectMeta = (html, meta) => {
     if (rx.test(out)) out = out.replace(rx, `<meta ${which}="${key}" content="${esc(value)}" />`);
   };
 
-  out = out.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(meta.title)}</title>`);
+  out = out.replace(/<title[^>]*>[\s\S]*?<\/title>/i, `<title>${esc(meta.title)}</title>`);
   put('property', 'og:title', meta.title);
   put('property', 'og:description', meta.description);
   put('property', 'og:url', meta.canonical);

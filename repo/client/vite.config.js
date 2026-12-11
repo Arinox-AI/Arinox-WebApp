@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react()],
   assetsInclude: ['**/*.JPG', '**/*.avif'],
   server: {
@@ -14,15 +14,18 @@ export default defineConfig({
       '/robots.txt':  { target: 'http://localhost:5000', changeOrigin: true },
     },
   },
+  // Prerender (SSR build): bundle CommonJS-only deps so Node can import them.
+  ssr: { noExternal: ['react-helmet-async'] },
   build: {
     chunkSizeWarningLimit: 700,
     rollupOptions: {
       output: {
-        manualChunks: {
+        // Browser build only: the SSR build (prerender) keeps deps external.
+        manualChunks: isSsrBuild ? undefined : {
           'vendor-react':  ['react', 'react-dom', 'react-router-dom'],
           'vendor-misc':   ['axios'],
         },
       },
     },
   },
-});
+}));
