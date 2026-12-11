@@ -24,8 +24,7 @@ import {
 } from '../src/components/pricing/wizardLogic';
 import { HelmetProvider } from 'react-helmet-async';
 import Pricing from '../src/pages/Pricing';
-import { plans, pricingFaq } from '../src/data/pricing';
-import { deployOptions } from '../src/data/site';
+import { plans, pricingFaq, deployTable } from '../src/data/pricing';
 import { ClientIntake } from '../src/components/site/ClientIntake';
 import axios from 'axios';
 
@@ -138,9 +137,10 @@ describe('home client intake live flow', () => {
     fireEvent.change(screen.getByLabelText(/work email/i), { target: { name: 'email', value: 'visitor@example.com' } });
     fireEvent.change(screen.getByLabelText(/^company/i), { target: { name: 'company', value: 'Example Co' } });
     fireEvent.change(screen.getByLabelText(/your role/i), { target: { name: 'role', value: 'COO' } });
-    fireEvent.click(screen.getByRole('button', { name: /send my profile/i }));
+    fireEvent.click(screen.getByRole('button', { name: /send my details/i }));
 
-    expect(await screen.findByText(/An architect will be in touch/i, {}, wait)).toBeTruthy();
+    // The lead is saved on Step 2; the flow then offers the optional call (Step 3).
+    expect(await screen.findByText(/30 minutes with an architect/i, {}, wait)).toBeTruthy();
     const call = axios.post.mock.calls.at(-1);
     expect(call[0]).toBe('/api/v1/inquiries');
     expect(call[1].intent).toBe('profile');
@@ -202,7 +202,8 @@ describe('contact validation + lead payload', () => {
 
   it('rejects invalid emails and empty required fields', () => {
     const errs = validateContact({ name: '', email: 'nope', company: '', role: '' }, errorsText);
-    expect(Object.keys(errs)).toEqual(['name', 'email', 'company', 'role']);
+    // Role is optional (user, 2026-11-25).
+    expect(Object.keys(errs)).toEqual(['name', 'email', 'company']);
 
     const clean = validateContact(
       { name: 'A', email: 'a@company.com', company: 'C', role: 'R' },
@@ -287,7 +288,7 @@ describe('pricing page', () => {
     expect(hero.getAttribute('href')).toBe('/get-started');
     const talk = screen.getAllByRole('link', { name: 'Or book a call' });
     expect(talk.length).toBeGreaterThan(0);
-    talk.forEach((a) => expect(a.getAttribute('href')).toBe('/contact'));
+    talk.forEach((a) => expect(a.getAttribute('href')).toBe('/get-started?start=book'));
   });
 
   it('renders the three plans with the locked names', () => {
@@ -305,14 +306,21 @@ describe('pricing page', () => {
     expect(document.querySelector('[aria-pressed]')).toBeNull();
   });
 
-  it('shows the three shared deployOptions under #deploy', () => {
+  it('compares the three deployment options in a hairline table under #deploy', () => {
     renderPricing();
     const deploy = document.getElementById('deploy');
     expect(deploy).toBeTruthy();
-    deployOptions.forEach((d) => {
-      expect(within(deploy).getByRole('heading', { level: 3, name: d.t })).toBeTruthy();
+    expect(deployTable.columns).toHaveLength(3);
+    const table = within(deploy).getByRole('table');
+    deployTable.columns.forEach((c) => {
+      expect(within(table).getByRole('columnheader', { name: new RegExp(c.t.replace(/[()]/g, '.')) })).toBeTruthy();
     });
-    expect(deployOptions).toHaveLength(3);
+    deployTable.rows.forEach((r) => {
+      expect(r.cells).toHaveLength(3);
+      expect(within(table).getByRole('rowheader', { name: r.label })).toBeTruthy();
+    });
+    // each option carries its deployment illustration (desktop header + mobile stack)
+    expect(deploy.querySelectorAll('img').length).toBeGreaterThanOrEqual(3);
   });
 
   it('FAQ JSON-LD carries seven questions', () => {

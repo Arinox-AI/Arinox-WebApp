@@ -59,7 +59,7 @@ const routes = [
   { path: '/blog', heading: /from inside/i },
   { path: '/blog/aks-workshop-global-sovereign-ai', heading: /aks workshop global/i },
   { path: '/careers', heading: /build systems that/i },
-  { path: '/contact', heading: /discovery session/i },
+  { path: '/contact', heading: /tell us about your business/i }, // redirects to /get-started
   { path: '/privacy', heading: /privacy policy/i },
   { path: '/terms', heading: /terms of service/i },
 ];
@@ -71,6 +71,14 @@ describe('every public route renders real content', () => {
       expect(await heading(route.heading)).toBeTruthy();
     }, 20000);
   }
+});
+
+describe('footer', () => {
+  it('shows the NVIDIA Inception member badge', async () => {
+    const { container } = renderAt('/');
+    await heading(/ai native/i);
+    expect(container.querySelector('img[alt="NVIDIA Inception Program"]')).toBeTruthy();
+  }, 20000);
 });
 
 describe('partners page', () => {
@@ -111,6 +119,20 @@ describe('header navigation', () => {
     expect(await heading(/assembled around/i)).toBeTruthy();
   }, 30000);
 
+  it('mobile menu lists the six Products items flat, plus All products', async () => {
+    renderAt('/');
+    fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+    const mobile = within(screen.getByRole('navigation', { name: 'Mobile' }));
+    expect(mobile.getByRole('link', { name: 'Products' })).toBeTruthy();
+    for (const label of ['Hardware', 'By industry', 'By function']) {
+      expect(mobile.queryByText(label)).toBeNull();
+    }
+    for (const name of ['CommandCore', 'Marketing OS', 'Fashion & Lifestyle OS', 'Manufacturing OS', 'Secure OS', 'Digital Twin++']) {
+      expect(mobile.getByRole('link', { name: new RegExp(name.replace(/[+&]/g, '\\$&')) })).toBeTruthy();
+    }
+    expect(mobile.getByRole('link', { name: 'All products' }).getAttribute('href')).toBe('/industries');
+  }, 30000);
+
   it('dropdown group opens on hover and its links route', async () => {
     renderAt('/');
     const products = mainNav().getByRole('link', { name: /^products$/i });
@@ -147,13 +169,13 @@ describe('footer', () => {
   }, 30000);
 });
 
-describe('contact page offices', () => {
+describe('get-started page offices', () => {
   it('lists India and international offices, with no dropped cities', async () => {
-    renderAt('/contact');
-    await heading(/discovery session/i);
+    renderAt('/get-started');
+    await heading(/tell us about your business/i);
 
-    expect(screen.getByText('India')).toBeTruthy();
-    expect(screen.getByText('International')).toBeTruthy();
+    // One quiet "Offices" line under the flow (2026-11-26); every city still listed.
+    expect(screen.getByText('Offices')).toBeTruthy();
 
     for (const city of ['Bengaluru', 'Hyderabad', 'New Delhi', 'New York', 'Bangkok', 'Dubai']) {
       expect(screen.getByText(city)).toBeTruthy();

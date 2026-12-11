@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
+import { m as motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 
 /* Tilt — gentle 3D tilt toward the cursor. Technique: Aceternity "Tilt"
    (MIT), kept on framer-motion only. Disabled under reduced motion. */

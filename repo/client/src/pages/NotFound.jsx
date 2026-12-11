@@ -10,7 +10,7 @@ const NotFound = () => (
     <SEO
       title="Page not found | Arinox AI"
       description="This page left the perimeter. Head back to arinox.ai."
-      canonical="https://www.arinox.ai/"
+      noindex
     />
 
     <section className="relative overflow-hidden border-b border-line px-7 pb-20 pt-20 md:pt-28">
@@ -23,12 +23,12 @@ const NotFound = () => (
           This page left the <span className="italic text-ember">perimeter.</span>
         </h1>
         <p className="mt-6 max-w-[560px] text-lg leading-relaxed text-ink-soft">
-          The page you&apos;re looking for isn&apos;t there — a moved link, a typo, or it never
+          The page you&apos;re looking for isn&apos;t there: a moved link, a typo, or it never
           existed. Everything else is right where it should be.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <Button to="/" variant="dark">Back to home</Button>
-          <Button to="/contact" variant="ghost">Talk to us</Button>
+          <Button to="/get-started?start=message" variant="ghost">Talk to us</Button>
         </div>
       </div>
     </section>

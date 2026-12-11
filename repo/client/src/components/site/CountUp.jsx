@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { animate, motion, useInView, useReducedMotion } from 'framer-motion'
+import { animate, m as motion, useInView, useReducedMotion } from 'framer-motion'
 
 /* The hairline that opens a case: draws left to right once on scroll
  * (static under reduced motion). Parent must be `relative`. */

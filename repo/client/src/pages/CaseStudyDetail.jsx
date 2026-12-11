@@ -40,12 +40,35 @@ const CaseStudyDetail = () => {
   const { sectorLabel, regHook, useCase: c } = entry;
   const { metrics = [], architecture = [], capabilities } = c;
 
+  /* Related cases: same sector first, then the next cases in the index (wrapping),
+     so the list is stable at build time. Titles and outcomes come from the data map. */
+  const at = caseIndex.indexOf(entry);
+  const rotated = [...caseIndex.slice(at + 1), ...caseIndex.slice(0, at)];
+  const related = [
+    ...rotated.filter((e) => e.sectorId === entry.sectorId),
+    ...rotated.filter((e) => e.sectorId !== entry.sectorId),
+  ].slice(0, 4);
+
   return (
     <>
       <SEO
         title={`${c.title} Case Study | Arinox AI`}
         description={(c.outcome || c.problem || CASE_STUDIES_DESC).slice(0, 158)}
         canonical={`https://www.arinox.ai/case-studies/${entry.slug}`}
+        breadcrumbs={[{ name: 'Case studies', url: 'https://www.arinox.ai/case-studies' }]}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          '@id': `https://www.arinox.ai/case-studies/${entry.slug}#article`,
+          mainEntityOfPage: `https://www.arinox.ai/case-studies/${entry.slug}`,
+          headline: `${c.title} Case Study`,
+          description: (c.outcome || c.problem || CASE_STUDIES_DESC).slice(0, 300),
+          about: sectorLabel,
+          articleSection: 'Case studies',
+          inLanguage: 'en',
+          author: { '@id': 'https://www.arinox.ai/#organization' },
+          publisher: { '@id': 'https://www.arinox.ai/#organization' },
+        }}
       />
 
       <section className="relative overflow-hidden border-b border-line px-7 pb-8 pt-16 md:pt-24">
@@ -172,13 +195,36 @@ const CaseStudyDetail = () => {
             </div>
           )}
 
+          {/* Related cases: hairline list, same pattern as the capability lists */}
+          {related.length > 0 && (
+            <div className="mt-10 border-t border-ink/80 pt-5">
+              <h2 className="eyebrow text-ink-faint">More case studies</h2>
+              <ul className="mt-3">
+                {related.map((r) => (
+                  <li key={r.slug} className="border-b border-line py-4">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-faint">{r.sectorLabel}</p>
+                    <Link
+                      to={`/case-studies/${r.slug}`}
+                      className="mt-1 block font-display text-[19px] leading-snug tracking-[-0.01em] transition-colors hover:text-ember-deep"
+                    >
+                      {r.useCase.title}
+                    </Link>
+                    {r.useCase.outcome && (
+                      <p className="mt-1.5 max-w-2xl text-[14px] leading-relaxed text-ink-soft">{r.useCase.outcome}</p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* Share */}
           <div className="mt-10">
             <ShareRow label="Share this case" title={c.title} url={`https://www.arinox.ai/case-studies/${entry.slug}`} />
           </div>
 
           <div className="mt-12 flex flex-wrap items-center gap-4 border-t border-ink/80 pt-6">
-            <Button to="/contact" variant="ember">Book a call</Button>
+            <Button to="/get-started?start=book" variant="ember">Book a call</Button>
             <Link to="/case-studies" className="-my-3 inline-flex items-center gap-2 py-3 font-mono text-[12px] uppercase tracking-[0.08em] text-ink-soft hover:text-ember-deep">
               <ArrowLeft size={14} strokeWidth={2.2} />
               All case studies

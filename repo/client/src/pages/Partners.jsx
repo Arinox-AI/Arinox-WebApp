@@ -6,6 +6,7 @@ import { Button } from '../components/site/Button';
 import { HalftoneBackground } from '../components/site/HalftoneBackground';
 import { CtaBand } from '../components/site/Shell';
 import { company } from '../data/site';
+import Illustration from '../components/site/Illustration';
 
 /* Partner logos - one flat set, no categories.
    Each item carries explicit w/h (equal ~4,200px² footprint, max 150×44)
@@ -24,10 +25,10 @@ const partners = [
   { name: 'Redington', logo: '/images/logos/redington.svg', w: 127, h: 33 },
   { name: 'Informage', logo: '/images/logos/informage.png', w: 133, h: 31 },
   { name: 'Dataquark', logo: '/images/logos/dataquark.png', w: 66, h: 44 },
-  { name: 'LS Digital', logo: '/images/logos/lsdigital.png', w: 52, h: 44 },
+  { name: 'LS Digital', logo: '/images/logos/lsdigital-sm.webp', w: 52, h: 44 },
   { name: 'Coforge', logo: '/images/logos/Coforge.webp', w: 138, h: 30 },
-  { name: 'Celkon', logo: '/images/logos/celkon.webp', w: 147, h: 28 },
-  { name: 'Nikom', logo: '/images/logos/nikom.png', w: 124, h: 34 },
+  { name: 'Celkon', logo: '/images/logos/celkon-sm.webp', w: 147, h: 28 },
+  { name: 'Nikom', logo: '/images/logos/nikom-sm.webp', w: 124, h: 34 },
   { name: 'Langoor', logo: '/images/logos/langoor.png', w: 150, h: 15 },
   { name: 'BloxBitz', logo: '/images/logos/bloxbitz.png', w: 116, h: 36 },
   { name: 'Ai-ERA', logo: '/images/logos/ai-era.png', w: 114, h: 37 },
@@ -84,7 +85,7 @@ const Partners = () => (
           parts, and orchestrated by us, so what you run is one governed system.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <Button to="/contact?intent=partnership" variant="dark">
+          <Button to="/get-started?intent=partnership" variant="dark">
             Partner with us <ArrowUpRight size={14} strokeWidth={2.2} />
           </Button>
           <a href={company.linkedin} target="_blank" rel="noopener noreferrer" className="-my-3 inline-flex items-center gap-2 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-faint transition-colors hover:text-ink">
@@ -92,19 +93,20 @@ const Partners = () => (
           </a>
         </div>
         </div>
-        <img
+        <Illustration
+          variant="hero"
+          eager
           src="/images/industries/partners-hero.svg"
           alt="A person fitting orange building blocks into place on a large board"
-          loading="eager"
-          className="mx-auto w-full max-w-[460px]"
         />
       </div>
     </section>
 
     <Section border={false}>
       {/* The partner wall: borderless, centred rows so a short last row reads
-          as intentional (19 logos never form a full grid). Logos stay in full
-          brand colour; hover/focus scales the logo and shows a mono name tag. */}
+          as intentional (19 logos never form a full grid). Logos sit in one ink
+          tone (user-approved 2026-11-27); hover/focus restores brand colour and
+          shows a mono name tag. */}
       <div className="flex flex-col gap-2 border-b border-ink/80 pb-4 md:flex-row md:items-center md:justify-between md:gap-4">
         <Label>The stack</Label>
         <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-faint">
@@ -122,8 +124,10 @@ const Partners = () => (
               src={p.logo}
               alt={p.name}
               loading="lazy"
+              width={p.w}
+              height={p.h}
               style={{ width: p.w, height: p.h }}
-              className="max-w-full shrink-0 object-contain transition duration-300 group-hover:scale-105"
+              className="max-w-full shrink-0 object-contain opacity-75 mix-blend-multiply contrast-125 grayscale transition duration-300 group-hover:scale-105 group-hover:opacity-100 group-hover:filter-none group-focus-visible:opacity-100 group-focus-visible:filter-none motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
             <span
               aria-hidden

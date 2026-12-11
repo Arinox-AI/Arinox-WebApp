@@ -7,12 +7,12 @@ Arinox AI is operated by Adisen Tech Private Limited (Registered in Bengaluru, K
 ## Products
 
 - [CommandCore](https://www.arinox.ai/commandcore): Our sovereign AI appliance: a self-contained micro-datacenter that brings compute, models, agentic intelligence and governance inside your perimeter.
-- [Marketing OS](https://www.arinox.ai/industries/marketing): An AI-native control plane for marketing: ads, funnel, footfall and CRM in one operating picture — you approve every move.
-- [Fashion & Lifestyle OS](https://www.arinox.ai/industries/fashion-lifestyle): One control plane across product development, sourcing, production, inventory and sales — for apparel, footwear, accessories, home goods, lifestyle products and workwear.
-- [Manufacturing OS](https://www.arinox.ai/industries/industrial): One control plane for factories, manufacturers, exporters and production-led businesses — production planning, materials, capacity, shop-floor visibility, quality and delivery commitments read together, so problems surface before they cost the shift.
+- [Marketing OS](https://www.arinox.ai/industries/marketing): An AI-native control plane for marketing: ads, funnel, footfall and CRM in one operating picture. You approve every move.
+- [Fashion & Lifestyle OS](https://www.arinox.ai/industries/fashion-lifestyle): One control plane across product development, sourcing, production, inventory and sales, for apparel, footwear, accessories, home goods, lifestyle products and workwear.
+- [Manufacturing OS](https://www.arinox.ai/industries/industrial): One control plane for factories, manufacturers, exporters and production-led businesses: production planning, materials, capacity, shop-floor visibility, quality and delivery commitments read together, so problems surface before they cost the shift.
 - [Construction OS](https://www.arinox.ai/industries/construction): Every project is six businesses in one — land, contracts, approvals, sales, site work and money. One AI-native chain links them, where every link carries proof, AI agents run the routine and people handle the exceptions.
 - [Secure OS](https://www.arinox.ai/industries/secure): One control plane for security operations: agents that attack and defend on your side of the wall, a perimeter that learns every attempt, files that refuse to move quietly.
-- [Digital Twin++](https://www.arinox.ai/industries/digital-twin): The sovereign, AI-native digital twin for government and defence sites: operations, security, assets, simulation, cyber and crisis response in one live picture — air-gapped, with a human approving every action.
+- [Digital Twin++](https://www.arinox.ai/industries/digital-twin): The sovereign, AI-native digital twin for government and defence sites: operations, security, assets, simulation, cyber and crisis response in one live picture. Air-gapped, with a human approving every action.
 
 ## Industries
 
@@ -80,7 +80,7 @@ Agents across the FMCG chain: demand forecasting and replenishment, live distrib
 - [Route-to-Market Intelligence](https://www.arinox.ai/case-studies/route-to-market-intelligence): Live distributor visibility, even offline, with secondary sales up double digits across most pilot regions.
 - [Shelf & Out-of-Stock Detection](https://www.arinox.ai/case-studies/shelf-and-out-of-stock-detection): Monthly audits became daily, outlet-level signals, out-of-stocks caught faster, planogram compliance up.
 - [Golden Record & Enterprise Data Unification](https://www.arinox.ai/case-studies/golden-record-and-enterprise-data-unification): Disconnected systems are consolidated into one governed data layer. A full-funnel intelligence layer combines transactional, behavioural and engagement data, and AI-driven segmentation is activated in real time, giving every team a single source of truth.
-- [Real-Time Context Orchestration](https://www.arinox.ai/case-studies/real-time-context-orchestration): Six core signals, identity, transactions, open issues, interaction history, behaviour and engagement, are resolved in real time and delivered to front-line dashboards the moment an interaction starts, cutting repeated questions and shortening handling time.
+- [Real-Time Context Orchestration](https://www.arinox.ai/case-studies/real-time-context-orchestration): Six core signals (identity, transactions, open issues, interaction history, behaviour and engagement) are resolved in real time and delivered to front-line dashboards the moment an interaction starts, cutting repeated questions and shortening handling time.
 
 ### [Retail](https://www.arinox.ai/industry/retail)
 

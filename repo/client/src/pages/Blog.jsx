@@ -3,21 +3,25 @@ import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { ArrowUpRight } from 'lucide-react';
 import SEO from '../components/ui/SEO';
+import { imageSize } from '../lib/imageSize';
 import { Label } from '../components/site/Layout';
 import { HalftoneBackground } from '../components/site/HalftoneBackground';
 import { CtaBand } from '../components/site/Shell';
 import { blogPosts } from '../data/blogPosts';
 
-const categories = ['All', 'Events', 'AI Strategy', 'Case Study', 'Technology', 'Industry Insights', 'Research'];
+const categories = ['All', 'Guide', 'Events', 'AI Strategy', 'Case Study', 'Technology', 'Industry Insights', 'Research'];
 
 const formatDate = (dateStr) => {
   const d = new Date(dateStr);
-  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  // UTC: the build (prerender) and every visitor's browser print the same date.
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 };
 
 const Blog = () => {
-  const [posts, setPosts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  // The local posts render at once (and in the prerendered HTML); posts that
+  // exist only in Supabase are merged in when the API answers.
+  const [posts, setPosts] = useState(blogPosts);
+  const [loading, setLoading] = useState(false);
   const [category, setCategory] = useState('All');
 
   useEffect(() => {
@@ -39,7 +43,7 @@ const Blog = () => {
     <>
       <SEO
         title="Blog & Research | Arinox AI"
-        description="Field notes from the AI transformation frontier. Strategy, case studies, technology insights, and research from the Arinox AI team."
+        description="Field notes on enterprise AI transformation. Strategy, case studies, technology and research from the Arinox AI team."
         canonical="https://www.arinox.ai/blog"
       />
 
@@ -89,13 +93,14 @@ const Blog = () => {
                 <Link
                   key={post._id}
                   to={`/blog/${post.slug}`}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-all duration-300 hover:-translate-y-1 hover:border-ink/20 hover:shadow-[0_30px_70px_-40px_rgba(11,11,13,0.5)]"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-paper-0 transition-all duration-300 hover:-translate-y-1 hover:border-ink/20 hover:shadow-[0_30px_70px_-40px_rgba(11,11,13,0.5)]"
                 >
                   <div className="aspect-[16/10] overflow-hidden border-b border-line bg-paper-2">
                     {(post.image ?? post.coverImage) && (
                       <img
                         src={post.image ?? post.coverImage}
                         alt={post.title}
+                        {...imageSize(post.image ?? post.coverImage)}
                         loading="lazy"
                         style={post.imagePosition ? { objectPosition: post.imagePosition } : undefined}
                         className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
@@ -107,9 +112,9 @@ const Blog = () => {
                       <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ember-deep">{post.category}</span>
                       <span className="font-mono text-[11px] text-ink-faint">{formatDate(post.publishedAt)}</span>
                     </div>
-                    <h3 className="mt-4 font-display text-[21px] leading-snug tracking-[-0.01em] transition-colors group-hover:text-ember-deep line-clamp-2">
+                    <h2 className="mt-4 font-display text-[21px] leading-snug tracking-[-0.01em] transition-colors group-hover:text-ember-deep line-clamp-2">
                       {post.title}
-                    </h3>
+                    </h2>
                     <p className="mt-3 flex-1 text-[14.5px] leading-relaxed text-ink-soft line-clamp-3">{post.excerpt}</p>
                     <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
                       <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-faint">{post.readTime} min read</span>

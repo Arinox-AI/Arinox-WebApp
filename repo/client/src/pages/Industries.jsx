@@ -7,28 +7,28 @@ import { HalftoneBackground } from '../components/site/HalftoneBackground';
 import { Pill } from '../components/site/Pill';
 import { CtaBand } from '../components/site/Shell';
 import { industriesMeta, products } from '../data/industries';
+import { nav } from '../data/site';
+import Illustration from '../components/site/Illustration';
 
-/* ─── All products (hub) ────────────────────────────────────
-   One tight row per product: numeral, serif name, one line, CTA,
+/* ─── All solutions (hub) ────────────────────────────────────
+   Rows in the same order as the header's Solutions menu (single source:
+   nav[0].group in data/site.js, matched to products by route `to`).
+   One tight row per product: serif name, one line, CTA,
    illustration. No data columns, no spine section — the suite pages
    carry the depth. Status pills are design-ready in the data map; they
    render only when a product has a `status` string (the user supplies
    launch statuses later). Placeholder products (no page yet) point at
    Contact. ──────────────────────────────────────────────────── */
 
-const LedgerRow = ({ p, index }) => (
+const LedgerRow = ({ p }) => (
   <Link
     to={p.to}
     aria-label={p.cta}
-    className="group grid items-center gap-x-8 gap-y-5 border-t border-line py-6 lg:grid-cols-[3.5rem_1fr_minmax(240px,320px)]"
+    className="group grid items-center gap-x-10 gap-y-5 border-t border-line py-6 first:border-t-0 lg:grid-cols-[1fr_minmax(240px,320px)]"
   >
-    <span className="font-mono text-[12px] tracking-[0.1em] text-ink-faint transition-colors group-hover:text-ember">
-      {String(index + 1).padStart(2, '0')}
-    </span>
-
     <div>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <h3 className="font-display text-[28px] leading-tight tracking-[-0.02em] md:text-[34px]">{p.name}</h3>
+        <h2 className="font-display text-[28px] leading-tight tracking-[-0.02em] md:text-[34px]">{p.name}</h2>
         {p.status ? <Pill tone="ember" dot>{p.status}</Pill> : null}
       </div>
       <p className="mt-2 max-w-[56ch] text-[15px] leading-relaxed text-ink-soft">{p.line}</p>
@@ -40,25 +40,34 @@ const LedgerRow = ({ p, index }) => (
 
     {/* the illustration, height-normalised so the rows optically match */}
     {p.visual ? (
-      <div className="flex h-[180px] items-center justify-center lg:h-[200px]">
-        <img
-          src={p.visual}
-          alt={p.visualAlt}
-          loading="lazy"
-          className="max-h-full w-auto transition-transform duration-500 group-hover:-translate-y-1"
-        />
-      </div>
+      <Illustration
+        variant="row"
+        src={p.visual}
+        alt={p.visualAlt}
+        imgClassName="transition-transform duration-500 group-hover:-translate-y-1"
+      />
     ) : (
       <div aria-hidden className="hidden lg:block" />
     )}
   </Link>
 );
 
+/* Menu order -> hub rows (one flat list, no groups). Products absent from
+   the menu are kept at the end so nothing disappears. */
+const buildRows = () => {
+  const byRoute = new Map(products.map((p) => [p.to, p]));
+  const menu = (nav[0].group || []).map((it) => byRoute.get(it.to)).filter(Boolean);
+  const used = new Set(menu.map((p) => p.to));
+  return [...menu, ...products.filter((p) => !used.has(p.to))];
+};
+
+const rows = buildRows();
+
 const Industries = () => (
   <>
     <SEO
-      title="All products | Industry operating systems | Arinox AI"
-      description="CommandCore, the sovereign AI appliance, plus Marketing OS, Fashion & Lifestyle OS, Manufacturing OS, Secure OS and Digital Twin++ — packaged AI operating systems built sector by sector: your data inside, every decision yours."
+      title="Industry Operating Systems on CommandCore | Arinox AI"
+      description="CommandCore plus five packaged AI operating systems: Marketing, Fashion & Lifestyle, Manufacturing, Secure and Digital Twin++. Your data stays inside."
       canonical="https://www.arinox.ai/industries"
     />
 
@@ -80,19 +89,21 @@ const Industries = () => (
     {/* The ledger — one tight row per product, closed by the spine line */}
     <Section border={false}>
       <div className="border-b border-line">
-        {products.map((p, i) => (
-          <LedgerRow key={p.id} p={p} index={i} />
-        ))}
+        <div className="border-t border-ink/80">
+          {rows.map((p) => (
+            <LedgerRow key={p.id} p={p} />
+          ))}
+        </div>
 
-        <div className="grid items-center gap-x-10 gap-y-3 border-t border-line py-4 lg:grid-cols-[3.5rem_1fr_minmax(240px,320px)]">
-          <span className="relative flex h-2 w-2 lg:justify-start" aria-hidden>
+        {/* No numeral column any more: dot and line start at the rows' left edge. */}
+        <div className="mt-10 flex items-center gap-3 border-t border-line py-4 md:mt-12">
+          <span className="relative flex h-2 w-2 shrink-0" aria-hidden>
             <span className="pulse-ring absolute inline-flex h-full w-full rounded-full bg-ember/60" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-ember" />
           </span>
           <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-faint">
             {industriesMeta.spine}
           </p>
-          <span aria-hidden />
         </div>
       </div>
     </Section>

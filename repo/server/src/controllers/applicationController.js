@@ -2,7 +2,7 @@ const path = require('path');
 const validator = require('validator');
 const multer = require('multer');
 const supabase = require('../config/supabase');
-const { sendMail, teamCc, customerCc, applicationNotification, applicationAutoReply } = require('../utils/mailer');
+const { sendMail, teamCc, teamTo, applicationNotification, applicationAutoReply } = require('../utils/mailer');
 const { resumeToPdf } = require('../utils/resumeToPdf');
 
 const RESUME_BUCKET = 'resumes';
@@ -105,8 +105,9 @@ const submitApplication = async (req, res, next) => {
     // not freeze the function before SMTP has a chance to complete.
     const emailResults = await Promise.allSettled([
       sendMail({
-        to: process.env.EMAIL_TO || 'assist@arinox.ai',
-        cc: teamCc(process.env.EMAIL_TO || 'assist@arinox.ai'),
+        // To assist@ + vandana@, CC solutions@ (user call, 2026-11-27).
+        to: teamTo(),
+        cc: teamCc(teamTo()),
         subject: `[Arinox Careers] New Application - ${role} from ${fullName}`,
         html: applicationNotification({
           fullName, email, phone, role, department,
@@ -117,8 +118,7 @@ const submitApplication = async (req, res, next) => {
         replyTo: email, // match the contact/lead flows: reply reaches the sender
       }),
       sendMail({
-        to: email,
-        cc: customerCc(email),
+        to: email, // applicant only - no CC (user call, 2026-11-27)
         subject: `Application received - ${role} at Arinox AI`,
         html: applicationAutoReply({ fullName, role }),
       }),

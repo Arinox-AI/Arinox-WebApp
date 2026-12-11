@@ -36,12 +36,40 @@ describe('SEO endpoints', () => {
     expect(res.text).toContain('/terms');
   });
 
+  it('GET /contact 308-redirects to /get-started and keeps the query', async () => {
+    const bare = await request(app).get('/contact');
+    expect(bare.status).toBe(308);
+    expect(bare.headers.location).toBe('/get-started?start=book');
+    const tab = await request(app).get('/contact?tab=message&utm_source=email');
+    expect(tab.headers.location).toBe('/get-started?utm_source=email&start=message');
+    const deck = await request(app).get('/contact?intent=deck&asset=secure-os');
+    expect(deck.headers.location).toBe('/get-started?intent=deck&asset=secure-os');
+  });
+
   it('GET /robots.txt points at the canonical sitemap', async () => {
     const res = await request(app).get('/robots.txt');
     expect(res.status).toBe(200);
     expect(res.text).toContain('User-agent: *');
+    expect(res.text).toContain('User-agent: GPTBot\nAllow: /\nDisallow: /api/');
+    expect(res.text).toContain('User-agent: ClaudeBot\nAllow: /\nDisallow: /api/');
     expect(res.text).toContain('Sitemap: https://www.arinox.ai/sitemap.xml');
     expect(res.text).toContain('/llms.txt');
+  });
+
+  it('serves a self-referencing canonical in the first HTML for every static page', async () => {
+    const paths = [
+      '/', '/commandcore', '/case-studies', '/industries',
+      '/industries/marketing', '/industries/fashion-lifestyle',
+      '/industries/industrial', '/industries/secure', '/industries/digital-twin',
+      '/partners', '/people', '/get-started', '/pricing', '/careers',
+      '/privacy', '/terms', '/cookies',
+    ];
+    for (const path of paths) {
+      const res = await request(app).get(path);
+      expect(res.status, path).toBe(200);
+      const canonical = `https://www.arinox.ai${path}`;
+      expect(res.text, path).toContain(`rel="canonical" href="${canonical}"`);
+    }
   });
 });
 
@@ -112,8 +140,106 @@ describe('blog SEO surfaces', () => {
   it('GET /sitemap.xml still lists static pages when Supabase is unconfigured', async () => {
     const res = await request(app).get('/sitemap.xml');
     expect(res.status).toBe(200);
-    expect(res.text).toContain('<loc>https://www.arinox.ai</loc>');
+    expect(res.text).toContain('<loc>https://www.arinox.ai/</loc>');
     expect(res.text).toContain('/blog</loc>');
+  });
+});
+
+describe('sitemap quality', () => {
+  it('uses content dates for lastmod, never the request date, and drops ignored tags', async () => {
+    const res = await request(app).get('/sitemap.xml');
+    const dates = [...res.text.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]);
+    expect(dates.length).toBeGreaterThan(18);
+    for (const d of dates) expect(d).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    // Every lastmod comes from data/sitemap.js, so no date may lie in the future.
+    const today = new Date().toISOString().slice(0, 10);
+    for (const d of dates) expect(d <= today, d).toBe(true);
+    expect(res.text).not.toContain('<changefreq>');
+    expect(res.text).not.toContain('<priority>');
+  });
+
+  it('lists every prerendered route and case study (matches the client route lists)', async () => {
+    const { STATIC_ROUTES, CASE_STUDY_ROUTES, BLOG_ROUTES } = await import('../../client/src/prerenderRoutes.js');
+    const { blogPosts } = await import('../../client/src/data/blogPosts.js');
+    const { STATIC_PAGES, CASE_STUDY_SLUGS, BLOG_POSTS } = require('../src/data/sitemap.js');
+    expect(STATIC_PAGES.map((p) => p.path)).toEqual(STATIC_ROUTES);
+    expect(CASE_STUDY_SLUGS.map((s) => `/case-studies/${s}`)).toEqual(CASE_STUDY_ROUTES);
+    expect(BLOG_POSTS.map((p) => `/blog/${p.slug}`)).toEqual(BLOG_ROUTES);
+    // A post's sitemap date is its publish date.
+    expect(BLOG_POSTS.map((p) => p.lastmod)).toEqual(blogPosts.map((p) => p.publishedAt));
+    // The RSS feed reads title/excerpt from the server list: keep it in step.
+    expect(BLOG_POSTS.map((p) => [p.title, p.excerpt])).toEqual(blogPosts.map((p) => [p.title, p.excerpt]));
+    const rss = await request(app).get('/rss.xml');
+    expect(rss.text.match(/<item>/g)?.length).toBe(BLOG_POSTS.length);
+    const res = await request(app).get('/sitemap.xml');
+    for (const route of [...STATIC_ROUTES, ...CASE_STUDY_ROUTES, ...BLOG_ROUTES]) {
+      const loc = route === '/' ? 'https://www.arinox.ai/' : `https://www.arinox.ai${route}`;
+      expect(res.text, route).toContain(`<loc>${loc}</loc>`);
+    }
+  });
+});
+
+describe('redirects and prerendered pages', () => {
+  it('legacy paths answer with a permanent 308 redirect', async () => {
+    const cases = {
+      '/solutions': '/commandcore',
+      '/about': '/',
+      '/survey': '/get-started',
+      '/pricing/discovery': '/get-started',
+      '/industries/apparel': '/industries/fashion-lifestyle',
+    };
+    for (const [from, to] of Object.entries(cases)) {
+      const res = await request(app).get(from);
+      expect(res.status, from).toBe(308);
+      expect(res.headers.location, from).toBe(to);
+    }
+  });
+
+  it('unknown case-study slugs are a real 404, never an indexable shell', async () => {
+    const res = await request(app).get('/case-studies/not-a-real-case');
+    expect(res.status).toBe(404);
+    expect(res.text).not.toContain('rel="canonical" href="https://www.arinox.ai/case-studies/not-a-real-case"');
+  });
+
+  it('a trailing slash 308s to the one canonical URL and keeps the query', async () => {
+    const res = await request(app).get('/pricing/?utm_source=x');
+    expect(res.status).toBe(308);
+    expect(res.headers.location).toBe('/pricing?utm_source=x');
+    const api = await request(app).get('/api/v1/does-not-exist/');
+    expect(api.status).toBe(404); // API paths are never redirected
+  });
+
+  it('serves a build-time prerendered page when one exists, and never outside the build dir', async () => {
+    const fs = require('node:fs');
+    const os = require('node:os');
+    const path = require('node:path');
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'prerender-'));
+    fs.mkdirSync(path.join(dir, 'pricing'));
+    fs.writeFileSync(path.join(dir, 'pricing', 'index.html'), '<html><body><h1>Prerendered pricing</h1></body></html>');
+    process.env.PRERENDER_DIR = dir;
+    try {
+      const hit = await request(app).get('/pricing');
+      expect(hit.status).toBe(200);
+      expect(hit.text).toContain('Prerendered pricing');
+      // No prerendered file: the canonical meta shell still answers.
+      const miss = await request(app).get('/careers');
+      expect(miss.text).toContain('rel="canonical" href="https://www.arinox.ai/careers"');
+      // Traversal-shaped paths never map to files.
+      const odd = await request(app).get('/..%2f..%2fetc');
+      expect(odd.text).not.toContain('Prerendered pricing');
+    } finally {
+      delete process.env.PRERENDER_DIR;
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('meta-shell tags stay Helmet-managed so the client never duplicates them', async () => {
+    const { injectMeta } = require('../src/services/metaShell.js');
+    const shell = '<head><title>x</title><meta data-rh="true" name="description" content="old" /><link data-rh="true" rel="canonical" href="/" /></head>';
+    const out = injectMeta(shell, { title: 'T', description: 'New $& desc', canonical: 'https://www.arinox.ai/blog', image: '', type: 'website' });
+    expect(out).toContain('<meta data-rh="true" name="description" content="New $&amp; desc" />');
+    expect(out).toContain('<link data-rh="true" rel="canonical" href="https://www.arinox.ai/blog" />');
+    expect(out.match(/name="description"/g)).toHaveLength(1);
   });
 });
 
@@ -177,5 +303,14 @@ describe('CORS', () => {
     const res = await request(app).get('/health').set('Origin', 'https://evil.example');
     expect(res.status).toBe(403);
     expect(res.body.message).toBe('Cross-origin request blocked.');
+  });
+});
+
+describe('consent audit endpoint', () => {
+  it('POST /api/v1/consent accepts a valid record (204) and rejects junk (400)', async () => {
+    const ok = await request(app).post('/api/v1/consent').send({ version: '2026-11-27', timestamp: new Date().toISOString(), source: 'banner', preferences: { functional: false, analytics: true } });
+    expect(ok.status).toBe(204);
+    const bad = await request(app).post('/api/v1/consent').send({ version: '', source: 'evil', preferences: {} });
+    expect(bad.status).toBe(400);
   });
 });

@@ -1,13 +1,15 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Fragment } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import axios from 'axios';
 import { ArrowLeft } from 'lucide-react';
 import SEO from '../components/ui/SEO';
+import { imageSize } from '../lib/imageSize';
 import ShareRow from '../components/site/ShareRow';
 import { blogPosts } from '../data/blogPosts';
 
-const formatDate = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+// UTC: the build (prerender) and every visitor's browser print the same date.
+const formatDate = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 const BlogPost = () => {
   const { slug } = useParams();
@@ -73,11 +75,12 @@ const BlogPost = () => {
   return (
     <>
       <SEO
-        title={`${post.title} | Arinox AI`}
-        description={post.excerpt}
+        title={`${post.seoTitle || post.title} | Arinox AI`}
+        description={post.seoDescription || post.excerpt}
         canonical={`https://www.arinox.ai/blog/${post.slug}`}
+        breadcrumbs={[{ name: 'Blog', url: 'https://www.arinox.ai/blog' }]}
         type="article"
-        image={typeof post.image === 'string' && post.image.startsWith('http') ? post.image : 'https://www.arinox.ai/og-image.jpg'}
+        image={typeof post.image === 'string' && post.image.startsWith('http') ? post.image : 'https://www.arinox.ai/og-image.png'}
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'Article',
@@ -85,11 +88,10 @@ const BlogPost = () => {
           description: post.excerpt,
           datePublished: post.publishedAt,
           author: { '@type': post.author?.name === 'Arinox AI Team' ? 'Organization' : 'Person', name: post.author?.name || 'Arinox AI Team' },
-          publisher: {
-            '@type': 'Organization',
-            name: 'Arinox AI',
-            logo: { '@type': 'ImageObject', url: 'https://www.arinox.ai/logo.png' },
-          },
+          '@id': `https://www.arinox.ai/blog/${post.slug}#article`,
+          publisher: { '@id': 'https://www.arinox.ai/#organization' },
+          isPartOf: { '@id': 'https://www.arinox.ai/#website' },
+          inLanguage: 'en',
           mainEntityOfPage: { '@type': 'WebPage', '@id': `https://www.arinox.ai/blog/${post.slug}` },
         }}
       />
@@ -128,6 +130,7 @@ const BlogPost = () => {
           <img
             src={post.image}
             alt={post.title}
+            {...imageSize(post.image)}
             className="h-full w-full object-cover"
             style={post.imagePosition ? { objectPosition: post.imagePosition } : undefined}
           />
@@ -154,7 +157,25 @@ const BlogPost = () => {
                 <p className="text-[14.5px] leading-relaxed text-ink-soft">{para.replace(/^Do your own research:\s*/i, '')}</p>
               </div>
             ) : (
-              <p key={i} className="text-[16.5px] leading-[1.75] text-ink-soft">{para}</p>
+              <Fragment key={i}>
+                <p className="text-[16.5px] leading-[1.75] text-ink-soft">{para}</p>
+                {post.inlineImage && post.inlineImage.after === i && (
+                  <figure className="my-8">
+                    <img
+                      src={post.inlineImage.src}
+                      alt={post.inlineImage.alt}
+                      {...imageSize(post.inlineImage.src)}
+                      loading="lazy"
+                      className="w-full border border-line"
+                    />
+                    {post.inlineImage.caption && (
+                      <figcaption className="mt-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint">
+                        {post.inlineImage.caption}
+                      </figcaption>
+                    )}
+                  </figure>
+                )}
+              </Fragment>
             )
           ))}
         </motion.div>
