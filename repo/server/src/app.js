@@ -116,7 +116,7 @@ app.get('/sitemap.xml', async (req, res) => {
   const url = (p, lastmod) => `  <url><loc>${base}${p}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`;
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${STATIC_PAGES.map((p) => url(p.path, p.lastmod)).join('\n')}
+${STATIC_PAGES.filter((p) => !p.noindex).map((p) => url(p.path, p.lastmod)).join('\n')}
 ${CASE_STUDY_SLUGS.map((slug) => url(`/case-studies/${slug}`, CASE_STUDIES_LASTMOD)).join('\n')}
 ${BLOG_POSTS.map((p) => url(`/blog/${p.slug}`, p.lastmod)).join('\n')}
 ${blogSlugs.filter((slug) => !BLOG_POSTS.some((p) => p.slug === slug)).map((slug) => url(`/blog/${slug}`)).join('\n')}

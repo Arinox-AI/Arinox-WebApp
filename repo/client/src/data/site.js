@@ -34,6 +34,7 @@ export const nav = [
     ],
   },
   { label: 'Blog', to: '/blog' },
+  { label: 'Contact', to: '/contact' },
 ];
 
 export const company = {

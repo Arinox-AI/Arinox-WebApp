@@ -15,6 +15,7 @@ const Terms = () => (
       title="Terms of Service | Arinox AI"
       description="Terms and conditions governing use of Arinox AI's website and enterprise AI services."
       canonical="https://www.arinox.ai/terms"
+      noindex
     />
 
     <section className="relative overflow-hidden border-b border-line px-7 pb-20 pt-20 md:pt-28">

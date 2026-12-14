@@ -32,8 +32,9 @@ describe('SEO endpoints', () => {
     expect(res.text).toContain('/industries/digital-twin');
     expect(res.text).toContain('/industry/defence');
     expect(res.text).toContain('/industry/retail');
-    expect(res.text).toContain('/privacy');
-    expect(res.text).toContain('/terms');
+    expect(res.text).not.toContain('/privacy');
+    expect(res.text).not.toContain('/terms');
+    expect(res.text).not.toContain('/cookies');
   });
 
   it('GET /contact is a page, not a redirect', async () => {
@@ -58,7 +59,6 @@ describe('SEO endpoints', () => {
       '/industries/marketing', '/industries/fashion-lifestyle',
       '/industries/industrial', '/industries/secure', '/industries/digital-twin',
       '/partners', '/people', '/get-started', '/pricing', '/careers',
-      '/privacy', '/terms', '/cookies',
     ];
     for (const path of paths) {
       const res = await request(app).get(path);
@@ -168,7 +168,8 @@ describe('sitemap quality', () => {
     const rss = await request(app).get('/rss.xml');
     expect(rss.text.match(/<item>/g)?.length).toBe(BLOG_POSTS.length);
     const res = await request(app).get('/sitemap.xml');
-    for (const route of [...STATIC_ROUTES, ...CASE_STUDY_ROUTES, ...BLOG_ROUTES]) {
+    const hidden = STATIC_PAGES.filter((p) => p.noindex).map((p) => p.path);
+    for (const route of [...STATIC_ROUTES.filter((r) => !hidden.includes(r)), ...CASE_STUDY_ROUTES, ...BLOG_ROUTES]) {
       const loc = route === '/' ? 'https://www.arinox.ai/' : `https://www.arinox.ai${route}`;
       expect(res.text, route).toContain(`<loc>${loc}</loc>`);
     }

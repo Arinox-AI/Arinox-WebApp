@@ -30,8 +30,8 @@ const header = () => within(screen.getByRole('banner'));
 afterEach(cleanup);
 
 describe('nav data', () => {
-  it('has exactly five items, without Home, Contact or the roadmap button', () => {
-    expect(nav.map((i) => i.label)).toEqual(['Products', 'Pricing', 'Industries', 'Company', 'Blog']);
+  it('has exactly six items, ending in Contact, without Home or the roadmap button', () => {
+    expect(nav.map((i) => i.label)).toEqual(['Products', 'Pricing', 'Industries', 'Company', 'Blog', 'Contact']);
     const industries = nav.find((i) => i.label === 'Industries');
     expect(industries.to).toBe('/case-studies');
     expect(industries.mega).toBe(true);
@@ -61,7 +61,7 @@ describe('header buttons', () => {
       expect(get.every((a) => a.getAttribute('href') === '/get-started')).toBe(true);
       expect(get.every((a) => !a.closest('[aria-hidden="true"]'))).toBe(true);
       expect(header().queryByRole('link', { name: 'Book a call' })).toBeNull();
-      expect(header().queryAllByRole('link').some((a) => a.getAttribute('href') === '/contact')).toBe(false);
+      expect(header().getAllByRole('link', { name: 'Contact' }).every((a) => a.getAttribute('href') === '/contact')).toBe(true);
     }, 20000);
   }
 });

@@ -69,7 +69,7 @@ const asNodes = (jsonLd) => (Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] 
  * @graph (Organization everywhere, WebSite on Home, BreadcrumbList on every
  * other indexable page, plus whatever the page passes in `jsonLd`).
  *  - breadcrumbs: optional middle crumbs, e.g. [{ name: 'Products', url }]
- *  - noindex: the 404 page (no canonical, robots noindex)
+ *  - noindex: the 404 and legal pages (no canonical, robots noindex)
  */
 const SEO = ({
   title = 'Arinox AI | Private AI, Implemented End-to-End',

@@ -274,7 +274,7 @@ const caseStudiesIndex = async (req, res, next) => {
     const base = seoOrigin();
     const description = 'Deployed inside the perimeter. Private AI case studies across BFSI, Healthcare, Manufacturing, Defence, Government, FMCG, and Retail, verified where published.';
     sendShell({
-      title: 'Industries & Case Studies | Private AI in Production | Arinox AI',
+      title: 'Case Studies | Arinox AI',
       description,
       canonical: `${base}/case-studies`,
       image: `${base}/og-image.jpg`,

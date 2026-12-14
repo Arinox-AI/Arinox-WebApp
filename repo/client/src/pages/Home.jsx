@@ -2,7 +2,7 @@ import { Img } from '../components/ui/Img'
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../components/ui/SEO'
-import { Button } from '../components/site/Button'
+import { Button, ArrowLink } from '../components/site/Button'
 import { Section } from '../components/site/Section'
 import { Label } from '../components/site/Layout'
 import { CtaBand } from '../components/site/Shell'
@@ -201,6 +201,10 @@ const Home = () => {
         </p>
         <div className="mt-10">
           <LayerStack />
+        </div>
+        <div className="mt-8 flex flex-wrap items-center gap-x-8">
+          <ArrowLink to="/commandcore">Explore CommandCore</ArrowLink>
+          <ArrowLink to="/industries">See all products</ArrowLink>
         </div>
       </Section>
 

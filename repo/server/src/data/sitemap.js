@@ -9,12 +9,15 @@
  * The path list must match client/src/prerenderRoutes.js (STATIC_ROUTES), and
  * CASE_STUDY_SLUGS must match client/src/data/caseStudies.js (caseIndex);
  * server/tests/api.test.js fails if they drift.
+ *
+ * `noindex: true` pages are still prerendered but left out of /sitemap.xml
+ * (their page component passes `noindex` to <SEO>).
  */
 const STATIC_PAGES = [
-  { path: '/', lastmod: '2026-12-04' },
-  { path: '/commandcore', lastmod: '2026-12-04' },
-  { path: '/case-studies', lastmod: '2026-11-27' },
-  { path: '/industries', lastmod: '2026-11-27' },
+  { path: '/', lastmod: '2026-12-14' },
+  { path: '/commandcore', lastmod: '2026-12-14' },
+  { path: '/case-studies', lastmod: '2026-12-14' },
+  { path: '/industries', lastmod: '2026-12-14' },
   { path: '/industries/marketing', lastmod: '2026-12-03' },
   { path: '/industries/fashion-lifestyle', lastmod: '2026-11-27' },
   { path: '/industries/industrial', lastmod: '2026-11-27' },
@@ -31,13 +34,13 @@ const STATIC_PAGES = [
   { path: '/partners', lastmod: '2026-11-27' },
   { path: '/people', lastmod: '2026-11-27' },
   { path: '/get-started', lastmod: '2026-11-26' },
-  { path: '/contact', lastmod: '2026-12-11' },
+  { path: '/contact', lastmod: '2026-12-14' },
   { path: '/pricing', lastmod: '2026-11-27' },
   { path: '/blog', lastmod: '2026-11-27' },
   { path: '/careers', lastmod: '2026-11-27' },
-  { path: '/privacy', lastmod: '2026-11-27' },
-  { path: '/terms', lastmod: '2026-11-27' },
-  { path: '/cookies', lastmod: '2026-11-27' },
+  { path: '/privacy', lastmod: '2026-11-27', noindex: true },
+  { path: '/terms', lastmod: '2026-11-27', noindex: true },
+  { path: '/cookies', lastmod: '2026-11-27', noindex: true },
 ];
 
 /* Case-study detail pages (/case-studies/:slug), prerendered at build time. */

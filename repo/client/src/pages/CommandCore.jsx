@@ -32,7 +32,7 @@ const tierImages = {
 const CommandCore = () => (
   <>
     <SEO
-      title="CommandCore™ | Sovereign AI Platform | Arinox AI"
+      title="CommandCore™ | Arinox AI"
       description="CommandCore is Arinox's sovereign AI micro-datacenter: compute, models, the KOGO agentic layer, and governance inside your perimeter. 100% AI, 0% internet, fully air-gapped."
       canonical="https://www.arinox.ai/commandcore"
       jsonLd={[faqJsonLd, {

@@ -23,7 +23,7 @@ const ChangeButton = () => (
 
 const Cookies = () => (
   <>
-    <SEO title={copy.seoTitle} description={copy.seoDescription} canonical="https://www.arinox.ai/cookies" />
+    <SEO title={copy.seoTitle} description={copy.seoDescription} canonical="https://www.arinox.ai/cookies" noindex />
     <section className="relative overflow-hidden border-b border-line px-7 pb-20 pt-20 md:pt-28">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-56 opacity-70" aria-hidden>
         <HalftoneBackground dotSize={4} spacing={20} dotColor="#ff6301" opacity={0.35} gradient={{ type: 'linear', angle: 90 }} />

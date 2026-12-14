@@ -5,10 +5,10 @@
    never to look fresh. This table mirrors server/src/data/sitemap.js (the
    sitemap's <lastmod>); client/tests/pageDates.test.js fails if they drift. */
 export const PAGE_LASTMOD = {
-  '/': '2026-12-04',
-  '/commandcore': '2026-12-04',
-  '/case-studies': '2026-11-27',
-  '/industries': '2026-11-27',
+  '/': '2026-12-14',
+  '/commandcore': '2026-12-14',
+  '/case-studies': '2026-12-14',
+  '/industries': '2026-12-14',
   '/industries/marketing': '2026-12-03',
   '/industries/fashion-lifestyle': '2026-11-27',
   '/industries/industrial': '2026-11-27',
@@ -25,7 +25,7 @@ export const PAGE_LASTMOD = {
   '/partners': '2026-11-27',
   '/people': '2026-11-27',
   '/get-started': '2026-11-26',
-  '/contact': '2026-12-11',
+  '/contact': '2026-12-14',
   '/pricing': '2026-11-27',
   '/blog': '2026-11-27',
   '/careers': '2026-11-27',

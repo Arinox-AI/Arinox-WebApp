@@ -25,7 +25,7 @@ const hasPage = new Set(industryList.map((s) => s.id));
 const CaseStudies = () => (
   <>
     <SEO
-      title="Industries & Case Studies | Private AI in Production | Arinox AI"
+      title="Case Studies | Arinox AI"
       description="Deployed inside the perimeter. Private AI case studies across BFSI, Healthcare, Manufacturing, Defence, Government, FMCG, and Retail, verified where published."
       canonical="https://www.arinox.ai/case-studies"
       jsonLd={{

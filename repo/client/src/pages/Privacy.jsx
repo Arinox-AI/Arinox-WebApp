@@ -16,6 +16,7 @@ const Privacy = () => (
       title="Privacy Policy | Arinox AI"
       description="How Arinox AI collects, uses, and protects your personal information."
       canonical="https://www.arinox.ai/privacy"
+      noindex
     />
 
     <section className="relative overflow-hidden border-b border-line px-7 pb-20 pt-20 md:pt-28">

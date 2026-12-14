@@ -69,7 +69,7 @@ const rows = buildRows();
 const Industries = () => (
   <>
     <SEO
-      title="Industry Operating Systems on CommandCore | Arinox AI"
+      title="Industry Operating Systems | Arinox AI"
       description="CommandCore plus five packaged AI operating systems: Marketing, Fashion & Lifestyle, Manufacturing, Secure and Digital Twin++. Your data stays inside."
       canonical="https://www.arinox.ai/industries"
     />
