@@ -167,7 +167,7 @@ const IndustryDetail = () => {
     );
   }
 
-  const { label, regHook, summary, useCases, highlights } = industry;
+  const { label, regHook, summary, meta, useCases, highlights } = industry;
   const position = industryList.findIndex((s) => s.id === industry.id);
   const others = industryList.filter((s) => s.id !== industry.id);
   const constraints = regHook.split(' · ').map((s) => s.charAt(0).toUpperCase() + s.slice(1));
@@ -177,7 +177,7 @@ const IndustryDetail = () => {
     <>
       <SEO
         title={`${label} | Private AI for ${label} | Arinox AI`}
-        description={`${summary.split('. ')[0]}. Deployments, outcomes and architecture for ${label}.`}
+        description={meta}
         canonical={url}
         jsonLd={{
           '@context': 'https://schema.org',

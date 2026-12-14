@@ -44,6 +44,13 @@ const website = {
   inLanguage: 'en',
 };
 
+/* Meta descriptions stay within 155 characters: whole words, then an ellipsis. */
+export const clipDescription = (text = '', max = 155) => {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:.]+$/, '')}…`;
+};
+
 /* Short page name for breadcrumbs: the part of the title before " | ". */
 const pageName = (title) => title.split(' | ')[0].replace(/[®™]/g, '').trim();
 
@@ -83,6 +90,7 @@ const SEO = ({
   noindex = false,
 }) => {
   const fullTitle = title.includes('Arinox') ? title : `${title} | Arinox AI`;
+  const metaDescription = clipDescription(description);
   const isHome = canonical.replace(/\/+$/, '') === SITE;
 
   const graph = [organization];
@@ -107,15 +115,15 @@ const SEO = ({
   return (
     <Helmet>
       <title>{fullTitle}</title>
-      <meta name="description" content={description} />
+      <meta name="description" content={metaDescription} />
       <meta name="keywords" content={keywords} />
-      <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+      <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
       <meta name="author" content="Arinox AI" />
       {!noindex && <link rel="canonical" href={canonical} />}
 
       {/* Open Graph */}
       <meta property="og:title" content={fullTitle} />
-      <meta property="og:description" content={description} />
+      <meta property="og:description" content={metaDescription} />
       <meta property="og:type" content={type} />
       {!noindex && <meta property="og:url" content={canonical} />}
       <meta property="og:image" content={image} />
@@ -129,7 +137,7 @@ const SEO = ({
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:site" content="@ArinoxAI" />
       <meta name="twitter:title" content={fullTitle} />
-      <meta name="twitter:description" content={description} />
+      <meta name="twitter:description" content={metaDescription} />
       <meta name="twitter:image" content={image} />
 
       {/* Structured Data */}

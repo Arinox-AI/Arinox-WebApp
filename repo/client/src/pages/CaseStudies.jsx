@@ -26,7 +26,7 @@ const CaseStudies = () => (
   <>
     <SEO
       title="Case Studies | Arinox AI"
-      description="Deployed inside the perimeter. Private AI case studies across BFSI, Healthcare, Manufacturing, Defence, Government, FMCG, and Retail, verified where published."
+      description="Deployed inside the perimeter. Private AI case studies across BFSI, healthcare, manufacturing, defence, government, FMCG and retail, verified where published."
       canonical="https://www.arinox.ai/case-studies"
       jsonLd={{
         '@context': 'https://schema.org',

@@ -22,7 +22,7 @@ const ConstructionSuite = () => (
   <>
     <SEO
       title="Construction OS | One chain from land to the bank entry | Arinox AI"
-      description="Every project is six businesses in one: land, contracts, approvals, sales, site work and money. Construction OS, powered by KOGO, links them in one chain from land to the bank entry. AI agents run the routine; people handle the exceptions. Request the deck by email."
+      description="Construction OS links land, contracts, approvals, sales, site work and money in one chain. AI agents run the routine; people handle exceptions."
       canonical="https://www.arinox.ai/industries/construction"
     />
 

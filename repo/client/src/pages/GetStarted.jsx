@@ -16,7 +16,7 @@ const GetStarted = () => {
     <>
       <SEO
         title="Get Started: Tell Us About Your Business | Arinox AI"
-        description="Get your AI roadmap: ten quick questions about your business and an optional 30-minute call, so our architects arrive knowing your teams, systems and goals."
+        description="Get your AI roadmap: ten quick questions about your business and an optional 30-minute call, so our architects know your teams and goals."
         canonical="https://www.arinox.ai/get-started"
         noindex={key !== ''}
       />

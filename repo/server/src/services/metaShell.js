@@ -106,15 +106,18 @@ const injectMeta = (html, meta) => {
   };
 
   out = out.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(meta.title)}</title>`);
+  // Same 155-character limit as the client's <SEO>.
+  const full = meta.description || '';
+  const description = full.length <= 155 ? full : `${full.slice(0, full.lastIndexOf(' ', 154))}…`;
   put('property', 'og:title', meta.title);
-  put('property', 'og:description', meta.description);
+  put('property', 'og:description', description);
   put('property', 'og:url', meta.canonical);
   put('property', 'og:image', meta.image);
   put('property', 'og:type', meta.type);
   put('name', 'twitter:title', meta.title);
-  put('name', 'twitter:description', meta.description);
+  put('name', 'twitter:description', description);
   put('name', 'twitter:image', meta.image);
-  put('name', 'description', meta.description);
+  put('name', 'description', description);
 
   const canonical = `<link data-rh="true" rel="canonical" href="${esc(meta.canonical)}" />`;
   if (/<link[^>]+rel=["']canonical["'][^>]*>/i.test(out)) {

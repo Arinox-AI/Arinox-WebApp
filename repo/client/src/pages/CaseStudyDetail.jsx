@@ -53,7 +53,7 @@ const CaseStudyDetail = () => {
     <>
       <SEO
         title={`${c.title} Case Study | Arinox AI`}
-        description={(c.outcome || c.problem || CASE_STUDIES_DESC).slice(0, 158)}
+        description={c.outcome || c.problem || CASE_STUDIES_DESC}
         canonical={`https://www.arinox.ai/case-studies/${entry.slug}`}
         breadcrumbs={[{ name: 'Case studies', url: 'https://www.arinox.ai/case-studies' }]}
         jsonLd={{
