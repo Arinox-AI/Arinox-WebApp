@@ -65,7 +65,7 @@ const tracks = [
 const Partners = () => (
   <>
     <SEO
-      title="Partners | Sovereign AI, Delivered Together | Arinox AI"
+      title="Partners | Arinox AI"
       description="Arinox assembles a focused stack, infrastructure, hardware, silicon and data, into one governed system that runs inside your perimeter."
       canonical="https://www.arinox.ai/partners"
     />

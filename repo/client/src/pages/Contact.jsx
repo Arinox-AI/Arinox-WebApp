@@ -40,7 +40,7 @@ const Contact = () => {
   return (
     <>
       <SEO
-        title="Contact | Arinox AI"
+        title="Contact Us | Arinox AI"
         description="Talk to Arinox about private AI: a focused call to map where CommandCore and KOGO fit your operations, strategy and compliance needs."
         canonical="https://www.arinox.ai/contact"
       />

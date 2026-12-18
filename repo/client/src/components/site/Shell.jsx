@@ -116,7 +116,7 @@ export function Footer() {
             <FooterLink to="/pricing">Pricing overview</FooterLink>
           </FooterCol>
           <FooterCol title="Get in touch">
-            <FooterLink to="/contact">Book a call</FooterLink>
+            <FooterLink to="/contact">Contact us</FooterLink>
             <FooterLink to="/get-started">Get your AI roadmap</FooterLink>
           </FooterCol>
           <FooterCol title="Follow us">
