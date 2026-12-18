@@ -51,7 +51,7 @@ export default function Pricing() {
   return (
     <>
       <SEO
-        title="Pricing: Outcome-Based, Not Per Seat | Arinox AI"
+        title="Pricing | Arinox AI"
         description="Outcome-based pricing in three plans: Platform, Enterprise and Custom build. No seat fees; your price is shared after a short intake and a call."
         canonical="https://www.arinox.ai/pricing"
         jsonLd={faqJsonLd}

@@ -21,7 +21,7 @@ import { constructionSuite } from '../data/constructionSuite';
 const ConstructionSuite = () => (
   <>
     <SEO
-      title="Construction OS | One chain from land to the bank entry | Arinox AI"
+      title="Construction OS | Arinox AI"
       description="Construction OS links land, contracts, approvals, sales, site work and money in one chain. AI agents run the routine; people handle exceptions."
       canonical="https://www.arinox.ai/industries/construction"
     />

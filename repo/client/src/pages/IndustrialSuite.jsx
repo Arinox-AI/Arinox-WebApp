@@ -23,7 +23,7 @@ const PAGE_DESCRIPTION = "Manufacturing OS: one AI-native control plane for stee
 const IndustrialSuite = () => (
   <>
     <SEO
-      title="Manufacturing OS: AI for Manufacturing Ops | Arinox AI"
+      title="Manufacturing OS | Arinox AI"
       description={PAGE_DESCRIPTION}
       canonical="https://www.arinox.ai/industries/industrial"
       breadcrumbs={[{ name: 'Products', url: 'https://www.arinox.ai/industries' }]}

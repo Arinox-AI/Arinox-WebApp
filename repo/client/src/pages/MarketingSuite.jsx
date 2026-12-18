@@ -70,7 +70,7 @@ const MultiplyMotif = () => {
 const MarketingSuite = () => (
   <>
     <SEO
-      title="Marketing OS | The AI way to market | Arinox AI"
+      title="Marketing OS | Arinox AI"
       description={PAGE_DESCRIPTION}
       canonical="https://www.arinox.ai/industries/marketing"
       breadcrumbs={[{ name: 'Products', url: 'https://www.arinox.ai/industries' }]}

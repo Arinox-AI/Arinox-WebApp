@@ -73,7 +73,7 @@ const plate = (i, n) => {
 const People = () => (
   <>
     <SEO
-      title="People | Leadership & Advisors | Arinox AI"
+      title="People | Arinox AI"
       description="Meet the leadership team and advisors behind Arinox AI, the Bengaluru-based AI transformation company building private, sovereign AI."
       canonical="https://www.arinox.ai/people"
       jsonLd={[...team.map((p) => personNode(p, true)), ...advisors.map((p) => personNode(p, false))]}

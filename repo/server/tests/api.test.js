@@ -89,7 +89,7 @@ describe('blog SEO surfaces', () => {
     const res = await request(app).get('/blog');
     expect(res.status).toBe(200);
     expect(res.headers['content-type']).toMatch(/html/);
-    expect(res.text).toContain('<title>Blog &amp; Research | Arinox AI</title>');
+    expect(res.text).toContain('<title>Blog | Arinox AI</title>');
     expect(res.text).toContain('rel="canonical" href="https://www.arinox.ai/blog"');
   });
 

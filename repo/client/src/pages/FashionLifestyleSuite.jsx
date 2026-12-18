@@ -47,7 +47,7 @@ const PAGE_DESCRIPTION = "Fashion & Lifestyle OS: one AI-native control plane fo
 const FashionLifestyleSuite = () => (
   <>
     <SEO
-      title="Fashion & Lifestyle OS | AI for Product Businesses | Arinox AI"
+      title="Fashion & Lifestyle OS | Arinox AI"
       description={PAGE_DESCRIPTION}
       canonical="https://www.arinox.ai/industries/fashion-lifestyle"
       breadcrumbs={[{ name: 'Products', url: 'https://www.arinox.ai/industries' }]}

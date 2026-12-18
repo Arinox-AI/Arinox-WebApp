@@ -23,7 +23,7 @@ const PAGE_DESCRIPTION = "Sovereign, AI-native digital twin for critical sites: 
 const DigitalTwinSuite = () => (
   <>
     <SEO
-      title="Digital Twin++: Sovereign AI Digital Twin | Arinox AI"
+      title="Digital Twin++ | Arinox AI"
       description={PAGE_DESCRIPTION}
       canonical="https://www.arinox.ai/industries/digital-twin"
       breadcrumbs={[{ name: 'Products', url: 'https://www.arinox.ai/industries' }]}

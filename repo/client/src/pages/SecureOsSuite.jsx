@@ -23,7 +23,7 @@ const PAGE_DESCRIPTION = "Secure OS: one AI-native control plane for security op
 const SecureOsSuite = () => (
   <>
     <SEO
-      title="Secure OS: AI for Security Operations | Arinox AI"
+      title="Secure OS | Arinox AI"
       description={PAGE_DESCRIPTION}
       canonical="https://www.arinox.ai/industries/secure"
       breadcrumbs={[{ name: 'Products', url: 'https://www.arinox.ai/industries' }]}

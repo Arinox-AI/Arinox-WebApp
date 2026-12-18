@@ -61,7 +61,7 @@ const sendNotFound = async (res, next) => {
 };
 
 const blogIndexMeta = async (base) => ({
-  title: 'Blog & Research | Arinox AI',
+  title: 'Blog | Arinox AI',
   description: BLOG_DESC,
   canonical: `${base}/blog`,
   image: `${base}/og-image.png`,
@@ -202,7 +202,7 @@ const caseStudySlug = async (req, res, next) => {
     // Unknown slugs are not pages: the real 404.
     if (!CASE_STUDY_SLUGS.includes(slug)) return sendNotFound(res, next);
     sendShell({
-      title: 'Case Study | Private AI in Production | Arinox AI',
+      title: 'Case Study | Arinox AI',
       description: 'Deployed inside the perimeter. Private AI case studies across BFSI, Healthcare, Manufacturing, Defence, Government, FMCG, and Retail, verified where published.',
       canonical: `${base}/case-studies/${encodeURIComponent(slug)}`,
       image: `${base}/og-image.png`,
@@ -232,7 +232,7 @@ const industrySlug = async (req, res, next) => {
     const hit = Object.prototype.hasOwnProperty.call(INDUSTRIES, id) ? INDUSTRIES[id] : null;
     if (!hit) {
       return sendShell({
-        title: 'Case Studies | Private AI in Production | Arinox AI',
+        title: 'Case Studies | Arinox AI',
         description: 'Deployed inside the perimeter. Private AI case studies across BFSI, Healthcare, Manufacturing, Defence, Government, FMCG, and Retail, verified where published.',
         canonical: `${base}/case-studies`,
         image: `${base}/og-image.jpg`,
@@ -241,7 +241,7 @@ const industrySlug = async (req, res, next) => {
     }
     const [label, description] = hit;
     sendShell({
-      title: `${label} | Private AI for ${label} | Arinox AI`,
+      title: `${label} | Arinox AI`,
       description,
       canonical: `${base}/industry/${id}`,
       image: `${base}/og-image.jpg`,

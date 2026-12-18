@@ -43,7 +43,7 @@ const Blog = () => {
   return (
     <>
       <SEO
-        title="Blog & Research | Arinox AI"
+        title="Blog | Arinox AI"
         description="Field notes on enterprise AI transformation. Strategy, case studies, technology and research from the Arinox AI team."
         canonical="https://www.arinox.ai/blog"
       />

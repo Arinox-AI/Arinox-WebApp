@@ -176,7 +176,7 @@ const IndustryDetail = () => {
   return (
     <>
       <SEO
-        title={`${label} | Private AI for ${label} | Arinox AI`}
+        title={`${label} | Arinox AI`}
         description={meta}
         canonical={url}
         jsonLd={{
