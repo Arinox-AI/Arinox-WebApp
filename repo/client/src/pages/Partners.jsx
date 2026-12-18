@@ -32,6 +32,7 @@ const partners = [
   { name: 'Langoor', logo: '/images/logos/langoor.png', w: 150, h: 15 },
   { name: 'BloxBitz', logo: '/images/logos/bloxbitz.avif', w: 116, h: 36 },
   { name: 'Ai-ERA', logo: '/images/logos/ai-era.avif', w: 114, h: 37 },
+  { name: 'CSM Technologies', logo: '/images/logos/csm.svg', w: 147, h: 28 },
   /* Official, unmodified logo (from thephygitalstudio.com). The file carries
      ~16% transparent padding, hence the inflated w/h to match the ~4,200px²
      footprint of the others. */
