@@ -62,6 +62,13 @@
       }
     },
     {
+      "src": "^/contact-?us/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/contact"
+      }
+    },
+    {
       "src": "^/about/?$",
       "status": 308,
       "headers": {

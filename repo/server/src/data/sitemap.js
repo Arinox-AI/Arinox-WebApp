@@ -92,6 +92,8 @@ const LEGACY_REDIRECTS = {
   '/survey': '/get-started',
   '/pricing/discovery': '/get-started',
   '/industries/apparel': '/industries/fashion-lifestyle',
+  '/contactus': '/contact',
+  '/contact-us': '/contact',
 };
 
 module.exports = { STATIC_PAGES, CASE_STUDY_SLUGS, CASE_STUDIES_LASTMOD, BLOG_POSTS, LEGACY_REDIRECTS };

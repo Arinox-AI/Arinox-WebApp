@@ -184,6 +184,8 @@ describe('redirects and prerendered pages', () => {
       '/survey': '/get-started',
       '/pricing/discovery': '/get-started',
       '/industries/apparel': '/industries/fashion-lifestyle',
+      '/contactus': '/contact',
+      '/contact-us': '/contact',
     };
     for (const [from, to] of Object.entries(cases)) {
       const res = await request(app).get(from);

@@ -135,6 +135,8 @@ const AppInner = () => {
               <Route path="/solutions" element={<Navigate to="/commandcore" replace />} />
               <Route path="/about" element={<Navigate to="/" replace />} />
               <Route path="/company" element={<Navigate to="/" replace />} />
+              <Route path="/contactus" element={<Navigate to="/contact" replace />} />
+              <Route path="/contact-us" element={<Navigate to="/contact" replace />} />
               <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
             </Routes>
           </AnimatePresence>
