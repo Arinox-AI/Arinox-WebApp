@@ -278,14 +278,9 @@ section:has(> .pf[data-side='foot']) { padding-bottom: 350px; }
 .ind-facts dd.num { order: -1; font: 500 clamp(3rem, 5vw, 4.5rem)/1 var(--font-display); letter-spacing: -0.03em; color: var(--color-phos); }
 .ind-facts dt { margin-top: var(--space-sm); }
 .ind-facts .ind-tag { font-size: var(--text-sm); color: var(--color-ghost); }
-.ind-record { width: min(100% - 56px, 68.5rem); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xl) var(--gap-columns); align-items: end; margin: var(--space-xl) auto var(--space-2xl); padding: clamp(28px, 4vw, 56px); border: 1px solid var(--color-rule-dark); border-radius: 20px; background: var(--color-panel-dark); }
-.ind-record img { width: 87px; height: auto; border-radius: 6px; }
-.ind-record h2 { max-width: 14ch; margin-top: var(--space-lg); font: 500 clamp(2rem, 3.6vw, 3.25rem)/1.04 var(--font-display); letter-spacing: -0.035em; text-wrap: balance; }
-.ind-record dl > div { padding-block: var(--space-md); border-top: 1px solid var(--color-rule-dark); }
-.ind-record dl > div:last-child { padding-bottom: 0; }
-.ind-record dt { font-size: var(--text-sm); color: var(--color-ghost); }
-.ind-record dd { margin-top: var(--space-2xs); font-size: 1.125rem; line-height: 1.4; }
 .ind-facts > p { margin-top: var(--space-xl); font-size: var(--text-md); color: var(--color-ghost); }
+.ind-facts > .ind-note { display: flex; align-items: center; gap: var(--space-sm); margin-top: var(--space-sm); font-size: var(--text-sm); }
+.ind-note img { flex: none; width: 29px; height: auto; border-radius: 3px; opacity: 0.8; }
 
 /* All industries: each case is its own link, above the cell's */
 
@@ -429,7 +424,7 @@ html { scrollbar-width: auto; scrollbar-color: var(--color-ember) #17171a; }
 .hm-certs h2 { font-size: var(--text-title); }
 
 @media (max-width: 63.99rem) {
-  .rc, .rc article:first-child, .cv-grid, .ind-record, .hm-faq { grid-template-columns: minmax(0, 1fr); }
+  .rc, .rc article:first-child, .cv-grid, .hm-faq { grid-template-columns: minmax(0, 1fr); }
   .rc article:first-child { gap: var(--space-lg); }
   .cv figure { gap: var(--space-xl); padding: var(--space-lg); border-radius: 20px; }
 }

@@ -37,15 +37,10 @@ const profiles = {
     /* Keep to what the certificate says: a pilot, not a deployment. Never publish
        the certificate itself, and add no unit, system or personnel details. */
     record: {
-      title: 'Pilot completed with the Indian Army.',
+      note: 'Pilot completed with the Indian Army, certified by the DGIS.',
       /* The same fact as one sentence, for llms.txt */
       line: 'Arinox completed a pilot with the Indian Army. The Directorate General of Information Systems (DGIS) certified the successful pilot integration of its agentic AI platform.',
-      logo: { src: '/images/logos/dark/indian-army.webp', alt: 'Indian Army' },
-      facts: [
-        { k: 'Certified by', v: 'Directorate General of Information Systems (DGIS)' },
-        { k: 'What we piloted', v: 'Integration of our agentic AI platform' },
-        { k: 'Result', v: 'Certified as successful' },
-      ],
+      logo: { src: '/images/logos/dark/indian-army.webp', alt: '' },
     },
   },
   government: {

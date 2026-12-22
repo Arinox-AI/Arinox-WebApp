@@ -209,23 +209,6 @@ const IndustryDetail = () => {
         </div>
       </section>
 
-      {record && (
-        <section className="ind-record">
-          <div>
-            <Img src={record.logo.src} alt={record.logo.alt} width={87} height={66} />
-            <h2>{record.title}</h2>
-          </div>
-          <dl>
-            {record.facts.map((f) => (
-              <div key={f.k}>
-                <dt>{f.k}</dt>
-                <dd>{f.v}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
-
       <section className="ind-facts">
         {highlights.length > 0 && (
           <dl>
@@ -239,6 +222,12 @@ const IndustryDetail = () => {
           </dl>
         )}
         <p>Regulatory context: {constraints.join(', ')}</p>
+        {record && (
+          <p className="ind-note">
+            <Img src={record.logo.src} alt={record.logo.alt} width={29} height={22} />
+            {record.note}
+          </p>
+        )}
       </section>
 
       {/* Overview — numbered grid of deployments */}
