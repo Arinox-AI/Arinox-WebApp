@@ -405,9 +405,12 @@ const SHAPES = {
   },
   // A public cloud, a cloud inside its own walls, the machine in your building
   places(s) {
-    cloud(s, 0.34, 1.12, { col: -1, lum: 1.2 })
-    for (let i = 0; i < 9; i++) s.flow([-0.32 + i * 0.08, 0, 0], [-0.32 + i * 0.08, 0.34, 0], { col: -1, k: 0.5, speed: 0.22, size: 1 })
-    s.drum(0, -0.05, 0, 0.52, 0.03, { col: -1, lum: 0.55 })
+    /* A wide, low cloud with your servers in it. No stem and no disc: with them it read as an explosion. */
+    cloud(s, 0.2, 1.24, { col: -1, lum: 1.1 })
+    for (const x of [-0.34, 0, 0.34]) s.box(x, 0, -0.36, 0.24, 0.4, 0.2, {
+      col: -1, lum: 1.15,
+      paint: (q) => (q.f === 0 && q.b % 0.25 > 0.07 && q.b % 0.25 < 0.15 && q.a > 0.14 && q.a < 0.86 ? { l: 3, e: 1, s: 1.3 } : { l: 0.6 }),
+    })
     cloud(s, 0.3, 0.78, { col: 0, lum: 1.2 })
     s.box(0, -0.05, 0, 1.04, 0.05, 0.84, { col: 0, lum: 0.7 })
     const w = 0.5, d = 0.4, h = 0.86
