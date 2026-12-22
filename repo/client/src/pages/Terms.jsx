@@ -1,11 +1,10 @@
 import { m as motion } from 'framer-motion';
 import SEO from '../components/ui/SEO';
-import { HalftoneBackground } from '../components/site/HalftoneBackground';
 
 const Section = ({ title, children }) => (
   <div className="mb-12">
-    <h2 className="mb-4 border-b border-line pb-2.5 font-display text-[20px] tracking-[-0.015em] text-ink">{title}</h2>
-    <div className="space-y-3 text-[14.5px] leading-relaxed text-ink-soft">{children}</div>
+    <h2 className="mb-4 border-b border-line pb-2.5 font-display text-[1.25rem] tracking-[-0.015em] text-ink">{title}</h2>
+    <div className="space-y-3 text-[0.90625rem] leading-relaxed text-ink-soft">{children}</div>
   </div>
 );
 
@@ -17,18 +16,16 @@ const Terms = () => (
       canonical="https://www.arinox.ai/terms"
       noindex
     />
+    <div className="hm-dark hm-read">
 
     <section className="relative overflow-hidden border-b border-line px-7 pb-20 pt-20 md:pt-28">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-56 opacity-70" aria-hidden>
-        <HalftoneBackground dotSize={4} spacing={20} dotColor="#ff6301" opacity={0.35} gradient={{ type: 'linear', angle: 90 }} />
-      </div>
       <div className="relative mx-auto max-w-3xl">
 
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <p className="eyebrow mb-3 text-ember-deep">Legal</p>
-          <h1 className="mb-3 font-display text-[40px] leading-[1.06] tracking-[-0.025em] text-ink md:text-[62px]">Terms of Service</h1>
-          <p className="mb-4 font-mono text-[11.5px] uppercase tracking-[0.1em] text-ink-faint">Effective 1 January 2025 &nbsp;·&nbsp; Last updated 18 September 2026</p>
-          <p className="mb-10 text-[15.5px] leading-relaxed text-ink-soft">
+          <h1 className="mb-3 font-display text-[2.5rem] leading-[1.06] tracking-[-0.025em] text-ink md:text-[3.875rem]">Terms of Service</h1>
+          <p className="mb-4 font-mono text-[0.71875rem] uppercase tracking-[0.1em] text-ink-faint">Effective 1 January 2025 &nbsp;·&nbsp; Last updated 18 September 2026</p>
+          <p className="mb-10 text-[0.96875rem] leading-relaxed text-ink-soft">
             These Terms of Service ("Terms") govern your use of the website at
             <strong className="text-ink"> www.arinox.ai</strong> and any services provided by
             Adisen Tech Private Limited ("Arinox AI", "we", "our", or "us"), a company incorporated under the laws of India
@@ -130,6 +127,7 @@ const Terms = () => (
         </motion.div>
       </div>
     </section>
+    </div>
   </>
 );
 

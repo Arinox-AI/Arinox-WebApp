@@ -3,11 +3,10 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AnimatePresence, m as motion, LazyMotion, domAnimation } from 'framer-motion';
 import { Analytics } from '@vercel/analytics/react';
 import { Nav } from './components/site/Nav';
-import { HalftoneBackground } from './components/site/HalftoneBackground';
-import { ScrollProgress } from './components/site/ScrollProgress';
 import { Footer } from './components/site/Shell';
 import { startScrollReveal } from './lib/scrollReveal';
 import { CookieBanner } from './components/site/CookieBanner';
+import { ErrorBoundary } from './components/site/ErrorBoundary';
 import { isFirstPaint, markPainted } from './lib/firstPaint';
 
 const Home = lazy(() => import('./pages/Home'));
@@ -15,6 +14,7 @@ const CommandCore = lazy(() => import('./pages/CommandCore'));
 const CaseStudies = lazy(() => import('./pages/CaseStudies'));
 const CaseStudyDetail = lazy(() => import('./pages/CaseStudyDetail'));
 const Partners = lazy(() => import('./pages/Partners'));
+const Infrastructure = lazy(() => import('./pages/Infrastructure'));
 const People = lazy(() => import('./pages/People'));
 const GetStarted = lazy(() => import('./pages/GetStarted'));
 const Blog = lazy(() => import('./pages/Blog'));
@@ -56,11 +56,7 @@ const PageTransition = ({ children }) => {
 
 const Loader = () => (
   <div className="relative flex min-h-screen items-center justify-center overflow-hidden">
-    {/* Brand beat, not a generic spinner: ember halftone on paper. */}
-    <div className="pointer-events-none absolute inset-0 opacity-50" aria-hidden>
-      <HalftoneBackground dotSize={3} spacing={18} dotColor="#ff6301" opacity={0.3} gradient={{ type: 'linear', angle: 90 }} />
-    </div>
-    <span className="relative animate-pulse font-mono text-[11px] uppercase tracking-[0.35em] text-ink-faint">Arinox</span>
+    <span className="animate-pulse text-sm text-ghost">Arinox</span>
   </div>
 );
 
@@ -91,15 +87,24 @@ const ScrollReset = () => {
   return null;
 };
 
+/* Moves the keyboard past the menu, without adding #main to the address */
+const skipToMain = (e) => {
+  e.preventDefault();
+  const main = document.getElementById('main');
+  main.focus({ preventScroll: true });
+  main.scrollIntoView({ behavior: 'instant', block: 'start' });
+};
+
 const AppInner = () => {
   const location = useLocation();
   useEffect(() => { markPainted(); }, []);
   return (
     <LazyMotion features={domAnimation} strict>
       <ScrollReset />
-      <ScrollProgress />
+      <a className="skip-link" href="#main" onClick={skipToMain}>Skip to content</a>
       <Nav />
-      <main>
+      <main id="main" tabIndex={-1}>
+        <ErrorBoundary resetKey={location.pathname}>
         <Suspense fallback={<Loader />}>
           <AnimatePresence mode="wait" initial={false}>
             <Routes location={location} key={location.pathname}>
@@ -120,6 +125,7 @@ const AppInner = () => {
               <Route path="/industries/digital-twin" element={<PageTransition><DigitalTwinSuite /></PageTransition>} />
               <Route path="/industries/apparel" element={<Navigate to="/industries/fashion-lifestyle" replace />} />
               <Route path="/partners" element={<PageTransition><Partners /></PageTransition>} />
+              <Route path="/infrastructure" element={<PageTransition><Infrastructure /></PageTransition>} />
               <Route path="/get-started" element={<PageTransition><GetStarted /></PageTransition>} />
               {/* Sales say "fill the survey" - a typed /survey lands on the intake */}
               <Route path="/survey" element={<Navigate to="/get-started" replace />} />
@@ -141,6 +147,7 @@ const AppInner = () => {
             </Routes>
           </AnimatePresence>
         </Suspense>
+        </ErrorBoundary>
       </main>
       <Footer />
       <CookieBanner />

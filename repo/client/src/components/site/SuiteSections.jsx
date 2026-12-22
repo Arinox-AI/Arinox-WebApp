@@ -32,7 +32,7 @@ export function SystemsPanel({ suite }) {
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <span className="eyebrow text-ember-deep">{systems.label}</span>
-        <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-faint">{systems.note}</span>
+        <span className="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-ink-faint">{systems.note}</span>
       </div>
       <ul className="mt-4 grid border-t border-ink/80 sm:grid-cols-2 sm:gap-x-12">
         {systems.items.map((s, i) => (
@@ -42,13 +42,13 @@ export function SystemsPanel({ suite }) {
               i === 1 ? 'sm:border-t sm:border-t-ink/80 sm:-mt-px' : ''
             }`}
           >
-            <span className="font-mono text-[11px] text-ink-faint">{s.n}</span>
-            <span className="font-display text-[17px] tracking-[-0.01em] transition-colors group-hover:text-ember-deep">{s.t}</span>
-            <span className="text-right font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint">{s.stage}</span>
+            <span className="font-mono text-[0.6875rem] text-ink-faint">{s.n}</span>
+            <span className="font-display text-[1.0625rem] tracking-[-0.01em] transition-colors group-hover:text-ember-deep">{s.t}</span>
+            <span className="text-right font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-ink-faint">{s.stage}</span>
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">{systems.footer}</p>
+      <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-soft">{systems.footer}</p>
     </div>
   );
 }
@@ -59,16 +59,16 @@ export function WatchListCard({ suite }) {
   const { gap } = suite;
   return (
     <div>
-      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ember">{gap.watch.label}</p>
+      <p className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-ember">{gap.watch.label}</p>
       <ul className="mt-4 border-t border-white/25">
         {gap.watch.rows.map((r) => (
           <li key={r.t} className="grid grid-cols-[5.5rem_1fr] items-start gap-x-4 border-b border-white/10 py-3.5">
-            <span className="pt-0.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ghost">{r.t}</span>
-            <span className="text-[14px] leading-relaxed text-ghost">{r.d}</span>
+            <span className="pt-0.5 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-ghost">{r.t}</span>
+            <span className="text-[0.875rem] leading-relaxed text-ghost">{r.d}</span>
           </li>
         ))}
       </ul>
-      <p className="mt-8 max-w-md text-[15px] leading-relaxed text-ghost">{gap.multipliedNote}</p>
+      <p className="mt-8 max-w-md text-[0.9375rem] leading-relaxed text-ghost">{gap.multipliedNote}</p>
     </div>
   );
 }
@@ -87,8 +87,8 @@ export function LoopBoard({ suite }) {
           <ul className="mt-4 border-t border-ink/80">
             {cockpit.signalsIn.map((s) => (
               <li key={s.t} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 border-b border-line py-3.5">
-                <span className="font-display text-[18px] tracking-[-0.01em]">{s.t}</span>
-                <span className="text-right font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint">{s.d}</span>
+                <span className="font-display text-[1.125rem] tracking-[-0.01em]">{s.t}</span>
+                <span className="text-right font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-ink-faint">{s.d}</span>
               </li>
             ))}
           </ul>
@@ -102,16 +102,16 @@ export function LoopBoard({ suite }) {
           <ol className="mt-4 border-t border-ink/80">
             {cockpit.agents.map((a, i) => (
               <li key={a.t} className="grid grid-cols-[auto_1fr] items-start gap-x-3.5 border-b border-ember/20 py-4 last:border-b-0">
-                <span className="num mt-1 font-mono text-[11px] text-ember-deep">{String(i + 1).padStart(2, '0')}</span>
+                <span className="num mt-1 font-mono text-[0.6875rem] text-ember-deep">{String(i + 1).padStart(2, '0')}</span>
                 <div>
-                  <p className="font-display text-[18px] tracking-[-0.01em]">{a.t}</p>
-                  <p className="mt-1 text-[13px] leading-relaxed text-ink-soft">{a.d}</p>
+                  <p className="font-display text-[1.125rem] tracking-[-0.01em]">{a.t}</p>
+                  <p className="mt-1 text-[0.8125rem] leading-relaxed text-ink-soft">{a.d}</p>
                 </div>
               </li>
             ))}
           </ol>
 
-          <p className="mt-5 border-l-2 border-ember pl-3.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ember-deep">{cockpit.approve}</p>
+          <p className="mt-5 border-l-2 border-ember pl-3.5 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-ember-deep">{cockpit.approve}</p>
         </div>
 
         <FlowArrow />
@@ -122,8 +122,8 @@ export function LoopBoard({ suite }) {
           <ul className="mt-4 border-t border-ink/80">
             {cockpit.decisionsOut.map((d) => (
               <li key={d.t} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 border-b border-line py-3.5">
-                <span className="font-display text-[18px] tracking-[-0.01em]">{d.t}</span>
-                <span className="text-right font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint">{d.d}</span>
+                <span className="font-display text-[1.125rem] tracking-[-0.01em]">{d.t}</span>
+                <span className="text-right font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-ink-faint">{d.d}</span>
               </li>
             ))}
           </ul>
@@ -131,7 +131,7 @@ export function LoopBoard({ suite }) {
       </div>
 
       {/* Return rail: the decision feeds the next signal */}
-      <p className="mt-6 border-t border-line pt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint">
+      <p className="mt-6 border-t border-line pt-4 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-ink-faint">
         <span className="text-ember-deep">The loop</span> · every action becomes the next signal
       </p>
     </div>

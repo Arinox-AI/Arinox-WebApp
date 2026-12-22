@@ -1,17 +1,16 @@
-﻿import { useState, useEffect, useRef } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { m as motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
-import toast from 'react-hot-toast';
 import { ArrowUpRight, Mail } from 'lucide-react';
 import SEO from '../components/ui/SEO';
 import { Label } from '../components/site/Layout';
 import { Button, ArrowLink } from '../components/site/Button';
-import { HalftoneBackground } from '../components/site/HalftoneBackground';
+import { PageField } from '../components/site/PageField';
 import { CtaBand } from '../components/site/Shell';
-import HumanCheck from '../components/site/HumanCheck';
+import { ApplyDialog } from '../components/site/ApplyDialog';
 import { perks as perksData, roles as rolesData } from '../data/careers';
-import { Img } from '../components/ui/Img';
+import { SceneFilm } from '../components/site/SceneFilm';
 
 // Prefer a match that actually carries a JD, so API roles (which may not store
 // one) still fall back to the structured JD held in data/careers.js.
@@ -20,14 +19,12 @@ const getJdBySlug = (roles, role) => {
   return match?.jd || null;
 };
 
-const emptyApp = { fullName: '', email: '', phone: '', linkedIn: '', coverNote: '' };
-
 const JDBlock = ({ label, items }) => (
   <div>
     <p className="eyebrow text-ember-deep">{label}</p>
     <ul className="mt-3 space-y-2.5">
       {items.map((it) => (
-        <li key={it} className="flex gap-3 text-[14.5px] leading-relaxed text-ink-soft">
+        <li key={it} className="flex gap-3 text-[0.90625rem] leading-relaxed text-ink-soft">
           <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-ember" aria-hidden />
           {it}
         </li>
@@ -35,123 +32,6 @@ const JDBlock = ({ label, items }) => (
     </ul>
   </div>
 );
-
-const ApplyModal = ({ job, onClose, onDone }) => {
-  const [form, setForm] = useState(emptyApp);
-  const [token, setToken] = useState(null);
-  const [resume, setResume] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [done, setDone] = useState(false);
-  const fileRef = useRef(null);
-
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
-  const handleFile = (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const allowed = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
-    if (!allowed.includes(file.type)) { toast.error('Only PDF, DOC, or DOCX files accepted.'); return; }
-    if (file.size > 5 * 1024 * 1024) { toast.error('File must be under 5 MB.'); return; }
-    setResume(file);
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    try {
-      const fd = new FormData();
-      fd.append('fullName', form.fullName);
-      fd.append('email', form.email);
-      fd.append('phone', form.phone);
-      fd.append('role', job.title);
-      fd.append('department', job.department || '');
-      fd.append('linkedIn', form.linkedIn);
-      fd.append('coverNote', form.coverNote);
-      // Honeypot + human check (see utils/humans.js server-side)
-      fd.append('website', form.website || '');
-      fd.append('turnstileToken', token || '');
-      if (resume) fd.append('resume', resume);
-      await axios.post('/api/v1/careers/apply', fd, { headers: { 'Content-Type': 'multipart/form-data' } });
-      setDone(true);
-      toast.success("Application submitted! We'll be in touch.");
-    } catch (err) {
-      toast.error(err.response?.data?.message || 'Something went wrong. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
-    <AnimatePresence>
-      <motion.div
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[300] flex items-center justify-center p-4"
-        onClick={(e) => { if (e.target === e.currentTarget) { if (done) onDone(job.title); onClose(); } }}
-        role="dialog" aria-modal="true" aria-label="Apply for position"
-      >
-        <div className="absolute inset-0 bg-void/70 backdrop-blur-sm" />
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94, y: 18 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.96, y: 10 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto card-light p-8"
-        >
-          <button
-            onClick={() => { if (done) onDone(job.title); onClose(); }}
-            className="absolute right-5 top-5 text-2xl leading-none text-ink-faint hover:text-ink"
-            aria-label="Close"
-          >
-            ×
-          </button>
-
-          {done ? (
-            <div className="py-8 text-center">
-              <h3 className="font-display text-2xl tracking-[-0.01em]">Application received</h3>
-              <p className="mt-3 text-sm text-ink-soft">We&apos;ll review your profile and be in touch within 5 business days.</p>
-            </div>
-          ) : (
-            <>
-              <p className="eyebrow text-ember-deep">Apply · {job.department}</p>
-              <h3 className="mt-3 font-display text-2xl tracking-[-0.01em]">{job.title}</h3>
-              <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-                <input name="fullName" value={form.fullName} onChange={handleChange} required placeholder="Full name" className="w-full rounded-none border-b border-line bg-transparent py-2.5 text-base outline-none transition-colors placeholder:text-ink-faint focus:border-ember" />
-                <input type="email" name="email" value={form.email} onChange={handleChange} required placeholder="Work email" className="w-full rounded-none border-b border-line bg-transparent py-2.5 text-base outline-none transition-colors placeholder:text-ink-faint focus:border-ember" />
-                <input type="tel" name="phone" value={form.phone} onChange={handleChange} placeholder="Phone" className="w-full rounded-none border-b border-line bg-transparent py-2.5 text-base outline-none transition-colors placeholder:text-ink-faint focus:border-ember" />
-                <input name="linkedIn" value={form.linkedIn} onChange={handleChange} placeholder="LinkedIn / portfolio URL" className="w-full rounded-none border-b border-line bg-transparent py-2.5 text-base outline-none transition-colors placeholder:text-ink-faint focus:border-ember" />
-                <textarea name="coverNote" value={form.coverNote} onChange={handleChange} rows={3} placeholder="Anything we should know?" className="w-full resize-y rounded-none border-b border-line bg-transparent py-2.5 text-base outline-none transition-colors placeholder:text-ink-faint focus:border-ember" />
-                {/* Honeypot: bots spray every field; humans never see this one. */}
-                <input
-                  type="text"
-                  name="website"
-                  value={form.website || ''}
-                  onChange={handleChange}
-                  autoComplete="off"
-                  tabIndex={-1}
-                  aria-hidden="true"
-                  className="absolute left-[-9999px] h-0 w-0 opacity-0"
-                />
-                <HumanCheck onToken={setToken} />
-                <div>
-                  <input ref={fileRef} type="file" accept=".pdf,.doc,.docx" onChange={handleFile} className="hidden" />
-                  <Button type="button" variant="ghost" size="sm" onClick={() => fileRef.current?.click()}>
-                    {resume ? resume.name : 'Attach resume (PDF/DOC)'}
-                  </Button>
-                </div>
-                <Button type="submit" variant="ember" disabled={loading} className="mt-2 w-full">
-                  {loading ? 'Submitting…' : 'Submit application'}
-                </Button>
-                <p className="mt-3 text-[12.5px] leading-relaxed text-ink-faint">
-                  Your details and résumé are used only to assess this application, and are handled under our{' '}
-                  <Link to="/privacy" className="text-ember-deep underline underline-offset-2 hover:text-ink">Privacy Policy</Link>.
-                </p>
-              </form>
-            </>
-          )}
-        </motion.div>
-      </motion.div>
-    </AnimatePresence>
-  );
-};
 
 const Careers = () => {
   const [careers, setCareers] = useState([]);
@@ -195,14 +75,13 @@ const Careers = () => {
         description="Join Arinox AI and build AI systems that run in enterprises and governments worldwide. Explore open roles in engineering, sales, research, and more."
         canonical="https://www.arinox.ai/careers"
       />
+      <div className="hm-dark">
 
       <section className="relative overflow-hidden border-b border-line px-7 pb-12 pt-20 md:pt-28">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-56 opacity-70" aria-hidden>
-          <HalftoneBackground dotSize={4} spacing={20} dotColor="#ff6301" opacity={0.35} gradient={{ type: 'linear', angle: 90 }} />
-        </div>
+        <PageField shape="steps" />
         <div className="relative mx-auto max-w-[68.5rem]">
           <Label>Careers</Label>
-          <h1 className="mt-5 max-w-3xl font-display text-[40px] leading-[1.06] tracking-[-0.025em] md:text-[62px]">
+          <h1 className="mt-5 max-w-3xl font-display text-[2.5rem] leading-[1.06] tracking-[-0.025em] md:text-[3.875rem]">
             Build systems that <span className="italic text-ember">have to work.</span>
           </h1>
           <p className="mt-6 max-w-[560px] text-lg leading-relaxed text-ink-soft">
@@ -216,20 +95,13 @@ const Careers = () => {
       <section className="py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-7">
           <Label>How we work</Label>
-          <h2 className="mt-5 font-display text-3xl tracking-[-0.01em] md:text-[40px]">What we look for.</h2>
-          <div className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2">
-            {perks.map(({ image, title, desc }) => (
-              <div key={title} className="group border-t border-ink/80 pt-6">
-                <div className="flex h-[150px] items-center">
-                  <Img
-                    src={image}
-                    alt=""
-                    loading="lazy"
-                    className="max-h-full w-full object-contain object-left transition-transform duration-500 group-hover:scale-[1.02]"
-                  />
-                </div>
-                <h3 className="mt-6 font-display text-[20px] tracking-[-0.01em]">{title}</h3>
-                <p className="mt-2 max-w-[46ch] text-[14.5px] leading-relaxed text-ink-soft">{desc}</p>
+          <h2 className="mt-5 font-display text-3xl tracking-[-0.01em] md:text-[2.5rem]">What you get.</h2>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2">
+            {perks.map(({ scene, title, desc }) => (
+              <div key={title} className="hm-perk">
+                <SceneFilm name={scene} />
+                <h3 className="font-display text-[1.5rem] tracking-[-0.01em]">{title}</h3>
+                <p className="mt-2 max-w-[46ch] text-[1rem] leading-relaxed text-ink-soft">{desc}</p>
               </div>
             ))}
           </div>
@@ -242,11 +114,11 @@ const Careers = () => {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <Label>Open roles</Label>
-              <h2 className="mt-5 font-display text-3xl tracking-[-0.01em] md:text-[40px]">Where you could land.</h2>
+              <h2 className="mt-5 font-display text-3xl tracking-[-0.01em] md:text-[2.5rem]">Where you could land.</h2>
             </div>
             {!loading && filtered.length > 0 && (
-              <p className="num font-mono text-[12px] uppercase tracking-[0.08em] text-ink-faint">
-                {String(filtered.length).padStart(2, '0')} open {filtered.length === 1 ? 'role' : 'roles'}
+              <p className="num font-mono text-[0.75rem] uppercase tracking-[0.08em] text-ink-faint">
+                {filtered.length} open {filtered.length === 1 ? 'role' : 'roles'}
               </p>
             )}
           </div>
@@ -268,7 +140,7 @@ const Careers = () => {
                     }`}
                   >
                     {d}
-                    <span className={`num text-[11px] ${on ? 'text-void/80' : 'text-ink-faint'}`}>{String(count).padStart(2, '0')}</span>
+                    <span className={`num text-[0.6875rem] ${on ? 'text-void/80' : 'text-ink-faint'}`}>{String(count).padStart(2, '0')}</span>
                   </button>
                 );
               })}
@@ -284,7 +156,7 @@ const Careers = () => {
                 <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink-soft">
                   We don&apos;t have active positions at the moment, but we&apos;re always looking for exceptional people.
                 </p>
-                <Link to="/get-started?start=message" className="mt-5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-ember-deep">
+                <Link to="/get-started?start=message" className="mt-5 inline-flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-ember-deep">
                   Get in touch <ArrowUpRight size={14} strokeWidth={2.2} />
                 </Link>
               </div>
@@ -294,14 +166,14 @@ const Careers = () => {
                 const jd = getJdBySlug(jdSources, job);
                 const open = expandedJD === key;
                 const applied = appliedJobs.has(job.title);
-                const meta = [job.department, job.location, job.type].filter(Boolean).join(' · ');
+                const meta = [job.department, job.location, job.type].filter(Boolean).join(', ');
                 return (
                   <article key={key} className="border-b border-line">
                     <div className="flex flex-col gap-4 py-7 md:flex-row md:items-end md:justify-between md:gap-10">
                       <div className="min-w-0">
-                        <h3 className="font-display text-[24px] leading-tight tracking-[-0.01em] md:text-[30px]">{job.title}</h3>
+                        <h3 className="font-display text-[1.5rem] leading-tight tracking-[-0.01em] md:text-[1.875rem]">{job.title}</h3>
                         {meta && (
-                          <p className="mt-2.5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-ink-faint">{meta}</p>
+                          <p className="mt-2.5 font-mono text-[0.71875rem] uppercase tracking-[0.1em] text-ink-faint">{meta}</p>
                         )}
                       </div>
 
@@ -312,13 +184,13 @@ const Careers = () => {
                             onClick={() => setExpandedJD(open ? null : key)}
                             aria-expanded={open}
                             aria-controls={`jd-${key}`}
-                            className="inline-flex min-h-[44px] items-center font-mono text-[12px] uppercase tracking-[0.08em] text-ink-soft transition-colors hover:text-ink"
+                            className="inline-flex min-h-[44px] items-center font-mono text-[0.75rem] uppercase tracking-[0.08em] text-ink-soft transition-colors hover:text-ink"
                           >
                             {open ? 'Hide role −' : 'View role +'}
                           </button>
                         )}
                         {applied ? (
-                          <span className="inline-flex min-h-[44px] items-center font-mono text-[12px] uppercase tracking-[0.08em] text-ink-faint">
+                          <span className="inline-flex min-h-[44px] items-center font-mono text-[0.75rem] uppercase tracking-[0.08em] text-ink-faint">
                             Applied
                           </span>
                         ) : (
@@ -339,7 +211,7 @@ const Careers = () => {
                         >
                           <div className="pb-9 pt-1">
                             {jd.tagline && (
-                              <p className="max-w-3xl text-[15.5px] leading-relaxed text-ink">{jd.tagline}</p>
+                              <p className="max-w-3xl text-[0.96875rem] leading-relaxed text-ink">{jd.tagline}</p>
                             )}
 
                             <div className="mt-8 grid gap-x-14 gap-y-8 md:grid-cols-2">
@@ -352,7 +224,7 @@ const Careers = () => {
                             </div>
 
                             {jd.bring?.length > 0 && (
-                              <p className="mt-8 max-w-3xl text-[14.5px] leading-relaxed text-ink-soft">
+                              <p className="mt-8 max-w-3xl text-[0.90625rem] leading-relaxed text-ink-soft">
                                 {jd.bringLabel}{' '}
                                 <b className="font-medium text-ink">{jd.bring.join(' · ')}</b>
                               </p>
@@ -365,7 +237,7 @@ const Careers = () => {
                                 </Button>
                               )}
                               {jd.closing && (
-                                <p className="max-w-xl text-[13px] leading-relaxed text-ink-faint">{jd.closing}</p>
+                                <p className="max-w-xl text-[0.8125rem] leading-relaxed text-ink-faint">{jd.closing}</p>
                               )}
                             </div>
                           </div>
@@ -387,6 +259,7 @@ const Careers = () => {
           </div>
         </div>
       </section>
+      </div>
 
       <CtaBand
         quiet
@@ -400,7 +273,7 @@ const Careers = () => {
       />
 
       {applyJob && (
-        <ApplyModal job={applyJob} onClose={() => setApplyJob(null)} onDone={handleApplyDone} />
+        <ApplyDialog job={applyJob} onClose={() => setApplyJob(null)} onDone={handleApplyDone} />
       )}
     </>
   );

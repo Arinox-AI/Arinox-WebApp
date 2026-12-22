@@ -114,7 +114,7 @@ export const inEvery = {
   items: [
     {
       title: 'KOGO at the core',
-      body: 'Arinox\u2019s flagship Agentic OS. One platform for the whole organisation, with 1000+ integrations.',
+      body: 'Arinox\u2019s flagship Agentic OS. One platform for the whole organisation, with 500+ integrations.',
     },
     {
       title: 'Forward Deployed Engineers',

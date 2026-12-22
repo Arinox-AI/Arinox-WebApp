@@ -1,43 +1,22 @@
 import { Img } from '../components/ui/Img'
 import SEO from '../components/ui/SEO'
-import { Section } from '../components/site/Section'
-import { Label } from '../components/site/Layout'
-import { HalftoneBackground } from '../components/site/HalftoneBackground'
+import { PageField } from '../components/site/PageField'
 import { CtaBand } from '../components/site/Shell'
 import { team, advisors, gallery, people } from '../data/site'
 import { img } from '../data/images'
 import { imageSize } from '../lib/imageSize'
 
-function PersonGroup({ label, list }) {
-  const layout = list.length > 3
-    ? 'lg:grid-cols-4'
-    : 'lg:grid-cols-3 mx-auto max-w-[51.5rem]'
+/* The first portrait is the likely largest paint, so it is fetched first. */
+function Portrait({ p, first = false, lazy = false }) {
   return (
-    <div>
-      <div className="mb-8 flex items-center gap-4">
-        <span className="eyebrow text-ember-deep">{label}</span>
-        <span className="h-px flex-1 bg-line" aria-hidden />
-      </div>
-      <div className={`grid gap-4 sm:grid-cols-2 ${layout}`}>
-        {list.map((p) => (
-          <div key={p.name} className="group">
-            <div className="aspect-square overflow-hidden bg-paper-2">
-              <Img
-                src={p.photo}
-                alt={p.name}
-                {...imageSize(p.photo)}
-                loading="lazy"
-                className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-              />
-            </div>
-            <div className="mt-3 border-t border-ink/80 pt-3">
-              <p className="font-display text-[17px] leading-tight tracking-[-0.01em]">{p.name}</p>
-              <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ember-deep">{p.role}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
+    <Img
+      src={p.photo}
+      alt={p.name}
+      {...imageSize(p.photo)}
+      loading={lazy ? 'lazy' : undefined}
+      {...(first ? { fetchpriority: 'high' } : {})}
+      data-crop={p.photo.includes('chytra') || undefined}
+    />
   )
 }
 
@@ -48,86 +27,72 @@ const personNode = (p, employee) => ({
   '@type': 'Person',
   name: p.name,
   jobTitle: p.role,
-  description: p.bio,
   image: `https://www.arinox.ai${p.photo}`,
   url: 'https://www.arinox.ai/people',
   [employee ? 'worksFor' : 'memberOf']: { '@id': 'https://www.arinox.ai/#organization' },
 })
 
-const [lead, ...rest] = gallery
-
-/* The essay grid after the lead: an odd count (7) would leave one orphan
-   photo, so the first and last plates widen to two columns on lg (3 + 3 + 3
-   cells), and the last also on sm (2-col). Wide plates use a matching
-   panoramic aspect so row heights stay level. */
-const plate = (i, n) => {
-  const last = i === n - 1
-  const lgWide = n % 3 !== 0 && (i === 0 || (n % 3 === 1 && last))
-  const smWide = n % 2 === 1 && last
-  return {
-    fig: [smWide && 'sm:col-span-2', lgWide ? 'lg:col-span-2' : smWide && 'lg:col-span-1'].filter(Boolean).join(' '),
-    box: [smWide && 'sm:aspect-[11/4]', lgWide ? 'lg:aspect-[11/4]' : smWide && 'lg:aspect-[4/3]'].filter(Boolean).join(' '),
-  }
-}
-
 const People = () => (
   <>
     <SEO
       title="People | Arinox AI"
-      description="Meet the leadership team and advisors behind Arinox AI, the Bengaluru-based AI transformation company building private, sovereign AI."
+      description="Meet the leadership team and advisors behind Arinox AI, the Bengaluru-based AI infrastructure company."
       canonical="https://www.arinox.ai/people"
       jsonLd={[...team.map((p) => personNode(p, true)), ...advisors.map((p) => personNode(p, false))]}
     />
+    <div className="hm-dark">
 
-    <section className="relative overflow-hidden px-7 pb-10 pt-20 md:pt-28">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-56 opacity-70" aria-hidden>
-        <HalftoneBackground dotSize={4} spacing={20} dotColor="#ff6301" opacity={0.35} gradient={{ type: 'linear', angle: 90 }} />
-      </div>
-      <div className="relative mx-auto max-w-[68.5rem]">
-        <Label>{people.eyebrow}</Label>
-        <h1 className="mt-5 max-w-3xl font-display text-[40px] leading-[1.06] tracking-[-0.025em] md:text-[62px]">
-          {people.title}
-        </h1>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">{people.intro}</p>
+    <section className="ppl-open">
+      <PageField shape="people" />
+      <div>
+        <h1>{people.title}</h1>
+        <p>{people.intro}</p>
       </div>
     </section>
 
-    <Section border={false}>
-      <div className="space-y-16">
-        <PersonGroup label={people.leadershipLabel} list={team} />
-        <PersonGroup label={people.advisorsLabel} list={advisors} />
+    <section className="ppl-in">
+      <h2>{people.leadershipLabel}</h2>
+      <div className="ppl-lead">
+        {team.map((p, i) => (
+          <article key={p.name}>
+            <div className="ppl-photo"><Portrait p={p} first={i === 0} /></div>
+            <h3>{p.name}</h3>
+            <p className="ppl-role">{p.role}</p>
+          </article>
+        ))}
       </div>
-    </Section>
+    </section>
 
-    <Section border eyebrow={people.galleryEyebrow} title={people.galleryTitle}>
-      <div className="grid gap-x-10 gap-y-8 lg:grid-cols-12">
-        <figure className="lg:col-span-8">
-          <div className="aspect-[3/2] overflow-hidden bg-paper-2">
-            <Img src={img(lead.photo)} alt={`${lead.event}: ${lead.caption}`} loading="lazy" className="h-full w-full object-cover" />
-          </div>
-        </figure>
-        <div className="border-t border-ink/80 pt-4 lg:col-span-4 lg:self-end">
-          <p className="font-mono text-[11.5px] uppercase tracking-[0.1em] text-ember-deep">{lead.event}</p>
-          <p className="mt-3 font-display text-[24px] leading-[1.2] tracking-[-0.01em]">{lead.caption}</p>
-        </div>
+    <section className="ppl-in ppl-bench">
+      <h2>{people.advisorsLabel}</h2>
+      <div>
+        {advisors.map((p) => (
+          <article key={p.name}>
+            <div className="ppl-photo"><Portrait p={p} lazy /></div>
+            <div>
+              <h3>{p.name}</h3>
+              <p className="ppl-role">{p.role}</p>
+            </div>
+          </article>
+        ))}
       </div>
-      <div className="mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-        {rest.map((g, i) => {
-          const p = plate(i, rest.length)
-          return (
-            <figure key={g.photo} className={p.fig || undefined}>
-              <div className={`aspect-[4/3] overflow-hidden bg-paper-2 ${p.box}`}>
-                <img src={img(g.photo)} alt={`${g.event}: ${g.caption}`} {...imageSize(img(g.photo))} loading="lazy" className="h-full w-full object-cover" />
-              </div>
-              <figcaption className="mt-3 border-t border-line pt-3">
-                <span className="block font-mono text-[11.5px] uppercase tracking-[0.1em] text-ink-faint">{g.event}</span>
-                <span className="mt-1.5 block text-[14px] leading-relaxed text-ink-soft">{g.caption}</span>
-              </figcaption>
-            </figure>
-          )
-        })}
+    </section>
+
+    <section className="ppl-in">
+      <h2>{people.galleryTitle}</h2>
+      <div className="ppl-rooms">
+        {gallery.map((g) => (
+          <figure key={g.photo}>
+            <img src={img(g.photo)} alt={`${g.event}: ${g.caption}`} {...imageSize(img(g.photo))} loading="lazy" />
+            <figcaption>
+              <span>{g.event}</span>
+              <span>{g.caption}</span>
+            </figcaption>
+          </figure>
+        ))}
       </div>
-    </Section>
+    </section>
+    </div>
 
     <CtaBand
       title={people.ctaTitle}

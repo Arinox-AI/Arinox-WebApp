@@ -20,6 +20,8 @@ export const nav = [
       { to: '/industries/digital-twin', label: 'Digital Twin++', note: 'See, predict, act' },
     ],
   },
+  /* Its own item: infrastructure is bundled with the agentic OS, not sold as a product */
+  { label: 'Infrastructure', to: '/infrastructure' },
   { label: 'Pricing', to: '/pricing' },
   /* Wide hover panel (mega): rendered from data/industryProfiles, not a group */
   { label: 'Industries', to: '/case-studies', allLabel: 'All case studies', mega: true },
@@ -77,15 +79,15 @@ export const company = {
       ],
     },
   ],
-  tagline: 'Private AI, implemented end-to-end.',
+  tagline: 'Sovereign AI Infrastructure Company',
 };
 
 export const story = {
   overline: 'Who we are',
-  title: 'An AI transformation company, not a tool vendor.',
+  title: 'A sovereign AI infrastructure company, not a tool vendor.',
   paragraphs: [
     'Most AI initiatives stall between the demo and the deployment. Models that impressed in a slide deck never survive contact with real operations, real compliance regimes, and real data. Arinox exists to close that gap.',
-    'We are an AI transformation company. We help enterprises implement private AI, AI that runs on your own infrastructure, on your data, under your governance. Our product is CommandCore: sovereign AI infrastructure built in India. On top of it we deploy the KOGO OS agentic layer, which turns that infrastructure into working agents that do real work.',
+    'We are an AI infrastructure company. We deliver the solutions, the models and the infrastructure as one system, in your cloud or on your premises. KOGO OS, our flagship agentic operating system, turns that infrastructure into working agents, and CommandCore runs it all inside your own building.',
     'What we bring is the whole programme: the assessment of where AI pays, the architecture that fits your constraints, the deployment inside your perimeter, and the operating partnership that keeps it delivering, from the first agent to an enterprise-wide AI practice.',
   ],
   facts: [
@@ -157,7 +159,7 @@ export const gallery = [
 /* Home page copy: the company essentials. Anything with its own tab lives there. */
 export const home = {
   /* Hero lead: a self-contained definition (about 30 words) that answers "what is Arinox?" on its own, for readers and AI answer engines that quote the opening of a page. */
-  definition: 'Arinox AI is an end-to-end enterprise AI transformation company based in Bengaluru. We partner with enterprises and governments to design, build and run AI that delivers measurable business outcomes.',
+  definition: 'Arinox AI is an AI infrastructure company based in Bengaluru, India. We deliver the solutions, models and infrastructure an enterprise needs as one system, deployed in the cloud or on your premises.',
   problem: {
     label: 'The problem',
     title: 'Most AI never leaves the demo stage.',
@@ -173,13 +175,24 @@ export const home = {
   proof: {
     label: 'Case studies',
     title: 'Deployed, not demoed.',
-    note: 'Three results from live deployments, in three sectors.',
+    note: 'Three systems doing real work today.',
     linkLabel: 'Read the case',
     button: 'See all case studies',
     cases: [
-      { slug: 'one-cockpit-for-the-entire-bpo-floor', metric: 'Agents live', image: '/images/proof/live-support.svg', line: 'Voice, chat, video and email in one AI-orchestrated layer, live at a PSU bank.' },
-      { slug: 'enterprise-scale-data-intelligence', metric: 'Cost reduction', image: '/images/proof/data-processing.svg', line: 'A multi-agent pipeline that scales across 100K+ part lines without adding headcount.' },
-      { slug: 'golden-record-and-enterprise-data-unification', metric: 'Data systems unified', image: '/images/proof/data-unified.svg', line: 'One governed data layer across 7+ business units, one source of truth.' },
+      { slug: 'one-cockpit-for-the-entire-bpo-floor', metric: 'Agents live', scene: 'floor', sector: 'Banking', headline: 'One cockpit now runs a bank’s entire BPO floor.', line: 'Voice, chat, video and email in one AI-orchestrated layer, live at a PSU bank.' },
+      { slug: 'enterprise-scale-data-intelligence', metric: 'Cost reduction', scene: 'parts', sector: 'Aerospace and defence supply chain', headline: 'Six minutes of work per part, done in under a second.', line: 'Agents read, check and complete 100K+ aircraft part lines from PDFs, spreadsheets and scans. Only the doubtful ones go to a person.' },
+      { slug: 'golden-record-and-enterprise-data-unification', metric: 'Data systems unified', scene: 'record', sector: 'Enterprise customer data', headline: '15+ data systems became one source of truth.', line: '7+ business units now work from the same governed customer record.' },
+    ],
+  },
+  /* Answers built only from facts stated elsewhere on the site */
+  faq: {
+    title: 'Questions we get first.',
+    items: [
+      { q: 'What does Arinox do?', a: 'Arinox is an AI infrastructure company based in Bengaluru. We deliver the solutions, models and infrastructure an enterprise needs as one system, then deploy it and keep it running.' },
+      { q: 'Does our data leave our building?', a: 'Only if you choose a cloud. On CommandCore™, our own appliance, models, prompts and data stay on your premises with no internet connection. In your own cloud or a private cloud we host for you, the environment is dedicated to you.' },
+      { q: 'Do we have to replace the systems we already run?', a: 'No. Agents connect to the ERP, CRM, HRMS and other tools your teams already use, and every system stays where it is.' },
+      { q: 'What is KOGO OS?', a: 'KOGO OS is our flagship agentic operating system, the platform our agents are built and run on. It supports 250+ AI models and 500+ native tools, comes with 100+ ready-made agents, and logs every step an agent takes.' },
+      { q: 'How do we start?', a: 'With one free working session. We map the workflows worth transforming first, by cost, risk and payback speed, and you keep the map whether or not you go further.' },
     ],
   },
   method: {
@@ -206,6 +219,7 @@ export const deployOptions = [
     t: 'Your virtual private cloud',
     d: 'We host it for you in a private cloud that stays yours alone.',
     li: ['Hosted by us in a private VPC', 'Dedicated, not shared', 'No hardware to own or manage'],
+    link: { to: '/infrastructure', label: 'No cloud of your own? We bundle the infrastructure' },
     image: '/images/deploy/private-cloud.svg',
   },
   {

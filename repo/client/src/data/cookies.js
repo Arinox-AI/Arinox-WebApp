@@ -14,9 +14,9 @@ export const CONSENT_DAYS = 180;
  * truncates) whenever the cookie list or purposes change: stored choices from
  * an older version are ignored and the banner asks again. Compared by
  * equality only, never parsed; the date shown on /cookies is
- * cookiesPage.updated. '2026-11-27b' = Google Analytics added the same day as
- * the first policy, so everyone who chose under '2026-11-27' is asked again. */
-export const CONSENT_VERSION = '2026-11-27b';
+ * cookiesPage.updated. '2026-12-22' = two session items listed and the purposes
+ * reworded. */
+export const CONSENT_VERSION = '2026-12-22';
 
 /* localStorage/sessionStorage keys that only exist with Functional consent.
  * Cleared when Functional is turned off. Keep in step with wizardLogic's
@@ -62,7 +62,7 @@ export const categories = [
   {
     key: 'analytics',
     label: 'Analytics',
-    description: 'Microsoft Clarity records anonymised sessions and heatmaps, and Google Analytics (loaded through Google Tag Manager) counts visits and page views, so we can improve the site. Microsoft and Google act as our processors and may process data outside India. No advertising cookies.',
+    description: 'Microsoft Clarity provides session recordings and heatmaps, and Google Analytics (loaded through Google Tag Manager) counts visits and page views, so we can improve the site. Microsoft and Google act as our processors and may process data outside India. No advertising cookies.',
     short: 'Microsoft Clarity and Google Analytics.',
   },
 ];
@@ -71,14 +71,14 @@ export const cookiesPage = {
   title: 'Cookie Policy',
   seoTitle: 'Cookie Policy | Arinox AI',
   seoDescription: 'The cookies and browser storage www.arinox.ai uses, why, and how to change your choices.',
-  updated: '27 November 2026',
-  intro: 'This policy lists every cookie and browser-storage item used on www.arinox.ai. Only the necessary item is set before you choose. Everything else needs your consent, which you can change or withdraw at any time.',
+  updated: '22 December 2026',
+  intro: 'This policy lists every cookie and browser-storage item used on www.arinox.ai. Only the necessary items are used before you choose. Everything else needs your consent, which you can change or withdraw at any time.',
   change: 'Change your choices',
   sections: [
     {
       title: '1. How consent works',
       paras: [
-        'When you first visit, a panel asks you to accept all, reject all, or choose by category. The three options carry equal weight. Until you choose, only the necessary item below is used and nothing is sent to Microsoft or Google.',
+        'When you first visit, a panel asks you to accept all, reject all, or choose by category. The three options carry equal weight. Until you choose, only the necessary items below are used and nothing is sent to Microsoft or Google.',
         'Your choice is stored in a first-party cookie named arinox_consent for 180 days, after which we ask again. We also ask again whenever this policy changes. If your browser sends a Global Privacy Control signal and you have not chosen yet, we treat it as "Reject all" and do not show the panel; you can still opt in through Cookie settings.',
         'As proof of consent we keep a record of each choice on our server: the policy version, the choices, where you made them (panel, settings or the privacy signal), the time, your browser’s user agent and a one-way hash of your IP address (never the address itself). Records are deleted after 13 months.',
         'You can change your mind at any time using "Cookie settings" in the site footer or the button below. Withdrawing analytics consent stops Clarity and Google Analytics immediately and we delete their cookies from this site (see section 4 for the ones Microsoft sets on its own domain).',
@@ -87,7 +87,7 @@ export const cookiesPage = {
     {
       title: '2. Categories',
       list: [
-        ['Necessary', 'Always on. Remembers your consent choice and keeps your first-visit campaign source for the length of a browser session.'],
+        ['Necessary', 'Always on. Remembers your consent choice and, until you close the tab, keeps where you came from, your roadmap answers and whether a page has just reloaded.'],
         ['Functional', 'Optional. Stores your in-progress roadmap answers in this browser for 30 days. When off, answers are kept only for the current tab session, as before.'],
         ['Analytics', 'Optional. Microsoft Clarity session recordings and heatmaps (Clarity masks form input by default), and Google Analytics visit and page-view statistics, loaded through Google Tag Manager. Both are loaded only after you consent. Advertising storage stays off.'],
       ],
@@ -119,8 +119,10 @@ export const cookieTable = {
   head: ['Name', 'Provider', 'Purpose', 'Category', 'Duration'],
   rows: [
     ['arinox_consent', 'Arinox (first party)', 'Stores your cookie choice, the policy version and when you chose', 'Necessary', '180 days'],
-    ['arinox.attribution (sessionStorage)', 'Arinox (first party)', 'Remembers the campaign source (UTM) that first brought you here, so an enquiry carries it. Never sent until you submit a form', 'Necessary', 'Until you close the tab'],
+    ['arinox.attribution (sessionStorage)', 'Arinox (first party)', 'Remembers the site, page and campaign tags or Google ad click ID that first brought you here, so an enquiry carries it. Never sent until you submit a form', 'Necessary', 'Until you close the tab'],
     ['arinox-discovery-answers (sessionStorage)', 'Arinox (first party)', 'Keeps roadmap answers while you move around the site in the same tab', 'Necessary', 'Until you close the tab'],
+    ['arinox-intake-done (sessionStorage)', 'Arinox (first party)', 'Remembers that you have sent your roadmap answers, so we do not ask again', 'Necessary', 'Until you close the tab'],
+    ['arinox-reloaded-at (sessionStorage)', 'Arinox (first party)', 'Stops a page reloading more than once when the site has just been updated', 'Necessary', 'Until you close the tab'],
     ['arinox-discovery-answers (localStorage)', 'Arinox (first party)', 'Keeps roadmap answers between visits', 'Functional', '30 days'],
     ['_clck', 'Microsoft Clarity', 'Persists the Clarity user ID and preferences', 'Analytics', '1 year (per Microsoft)'],
     ['_clsk', 'Microsoft Clarity', 'Connects page views into one session recording', 'Analytics', '1 day (per Microsoft)'],

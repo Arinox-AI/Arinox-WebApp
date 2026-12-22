@@ -113,7 +113,7 @@ export function InquiryForm({
       <div id={id} role="status" className={`${className} scroll-mt-24`}>
         <p className="eyebrow text-ember-deep">{sentCopy?.eyebrow || 'Received'}</p>
         <h3 className="mt-3 font-display text-2xl tracking-[-0.01em]">{sentCopy?.heading || 'The team has your request.'}</h3>
-        <p className="mt-3 max-w-md text-[15.5px] leading-relaxed text-ink-soft">
+        <p className="mt-3 max-w-md text-[0.96875rem] leading-relaxed text-ink-soft">
           {sentCopy?.body || success || 'Request received — we’ll email your copy shortly. It comes from a person, not a mailing robot.'}
         </p>
         {/* They just reached us: the best moment to ask for the intake,
@@ -128,7 +128,7 @@ export function InquiryForm({
         />
         <button
           onClick={() => setSent(false)}
-          className="mt-6 font-mono text-[12px] uppercase tracking-[0.1em] text-ember-deep hover:opacity-75"
+          className="mt-6 font-mono text-[0.75rem] uppercase tracking-[0.1em] text-ember-deep hover:opacity-75"
         >
           Send another message
         </button>
@@ -155,8 +155,8 @@ export function InquiryForm({
        attributes stay for semantics and screen readers. */
     <form id={id} onSubmit={handleSubmit} noValidate className={`${className} scroll-mt-24`}>
       <p className={`eyebrow ${heading ? 'text-ember-deep' : 'text-ink-faint'}`}>{label}</p>
-      {heading ? <h3 className="mt-3 font-display text-[24px] leading-tight tracking-[-0.01em] md:text-[28px]">{heading}</h3> : null}
-      {note ? <p className="mt-3 text-[14.5px] leading-relaxed text-ink-soft">{note}</p> : null}
+      {heading ? <h3 className="mt-3 font-display text-[1.5rem] leading-tight tracking-[-0.01em] md:text-[1.75rem]">{heading}</h3> : null}
+      {note ? <p className="mt-3 text-[0.90625rem] leading-relaxed text-ink-soft">{note}</p> : null}
 
       <div className="mt-7">
         <ContactFields fields={fields} values={values} onChange={handleChange} errors={errors} />
@@ -176,7 +176,7 @@ export function InquiryForm({
       )}
 
       {intent === 'pricing' && pricingSurvey && !lockIntent ? (
-        <p className="mt-3 text-[13.5px] text-ink-soft">
+        <p className="mt-3 text-[0.84375rem] text-ink-soft">
           {pricingSurvey.lead}{' '}
           <Link to={pricingSurvey.to} className="font-medium text-ember-deep underline underline-offset-2 hover:text-ink">
             {pricingSurvey.link}
@@ -204,7 +204,7 @@ export function InquiryForm({
           className={`${fieldCls} resize-y`}
         />
         {errors.message ? (
-          <span role="alert" className="mt-2 block font-mono text-[11px] uppercase tracking-[0.08em] text-ember-deep">
+          <span role="alert" className="mt-2 block font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-ember-deep">
             {errors.message}
           </span>
         ) : null}
@@ -227,8 +227,8 @@ export function InquiryForm({
       <Button type="submit" variant="ember" disabled={loading} className="mt-8 w-full sm:w-auto">
         {loading ? 'Sending…' : cta}
       </Button>
-      {foot ? <p className="mt-4 text-[12.5px] leading-relaxed text-ink-faint">{foot}</p> : null}
-      <p className="mt-4 text-[12.5px] leading-relaxed text-ink-faint">
+      {foot ? <p className="mt-4 text-[0.78125rem] leading-relaxed text-ink-faint">{foot}</p> : null}
+      <p className="mt-4 text-[0.78125rem] leading-relaxed text-ink-faint">
         By sending this you consent to our{' '}
         <Link to="/privacy" className="text-ember-deep underline underline-offset-2 hover:text-ink">Privacy Policy</Link>.
         We use your details only to reply to you.

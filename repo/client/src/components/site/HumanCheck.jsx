@@ -38,7 +38,7 @@ const HumanCheck = ({ onToken }) => {
         if (cancelled || !ref.current) return;
         widgetId = t.render(ref.current, {
           sitekey: SITE_KEY,
-          theme: 'light',
+          theme: 'dark',
           callback: (token) => onToken?.(token),
           'expired-callback': () => onToken?.(null),
           'error-callback': () => onToken?.(null),

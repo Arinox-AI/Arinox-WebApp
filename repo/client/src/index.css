@@ -5,7 +5,7 @@
 /* ═══════════════════════════════════════════════════════════
    ARINOX, Paper editorial design system
    Paper #FCFAF7 · Ink #2A2724 · Hairline #E6E0D8
-   Newsreader (display) · Switzer (body) · IBM Plex Mono (labels)
+   Geist (display and body) · IBM Plex Mono (labels)
    Restraint first: hairlines, whitespace, almost no decoration.
    ═══════════════════════════════════════════════════════════ */
 
@@ -36,9 +36,9 @@
   body {
     background-color: rgb(var(--color-bg));
     color: rgb(var(--color-text));
-    font-family: 'Switzer', system-ui, -apple-system, sans-serif;
+    font-family: 'Geist', system-ui, -apple-system, sans-serif;
     font-weight: 400;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.6;
     overflow-x: hidden;
     width: 100%;
@@ -50,9 +50,9 @@
   #root { overflow-x: hidden; width: 100%; }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Newsreader', Georgia, serif;
-    font-weight: 400;
-    letter-spacing: -0.015em;
+    font-family: 'Geist', system-ui, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.03em;
     color: rgb(var(--color-text));
     text-wrap: balance;
     line-height: 1.15;
@@ -64,14 +64,14 @@
   ::selection { background: rgba(232, 89, 12, 0.16); color: rgb(var(--color-text)); }
 
   ::-webkit-scrollbar { width: 10px; }
-  ::-webkit-scrollbar-track { background: rgb(var(--color-bg)); }
-  ::-webkit-scrollbar-thumb { background: #DDD7CE; border-radius: 5px; border: 2px solid rgb(var(--color-bg)); }
-  ::-webkit-scrollbar-thumb:hover { background: #C9C2B8; }
-  * { scrollbar-width: thin; scrollbar-color: #DDD7CE rgb(var(--color-bg)); }
+  ::-webkit-scrollbar-track { background: var(--color-void); }
+  ::-webkit-scrollbar-thumb { background: #3a3a40; border-radius: 5px; border: 2px solid var(--color-void); }
+  ::-webkit-scrollbar-thumb:hover { background: #55555c; }
+  * { scrollbar-width: thin; scrollbar-color: #3a3a40 var(--color-void); }
 }
 
 /* ─── Type ───────────────────────────────────────────────── */
-.font-display { font-family: 'Newsreader', Georgia, serif; }
+.font-display { font-family: 'Geist', system-ui, sans-serif; }
 
 /* ─── Rules ──────────────────────────────────────────────── */
 /* Section header row, small label + hairline, no decoration */
@@ -134,25 +134,27 @@
 .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
-/* Skip link */
+/* Skip link: first stop for the keyboard, unseen until it has focus */
 .skip-link {
-  position: absolute;
-  left: -9999px;
+  position: fixed;
   top: 0.75rem;
+  left: 0.75rem;
   z-index: 999;
-  background: #2A2724;
-  color: #FCFAF7;
-  padding: 0.6rem 1rem;
-  border-radius: 9999px;
-  font-size: 0.85rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 12px;
+  background: #ff6301;
+  color: #0b0b0d;
+  font-weight: 500;
+  transform: translateY(-200%);
 }
-.skip-link:focus { left: 0.75rem; }
+.skip-link:focus { transform: none; }
+#main:focus { outline: none; }
 
 /* ─── Guards ─────────────────────────────────────────────── */
 section, header, footer, nav, main { max-width: 100vw; }
 
-@media (max-width: 639px) {
-  input, textarea, select { font-size: 16px !important; }
+@media (max-width: 39.99rem) {
+  input, textarea, select { font-size: max(16px, 1rem) !important; }
 }
 
 /* ─── Reduced motion ─────────────────────────────────────── */
@@ -179,18 +181,18 @@ h1.font-bold, h2.font-bold, h1.font-extrabold, h2.font-extrabold, h3.font-bold, 
 
 /* ═══════════════════════════════════════════════════════════
    HANDOFF V3, paper + void + ember
-   Newsreader (display) · Switzer (body) · IBM Plex Mono (labels)
+   Geist (display and body) · IBM Plex Mono (labels)
    A few legacy base-layer rules above remain (used by dev-only concept pages).
    ═══════════════════════════════════════════════════════════ */
 
 :root {
-  --color-paper: #e7e4de;
-  --color-paper-0: #efede8;
-  --color-paper-2: #dcd9d2;
+  --color-paper: #fdfcf9;
+  --color-paper-0: #fffefc;
+  --color-paper-2: #f5f3ec;
   --color-ink: #17171a;
   --color-ink-soft: #5b5b60;
   --color-ink-faint: #5f5f67;
-  --color-line: #d3d0c9;
+  --color-line: #e8e5dd;
   --color-void: #0b0b0d;
   --color-void-2: #17171a;
   --color-carbon: #212125;
@@ -201,8 +203,8 @@ h1.font-bold, h2.font-bold, h1.font-extrabold, h2.font-extrabold, h3.font-bold, 
   --color-tint: #ffe8d9;
   --color-ghost: #a39d99;
 
-  --font-display: 'Newsreader', Georgia, serif;
-  --font-body: 'Switzer', system-ui, -apple-system, sans-serif;
+  --font-display: 'Geist', system-ui, sans-serif;
+  --font-body: 'Geist', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
@@ -210,20 +212,20 @@ body {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.55;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.015em;
+  font-weight: 500;
+  letter-spacing: -0.03em;
   color: var(--color-ink);
   line-height: 1.12;
   text-wrap: balance;
 }
 
-::selection { background: var(--color-tint); }
+::selection { background: var(--color-tint); color: var(--color-ink); }
 
 /* Tabular numbers for data */
 .num { font-variant-numeric: tabular-nums; }
@@ -231,7 +233,7 @@ h1, h2, h3, h4, h5, h6 {
 /* Eyebrow label, mono uppercase, tight tracking */
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -240,7 +242,7 @@ h1, h2, h3, h4, h5, h6 {
 /* Mono chrome button/label */
 .chip {
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 0.78125rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -252,7 +254,7 @@ h1, h2, h3, h4, h5, h6 {
   position: relative;
   border-radius: var(--radius-card, 8px);
   border: 1px solid var(--color-line);
-  background: linear-gradient(180deg, #efede8 0%, #ebe9e4 100%);
+  background: linear-gradient(180deg, #fffefc 0%, #fbfaf6 100%);
   transition:
     border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),

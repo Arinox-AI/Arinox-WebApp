@@ -1,7 +1,8 @@
 import { Img } from '../ui/Img'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { AnimatePresence, m as motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m as motion } from 'framer-motion'
+import { useReducedMotion } from '../../lib/useReducedMotion'
 import { Play, X } from 'lucide-react'
 
 /**
@@ -62,7 +63,7 @@ export function VideoEmbed({ id, title, duration, poster }) {
             <Play size={22} strokeWidth={2} className="translate-x-[2px]" fill="currentColor" aria-hidden />
           </span>
         </span>
-        <span className="mt-3 flex items-center justify-between gap-4 font-mono text-[11.5px] uppercase tracking-[0.1em] text-ink-faint">
+        <span className="mt-3 flex items-center justify-between gap-4 font-mono text-[0.71875rem] uppercase tracking-[0.1em] text-ink-faint">
           <span className="text-ink transition-colors group-hover:text-ember-deep">Watch the film</span>
           {duration && <span className="num">{duration}</span>}
         </span>
@@ -92,14 +93,14 @@ export function VideoEmbed({ id, title, duration, poster }) {
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="mb-3 flex items-center justify-between gap-4">
-                  <p className="font-mono text-[11.5px] uppercase tracking-[0.1em] text-ghost">
+                  <p className="font-mono text-[0.71875rem] uppercase tracking-[0.1em] text-ghost">
                     {title}{duration ? ` · ${duration}` : ''}
                   </p>
                   <button
                     ref={closeRef}
                     type="button"
                     onClick={() => setOpen(false)}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/25 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-phos transition-colors hover:border-white/70"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/25 px-3.5 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-phos transition-colors hover:border-white/70"
                   >
                     Close <X size={14} strokeWidth={2} aria-hidden />
                   </button>

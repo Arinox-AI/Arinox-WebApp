@@ -10,14 +10,14 @@ export function Testimonials({ items }) {
       <div className="grid gap-6 md:grid-cols-3">
         {items.map((t) => (
           <figure key={t.company} className="card-light flex flex-col p-8">
-            <span className="font-display text-[64px] leading-[0.6] text-ember" aria-hidden>“</span>
-            <blockquote className="mt-4 flex-1 text-[16.5px] leading-[1.65] text-ink">{t.quote}</blockquote>
+            <span className="font-display text-[4rem] leading-[0.6] text-ember" aria-hidden>“</span>
+            <blockquote className="mt-4 flex-1 text-[1.03125rem] leading-[1.65] text-ink">{t.quote}</blockquote>
             <figcaption className="mt-8 flex items-center justify-between gap-4 border-t border-line pt-5">
               <span className="min-w-0">
                 {(t.name || t.role) && (
-                  <span className="block text-[14px] font-medium">{[t.name, t.role].filter(Boolean).join(', ')}</span>
+                  <span className="block text-[0.875rem] font-medium">{[t.name, t.role].filter(Boolean).join(', ')}</span>
                 )}
-                <span className="block font-mono text-[11.5px] uppercase tracking-[0.1em] text-ink-faint">{t.company}</span>
+                <span className="block font-mono text-[0.71875rem] uppercase tracking-[0.1em] text-ink-faint">{t.company}</span>
               </span>
               {t.logo && (
                 <img

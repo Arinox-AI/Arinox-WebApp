@@ -13,8 +13,8 @@ export function ContactDetails() {
     <div id="reach-us" className="mx-auto max-w-6xl px-7 pb-16 md:pb-24">
       <div className="border-t border-ink/80 pt-5">
         <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:gap-8">
-          <p className="shrink-0 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint md:w-[220px]">{reachUs.eyebrow}</p>
-          <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[15px]">
+          <p className="shrink-0 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-ink-faint md:w-[220px]">{reachUs.eyebrow}</p>
+          <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[0.9375rem]">
             <a href={`mailto:${company.email}`} className={linkCls}>{company.email}</a>
             <span className="text-ink-faint" aria-hidden>·</span>
             <a href={company.linkedin} target="_blank" rel="noopener noreferrer" className={linkCls}>
@@ -23,8 +23,8 @@ export function ContactDetails() {
           </p>
         </div>
         <div className="mt-3 flex flex-col gap-1 border-t border-line pt-3 md:flex-row md:items-baseline md:gap-8">
-          <p className="shrink-0 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint md:w-[220px]">{reachUs.offices}</p>
-          <p className="text-[13.5px] leading-relaxed text-ink-soft">
+          <p className="shrink-0 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-ink-faint md:w-[220px]">{reachUs.offices}</p>
+          <p className="text-[0.84375rem] leading-relaxed text-ink-soft">
             {cities.map(({ city, note }, i) => (
               <Fragment key={city}>
                 {i > 0 ? ' ' : null}

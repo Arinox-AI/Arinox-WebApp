@@ -1,6 +1,6 @@
 import SEO from '../components/ui/SEO';
 import { Label } from '../components/site/Layout';
-import { HalftoneBackground } from '../components/site/HalftoneBackground';
+import { PageField } from '../components/site/PageField';
 import { Button } from '../components/site/Button';
 
 /* 404 — same hero recipe as every page: halftone, hairline, serif headline.
@@ -12,14 +12,13 @@ const NotFound = () => (
       description="This page left the perimeter. Head back to arinox.ai."
       noindex
     />
+    <div className="hm-dark hm-lost">
 
     <section className="relative overflow-hidden border-b border-line px-7 pb-20 pt-20 md:pt-28">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-56 opacity-70" aria-hidden>
-        <HalftoneBackground dotSize={4} spacing={20} dotColor="#ff6301" opacity={0.35} gradient={{ type: 'linear', angle: 90 }} />
-      </div>
+      <PageField shape="number" text="404" />
       <div className="relative mx-auto max-w-[68.5rem]">
         <Label>404</Label>
-        <h1 className="mt-5 max-w-3xl font-display text-[44px] leading-[1.04] tracking-[-0.025em] md:text-[64px]">
+        <h1 className="mt-5 max-w-3xl font-display text-[2.75rem] leading-[1.04] tracking-[-0.025em] md:text-[4rem]">
           This page left the <span className="italic text-ember">perimeter.</span>
         </h1>
         <p className="mt-6 max-w-[560px] text-lg leading-relaxed text-ink-soft">
@@ -32,6 +31,7 @@ const NotFound = () => (
         </div>
       </div>
     </section>
+    </div>
   </>
 );
 

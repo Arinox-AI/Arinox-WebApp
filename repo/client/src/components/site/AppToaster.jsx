@@ -8,9 +8,9 @@ export function AppToaster() {
       position="top-right"
       toastOptions={{
         style: {
-          background: '#FFFDF9',
-          color: '#1F1A12',
-          border: '1px solid #DDD8CF',
+          background: '#1b1b1f',
+          color: '#f4ede8',
+          border: '1px solid #3a3a40',
           fontWeight: 500,
         },
       }}

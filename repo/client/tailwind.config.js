@@ -2,16 +2,18 @@
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
+    /* In rem, so a visitor who sets larger text also gets the roomier, simpler layout sooner */
+    screens: { sm: '40rem', md: '48rem', lg: '64rem', xl: '80rem', '2xl': '96rem' },
     extend: {
       colors: {
         /* Handoff v3 — paper + void + ember */
-        paper: '#e7e4de', /* toned down 2026-11-26 (LCD glare); was #f2f2f0 */
-        'paper-0': '#efede8', /* raised surfaces - replaces pure white */
-        'paper-2': '#dcd9d2',
+        paper: '#fdfcf9', /* cream white 2026-12-22, on request */
+        'paper-0': '#fffefc', /* raised surfaces - replaces pure white */
+        'paper-2': '#f5f3ec',
         ink: '#17171a',
         'ink-soft': '#5b5b60',
         'ink-faint': '#5f5f67',
-        line: '#d3d0c9',
+        line: '#e8e5dd',
         void: '#0b0b0d',
         'void-2': '#17171a',
         carbon: '#212125',
@@ -26,9 +28,9 @@ export default {
         'success-tint': '#eaf7f2',
       },
       fontFamily: {
-        body:    ['Switzer', 'system-ui', '-apple-system', 'sans-serif'],
-        sans:    ['Switzer', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['Newsreader', 'Georgia', 'serif'],
+        body:    ['"Geist"', 'system-ui', '-apple-system', 'sans-serif'],
+        sans:    ['"Geist"', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['"Geist"', 'system-ui', 'sans-serif'],
         mono:    ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
       borderRadius: {

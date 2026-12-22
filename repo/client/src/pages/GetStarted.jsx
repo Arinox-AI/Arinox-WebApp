@@ -20,6 +20,7 @@ const GetStarted = () => {
         canonical="https://www.arinox.ai/get-started"
         noindex={key !== ''}
       />
+      <div className="hm-dark">
       <div className="pt-6 md:pt-10">
         <ClientIntake
           key={key}
@@ -31,6 +32,7 @@ const GetStarted = () => {
         />
       </div>
       <ContactDetails />
+      </div>
     </>
   )
 }

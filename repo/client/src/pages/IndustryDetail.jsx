@@ -1,29 +1,28 @@
+import { PauseMotion } from '../components/site/PageField';
+import { SceneFilm } from '../components/site/SceneFilm';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowDown, ChevronDown } from 'lucide-react';
-import SEO from '../components/ui/SEO';
+import SEO, { serviceJsonLd } from '../components/ui/SEO';
+import { Img } from '../components/ui/Img';
 import { Button } from '../components/site/Button';
 import { Perimeter } from '../components/site/Perimeter';
 import { industryList, getIndustry, caseSlug } from '../data/industryProfiles';
 import { metricBasis } from '../data/caseStudies';
+import { industryScene } from '../data/industryScenes';
 
 /* ─── Industry page (/industry/:id) ─────────────────────────
-   Design idea: "inside the perimeter". Arinox sells AI that stays inside
-   the client's walls, so the page's one motif is the perimeter bracket:
-   thin corner marks that frame what matters (the figures, each case's
-   facts). Around it:
-   - a dark hero with the industry name set huge and faint behind the
-     headline (type as the graphic; no images)
-   - deployments as a numbered grid
-   - each case told as before → after: the challenge and the result as two
-     contrasting panels, then what we built
-   - a dark close
-   All CSS: no images, no animation, no client JS beyond routing. The
-   architecture folds with native <details>, so every word is in the HTML. */
+   The industry's own 3D scene opens the page, then its real figures, the
+   list of what we have built, each case told as challenge and outcome, and
+   a close. The architecture folds with native <details>, so every word is
+   in the HTML. */
+
+/* The words people search with, where our short label is an abbreviation */
+const SEARCH_NAME = { bfsi: 'Banking & Financial Services', fmcg: 'FMCG & Consumer Goods' };
 
 const List = ({ items }) => (
   <ul className="space-y-1.5">
     {items.map((p) => (
-      <li key={p} className="flex gap-2.5 text-[15px] leading-relaxed text-ink-soft">
+      <li key={p} className="flex gap-2.5 text-[0.9375rem] leading-relaxed text-ink-soft">
         <span className="mt-[11px] h-px w-2.5 shrink-0 bg-ember" aria-hidden />
         {p}
       </li>
@@ -31,9 +30,7 @@ const List = ({ items }) => (
   </ul>
 );
 
-const num = (i) => String(i + 1).padStart(2, '0');
-
-const Story = ({ c, index }) => {
+const Story = ({ c }) => {
   const { metrics = [], architecture = [], capabilities = [] } = c;
   const slug = caseSlug(c.title);
   const notes = c.agentNote ? c.agentNote.split(' · ') : [];
@@ -41,12 +38,11 @@ const Story = ({ c, index }) => {
 
   return (
     <article id={slug} className="scroll-mt-24 border-t border-ink/80 py-12 md:py-16">
-      {/* Header: numeral, title, agent */}
-      <header className="grid items-end gap-x-8 gap-y-3 md:grid-cols-[auto_1fr]">
-        <span className="num font-display text-[72px] leading-[0.8] tracking-[-0.04em] text-ember md:text-[104px]">{num(index)}</span>
-        <div className="pb-1">
-          {c.agent && <p className="font-mono text-[11.5px] uppercase tracking-[0.14em] text-ember-deep">{c.agent}</p>}
-          <h3 className="mt-2 font-display text-[30px] leading-[1.06] tracking-[-0.02em] md:text-[42px]">{c.title}</h3>
+      {/* Header: agent, title */}
+      <header>
+        <div>
+          {c.agent && <p className="font-mono text-[0.71875rem] uppercase tracking-[0.14em] text-ember-deep">{c.agent}</p>}
+          <h3 className="mt-2 font-display text-[1.875rem] leading-[1.06] tracking-[-0.02em] md:text-[2.625rem]">{c.title}</h3>
         </div>
       </header>
 
@@ -55,35 +51,35 @@ const Story = ({ c, index }) => {
           {/* The challenge and the outcome, side by side (original labels) */}
           <div className="grid items-stretch gap-4 md:grid-cols-2">
             <div className="rounded-card border border-line bg-white p-6">
-              <h4 className="font-sans text-[13px] font-semibold uppercase tracking-[0.08em] text-ink-faint">The challenge</h4>
-              <p className="mt-3 text-[16px] leading-relaxed text-ink-soft">{c.problem}</p>
+              <h4 className="font-sans text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-ink-faint">The challenge</h4>
+              <p className="mt-3 text-[1rem] leading-relaxed text-ink-soft">{c.problem}</p>
             </div>
             <div className="rounded-card bg-void p-6 text-white">
-              <h4 className="font-sans text-[13px] font-semibold uppercase tracking-[0.08em] text-ember">Outcome</h4>
-              <p className="mt-3 text-[16px] leading-relaxed text-phos">{c.outcome}</p>
+              <h4 className="font-sans text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-ember">Outcome</h4>
+              <p className="mt-3 text-[1rem] leading-relaxed text-phos">{c.outcome}</p>
             </div>
           </div>
 
           {c.how && (
             <div className="mt-8 grid gap-x-8 gap-y-2 md:grid-cols-[140px_1fr]">
-              <h4 className="font-sans text-[15px] font-semibold text-ink">How it works</h4>
-              <p className="max-w-[68ch] text-[16.5px] leading-relaxed text-ink">{c.how}</p>
+              <h4 className="font-sans text-[0.9375rem] font-semibold text-ink">How it works</h4>
+              <p className="max-w-[68ch] text-[1.03125rem] leading-relaxed text-ink">{c.how}</p>
             </div>
           )}
 
           {hasDetail && (
             <details className="group mt-8 border-y border-line">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-sans text-[15px] font-semibold text-ink transition-colors hover:text-ember-deep [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-sans text-[0.9375rem] font-semibold text-ink transition-colors hover:text-ember-deep [&::-webkit-details-marker]:hidden">
                 {[architecture.length && 'Capability architecture', capabilities.length && 'Capabilities', c.integrations && 'Deployment'].filter(Boolean).join(' · ')}
                 <ChevronDown size={18} strokeWidth={2} className="shrink-0 text-ember transition-transform group-open:rotate-180" aria-hidden />
               </summary>
               <div className="space-y-7 pb-7 pt-2">
                 {architecture.length > 0 && (
                   <div className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
-                    <h5 className="font-mono text-[11px] uppercase tracking-[0.12em] text-ember-deep sm:col-span-2">Capability architecture</h5>
+                    <h5 className="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-ember-deep sm:col-span-2">Capability architecture</h5>
                     {architecture.map((a) => (
                       <div key={a.title}>
-                        <h5 className="font-sans text-[15px] font-semibold text-ink">{a.title}</h5>
+                        <h5 className="font-sans text-[0.9375rem] font-semibold text-ink">{a.title}</h5>
                         <div className="mt-2"><List items={a.points} /></div>
                       </div>
                     ))}
@@ -91,14 +87,14 @@ const Story = ({ c, index }) => {
                 )}
                 {capabilities.length > 0 && (
                   <div>
-                    <h5 className="font-sans text-[15px] font-semibold text-ink">Capabilities</h5>
+                    <h5 className="font-sans text-[0.9375rem] font-semibold text-ink">Capabilities</h5>
                     <div className="mt-2"><List items={capabilities} /></div>
                   </div>
                 )}
                 {c.integrations && (
                   <div>
-                    <h5 className="font-sans text-[15px] font-semibold text-ink">Deployment</h5>
-                    <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{c.integrations}</p>
+                    <h5 className="font-sans text-[0.9375rem] font-semibold text-ink">Deployment</h5>
+                    <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-soft">{c.integrations}</p>
                   </div>
                 )}
               </div>
@@ -112,7 +108,7 @@ const Story = ({ c, index }) => {
             {notes.length > 0 && (
               <ul className="space-y-1.5">
                 {notes.map((n) => (
-                  <li key={n} className="flex gap-2.5 text-[14px] leading-snug text-ink-soft">
+                  <li key={n} className="flex gap-2.5 text-[0.875rem] leading-snug text-ink-soft">
                     <span className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full bg-ember" aria-hidden />
                     {n}
                   </li>
@@ -125,21 +121,21 @@ const Story = ({ c, index }) => {
                   const basis = metricBasis[m.basis];
                   const long = String(m.value).length > 7;
                   return (
-                    <div key={m.label}>
-                      <dd className={`num font-display leading-none tracking-[-0.02em] text-ink ${long ? 'text-[22px]' : 'text-[34px]'}`}>{m.value}</dd>
-                      <dt className="mt-1.5 text-[14px] leading-snug text-ink-soft">{m.label}</dt>
+                    <div key={m.label} className="flex flex-col">
+                      <dt className="mt-1.5 text-[0.875rem] leading-snug text-ink-soft">{m.label}</dt>
+                      <dd className={`num order-first font-display leading-none tracking-[-0.02em] text-ink ${long ? 'text-[1.375rem]' : 'text-[2.125rem]'}`}>{m.value}</dd>
                       {basis && (
-                        <p className="mt-0.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-ink-faint" title={basis.title}>{basis.tag}</p>
+                        <dd className="mt-0.5 font-mono text-[0.65625rem] uppercase tracking-[0.1em] text-ink-faint" title={basis.title}>{basis.tag}</dd>
                       )}
                     </div>
                   );
                 })}
               </dl>
             )}
-            {c.proofNote && <p className="mt-5 text-[12.5px] leading-relaxed text-ink-faint">{c.proofNote}</p>}
+            {c.proofNote && <p className="mt-5 text-[0.78125rem] leading-relaxed text-ink-faint">{c.proofNote}</p>}
             <Link
               to={`/case-studies/${slug}`}
-              className="mt-6 flex items-center justify-between border-t border-line pt-4 font-sans text-[14px] font-semibold text-ember-deep transition-colors hover:text-ink"
+              className={`flex items-center justify-between font-sans text-[0.875rem] font-semibold text-ember-deep transition-colors hover:text-ink ${notes.length || metrics.length || c.proofNote ? 'mt-6 border-t border-line pt-4' : ''}`}
             >
               Read the full case
               <ArrowRight size={15} strokeWidth={2.2} aria-hidden />
@@ -158,8 +154,8 @@ const IndustryDetail = () => {
   if (!industry) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-7 text-center">
-        <h1 className="font-display text-[30px] leading-tight tracking-[-0.01em] md:text-[36px]">Industry not found.</h1>
-        <Link to="/case-studies" className="inline-flex items-center gap-2 py-3 text-[14px] font-medium text-ember-deep hover:text-ink">
+        <h1 className="font-display text-[1.875rem] leading-tight tracking-[-0.01em] md:text-[2.25rem]">Industry not found.</h1>
+        <Link to="/case-studies" className="inline-flex items-center gap-2 py-3 text-[0.875rem] font-medium text-ember-deep hover:text-ink">
           <ArrowLeft size={15} strokeWidth={2.2} />
           All industries
         </Link>
@@ -167,8 +163,7 @@ const IndustryDetail = () => {
     );
   }
 
-  const { label, regHook, summary, meta, useCases, highlights } = industry;
-  const position = industryList.findIndex((s) => s.id === industry.id);
+  const { label, regHook, summary, meta, useCases, highlights, record } = industry;
   const others = industryList.filter((s) => s.id !== industry.id);
   const constraints = regHook.split(' · ').map((s) => s.charAt(0).toUpperCase() + s.slice(1));
   const url = `https://www.arinox.ai/industry/${industry.id}`;
@@ -176,17 +171,13 @@ const IndustryDetail = () => {
   return (
     <>
       <SEO
-        title={`${label} | Arinox AI`}
+        title={`AI for ${SEARCH_NAME[id] || label} | Arinox AI`}
         description={meta}
         canonical={url}
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'WebPage',
-          name: `Private AI for ${label}`,
-          description: summary,
-          url,
-          isPartOf: { '@type': 'WebSite', name: 'Arinox AI', url: 'https://www.arinox.ai' },
-          mainEntity: {
+        breadcrumbs={[{ name: 'Industries', url: 'https://www.arinox.ai/case-studies' }]}
+        jsonLd={[
+          serviceJsonLd({ name: `Private AI for ${label}`, description: summary, url, serviceType: 'AI infrastructure and agents' }),
+          {
             '@type': 'ItemList',
             name: `${label} case studies`,
             itemListElement: useCases.map((c, i) => ({
@@ -196,96 +187,77 @@ const IndustryDetail = () => {
               url: `https://www.arinox.ai/case-studies/${caseSlug(c.title)}`,
             })),
           },
-          breadcrumb: {
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Industries', item: 'https://www.arinox.ai/case-studies' },
-              { '@type': 'ListItem', position: 2, name: label, item: url },
-            ],
-          },
-        }}
+        ]}
       />
 
-      {/* Hero — light, same pattern as the Products pages */}
-      <section className="relative overflow-hidden border-b border-line px-7 pt-10 md:pt-14">
-        <div className="relative mx-auto max-w-6xl">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-sans text-[13.5px] text-ink-soft">
-            <Link to="/case-studies" className="transition-colors hover:text-ink">Industries</Link>
-            <span aria-hidden>/</span>
-            <span className="text-ink">{label}</span>
-          </nav>
-
-          <div className="mt-10 grid gap-x-16 gap-y-12 pb-14 lg:grid-cols-[1fr_340px] lg:items-end md:pb-20">
-            <div>
-              <p className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.16em] text-ember-deep">
-                <span className="num">{num(position)} / {num(industryList.length - 1)}</span>
-                <span className="h-px w-8 bg-ember/60" aria-hidden />
-                {label}
-              </p>
-              <h1 className="mt-5 max-w-[15ch] font-display text-[46px] leading-[1.04] tracking-[-0.025em] md:text-[68px]">
-                {industry.h1Lead} <span className="text-ember">{industry.h1Accent}</span>
-              </h1>
-              <p className="mt-7 max-w-[56ch] text-[18px] leading-relaxed text-ink-soft">{summary}</p>
-              <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
-                <Button to="/contact" variant="ember">Book a call</Button>
-                <a href="#built" className="inline-flex items-center gap-2 font-sans text-[15px] font-medium text-ink transition-colors hover:text-ember-deep">
-                  See what we have built
-                  <ArrowDown size={15} strokeWidth={2.2} aria-hidden />
-                </a>
-              </div>
-            </div>
-
-            {highlights.length > 0 && (
-              <Perimeter className="bg-white px-7 py-6">
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint">Selected figures</p>
-                <dl className="mt-5 space-y-6">
-                  {highlights.map((m) => (
-                    <div key={m.label}>
-                      <dd className="num font-display text-[44px] leading-none tracking-[-0.025em] text-ink">{m.value}</dd>
-                      <dt className="mt-2 text-[14px] leading-snug text-ink-soft">{m.label}</dt>
-                      {m.tag && (
-                        <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.1em] text-ink-faint" title={metricBasis[m.basis]?.title}>
-                          {m.tag}
-                        </p>
-                      )}
-                    </div>
-                  ))}
-                </dl>
-              </Perimeter>
-            )}
-          </div>
-
-          {/* Operating constraints strip */}
-          <div className="relative flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line py-5">
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint">Regulatory context</span>
-            {constraints.map((t, i) => (
-              <span key={t} className="flex items-center gap-6 font-sans text-[15px] text-ink">
-                {i > 0 && <span className="h-3.5 w-px bg-line" aria-hidden />}
-                {t}
-              </span>
-            ))}
+      <div className="hm-dark">
+      <section className="suite-open suite-open--long">
+        <div className="suite-open__scene"><SceneFilm name={industryScene[industry.id]} /></div>
+        <PauseMotion className="pf-pause" />
+        <div className="suite-open__text">
+          <Link to="/case-studies" className="suite-open__back">
+            <ArrowLeft size={15} strokeWidth={2} aria-hidden="true" />
+            All industries
+          </Link>
+          <p className="suite-open__kind">{label}</p>
+          <h1>{industry.h1Lead} {industry.h1Accent}</h1>
+          <p className="suite-open__lead">{summary}</p>
+          <div className="suite-open__acts">
+            <Link className="hm-btn hm-btn--ember" to="/contact">Book a call</Link>
+            <a className="hm-link" href="#built">See what we have built</a>
           </div>
         </div>
+      </section>
+
+      {record && (
+        <section className="ind-record">
+          <div>
+            <Img src={record.logo.src} alt={record.logo.alt} width={87} height={66} />
+            <h2>{record.title}</h2>
+          </div>
+          <dl>
+            {record.facts.map((f) => (
+              <div key={f.k}>
+                <dt>{f.k}</dt>
+                <dd>{f.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      <section className="ind-facts">
+        {highlights.length > 0 && (
+          <dl>
+            {highlights.map((m) => (
+              <div key={m.label}>
+                <dt>{m.label}</dt>
+                <dd className="num">{m.value}</dd>
+                {m.tag && <dd className="ind-tag" title={metricBasis[m.basis]?.title}>{m.tag}</dd>}
+              </div>
+            ))}
+          </dl>
+        )}
+        <p>Regulatory context: {constraints.join(', ')}</p>
       </section>
 
       {/* Overview — numbered grid of deployments */}
       <section id="built" className="scroll-mt-20 px-7 py-16 md:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="max-w-[18ch] font-display text-[34px] leading-[1.05] tracking-[-0.02em] md:text-[48px]">
+            <h2 className="max-w-[18ch] font-display text-[2.125rem] leading-[1.05] tracking-[-0.02em] md:text-[3rem]">
               What we have built for {label}.
             </h2>
           </div>
           <ul className="mt-10 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2">
-            {useCases.map((c, i) => (
+            {useCases.map((c) => (
               <li key={c.title} className="bg-paper">
                 <a href={`#${caseSlug(c.title)}`} className="group flex h-full flex-col p-6 transition-colors hover:bg-white md:p-7">
                   <span className="flex items-start justify-between gap-4">
-                    <span className="num font-display text-[40px] leading-none tracking-[-0.03em] text-ember">{num(i)}</span>
+                    <span className="font-display text-[1.5rem] leading-tight tracking-[-0.015em] text-ink">{c.title}</span>
                     <ArrowDown size={18} strokeWidth={2} className="text-ink-faint transition-colors group-hover:text-ember" aria-hidden />
                   </span>
-                  <span className="mt-6 font-display text-[24px] leading-tight tracking-[-0.015em] text-ink">{c.title}</span>
-                  {c.agent && <span className="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-ember-deep">{c.agent}</span>}
+                  {c.agent && <span className="mt-2 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-ember-deep">{c.agent}</span>}
                 </a>
               </li>
             ))}
@@ -294,11 +266,11 @@ const IndustryDetail = () => {
               <li className="hidden bg-void sm:block">
                 <Link to="/contact" className="group flex h-full flex-col p-6 md:p-7">
                   <Perimeter tone="light" className="flex h-full flex-col justify-between p-5">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember">Not listed here?</span>
-                    <span className="mt-6 font-display text-[24px] leading-tight tracking-[-0.015em] text-phos">
+                    <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-ember">Not listed here?</span>
+                    <span className="mt-6 font-display text-[1.5rem] leading-tight tracking-[-0.015em] text-phos">
                       Bring us your {label} workflow.
                     </span>
-                    <span className="mt-4 inline-flex items-center gap-2 font-sans text-[14px] font-semibold text-phos transition-colors group-hover:text-ember">
+                    <span className="mt-4 inline-flex items-center gap-2 font-sans text-[0.875rem] font-semibold text-phos transition-colors group-hover:text-ember">
                       Book a call
                       <ArrowRight size={15} strokeWidth={2.2} className="transition-transform group-hover:translate-x-0.5" aria-hidden />
                     </span>
@@ -313,7 +285,7 @@ const IndustryDetail = () => {
       {/* The cases */}
       <section className="px-7 pb-8">
         <div className="mx-auto max-w-6xl">
-          {useCases.map((c, i) => <Story key={c.title} c={c} index={i} />)}
+          {useCases.map((c) => <Story key={c.title} c={c} />)}
         </div>
       </section>
 
@@ -321,10 +293,10 @@ const IndustryDetail = () => {
       <section className="relative overflow-hidden bg-void px-7 py-16 text-white md:py-20">
         <div className="relative mx-auto grid max-w-6xl gap-x-16 gap-y-12 lg:grid-cols-[1.1fr_1fr]">
           <div>
-            <h2 className="max-w-[16ch] font-display text-[36px] leading-[1.04] tracking-[-0.025em] text-phos md:text-[52px]">
+            <h2 className="max-w-[16ch] font-display text-[2.25rem] leading-[1.04] tracking-[-0.025em] text-phos md:text-[3.25rem]">
               Talk to us about your <span className="text-ember">{label}</span> deployment.
             </h2>
-            <p className="mt-5 max-w-[46ch] text-[16.5px] leading-relaxed text-ghost">
+            <p className="mt-5 max-w-[46ch] text-[1.03125rem] leading-relaxed text-ghost">
               A focused call where we map your sector&apos;s regulatory constraints to a concrete
               deployment. <span className="text-phos">Zero jargon, zero commitment.</span>
             </p>
@@ -333,7 +305,7 @@ const IndustryDetail = () => {
             </div>
           </div>
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ghost">Other industries</p>
+            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-ghost">Other industries</p>
             <ul className="mt-4 grid gap-x-8 sm:grid-cols-2">
               {others.map((s) => (
                 <li key={s.id}>
@@ -341,7 +313,7 @@ const IndustryDetail = () => {
                     to={`/industry/${s.id}`}
                     className="group flex items-center justify-between gap-3 border-t border-white/15 py-3.5 transition-colors"
                   >
-                    <span className="font-display text-[20px] tracking-[-0.01em] text-phos transition-colors group-hover:text-ember">{s.label}</span>
+                    <span className="font-display text-[1.25rem] tracking-[-0.01em] text-phos transition-colors group-hover:text-ember">{s.label}</span>
                     <ArrowRight size={16} strokeWidth={2} className="text-ghost transition-colors group-hover:text-ember" aria-hidden />
                   </Link>
                 </li>
@@ -350,6 +322,7 @@ const IndustryDetail = () => {
           </div>
         </div>
       </section>
+      </div>
     </>
   );
 };

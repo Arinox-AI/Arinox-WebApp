@@ -16,7 +16,7 @@ const dayLabel = (d) => d.toLocaleDateString([], { weekday: 'long', day: 'numeri
 const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; } })();
 
 const inputCls = 'w-full rounded-none border-b border-line bg-transparent py-2.5 text-base outline-none transition-colors placeholder:text-ink-faint focus:border-ember';
-const labelCls = 'mb-1.5 block font-mono text-[11.5px] font-medium uppercase tracking-[0.08em] text-ink-soft';
+const labelCls = 'mb-1.5 block font-mono text-[0.71875rem] font-medium uppercase tracking-[0.08em] text-ink-soft';
 
 /* 30-minute discovery-session picker: day → time → details → confirmed.
    All slot logic (hours, buffers, clashes) lives on the server; this only
@@ -143,7 +143,7 @@ export default function BookingWidget({ embedded = false, prefill = null, notesE
     return (
       <div className={shell} role="status" aria-busy="true" aria-live="polite">
         {embedded ? null : <p className="eyebrow text-ember-deep">{booking.eyebrow}</p>}
-        <p className={`${embedded ? '' : 'mt-6 '}flex items-center gap-3 text-[15px] text-ink-soft`}>
+        <p className={`${embedded ? '' : 'mt-6 '}flex items-center gap-3 text-[0.9375rem] text-ink-soft`}>
           <span className="loader-dot" aria-hidden />
           {booking.loading}
         </p>
@@ -167,7 +167,7 @@ export default function BookingWidget({ embedded = false, prefill = null, notesE
           </div>
         </div>
 
-        <p className="mt-8 font-mono text-[11.5px] text-ink-faint">{booking.loadingNote}</p>
+        <p className="mt-8 font-mono text-[0.71875rem] text-ink-faint">{booking.loadingNote}</p>
       </div>
     );
   }
@@ -175,7 +175,7 @@ export default function BookingWidget({ embedded = false, prefill = null, notesE
     return (
       <div className={embedded ? '' : 'card-light p-8'}>
         <p className="text-ink-soft">{booking.loadError}</p>
-        <button onClick={() => { setState('loading'); load(); }} className="mt-4 font-mono text-[12px] uppercase tracking-[0.1em] text-ember-deep hover:opacity-75">Try again</button>
+        <button onClick={() => { setState('loading'); load(); }} className="mt-4 font-mono text-[0.75rem] uppercase tracking-[0.1em] text-ember-deep hover:opacity-75">Try again</button>
       </div>
     );
   }
@@ -187,14 +187,14 @@ export default function BookingWidget({ embedded = false, prefill = null, notesE
       <div className={shell} role="status">
         <p className="eyebrow text-success">{booking.done.eyebrow}</p>
         <h2 className="mt-3 font-display text-3xl tracking-[-0.01em]">{booking.done.heading(form.name.trim().split(' ')[0])}</h2>
-        <p className="mt-3 max-w-md text-[15.5px] leading-relaxed text-ink-soft">{booking.done.body(form.email.trim())}</p>
-        <dl className="mt-6 grid gap-3 rounded-card border border-line bg-paper-0 p-5 text-[15px]">
-          <div className="grid grid-cols-[90px_1fr] gap-2"><dt className="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-faint">When</dt><dd>{dayLabel(start)} · {timeLabel(start.toISOString())}–{timeLabel(new Date(start.getTime() + 30 * 60e3).toISOString())}{tz ? ` (${tz})` : ''}</dd></div>
-          <div className="grid grid-cols-[90px_1fr] gap-2"><dt className="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-faint">Topic</dt><dd>{topic}</dd></div>
-          {result?.meetLink && <div className="grid grid-cols-[90px_1fr] gap-2"><dt className="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-faint">Join</dt><dd><a href={result.meetLink} className="text-ember-deep underline underline-offset-2">Video call</a></dd></div>}
+        <p className="mt-3 max-w-md text-[0.96875rem] leading-relaxed text-ink-soft">{booking.done.body(form.email.trim())}</p>
+        <dl className="mt-6 grid gap-3 rounded-card border border-line bg-paper-0 p-5 text-[0.9375rem]">
+          <div className="grid grid-cols-[90px_1fr] gap-2"><dt className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-ink-faint">When</dt><dd>{dayLabel(start)} · {timeLabel(start.toISOString())}–{timeLabel(new Date(start.getTime() + 30 * 60e3).toISOString())}{tz ? ` (${tz})` : ''}</dd></div>
+          <div className="grid grid-cols-[90px_1fr] gap-2"><dt className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-ink-faint">Topic</dt><dd>{topic}</dd></div>
+          {result?.meetLink && <div className="grid grid-cols-[90px_1fr] gap-2"><dt className="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-ink-faint">Join</dt><dd><a href={result.meetLink} className="text-ember-deep underline underline-offset-2">Video call</a></dd></div>}
         </dl>
-        <p className="mt-5 text-[13.5px] text-ink-faint">{booking.done.move}</p>
-        <button onClick={reset} className="mt-6 font-mono text-[12px] uppercase tracking-[0.1em] text-ember-deep hover:opacity-75">{booking.done.again}</button>
+        <p className="mt-5 text-[0.84375rem] text-ink-faint">{booking.done.move}</p>
+        <button onClick={reset} className="mt-6 font-mono text-[0.75rem] uppercase tracking-[0.1em] text-ember-deep hover:opacity-75">{booking.done.again}</button>
       </div>
     );
   }
@@ -237,14 +237,14 @@ export default function BookingWidget({ embedded = false, prefill = null, notesE
       <form onSubmit={confirm} className={`${shell} relative`} noValidate>
         {embedded ? null : <p className="eyebrow text-ember-deep">{booking.eyebrow}</p>}
         <p className={embedded
-          ? 'border-t border-ink/80 pt-3 text-[15px]'
-          : 'mt-3 rounded-card border border-ember/25 bg-tint px-4 py-3 text-[15px]'}
+          ? 'border-t border-ink/80 pt-3 text-[0.9375rem]'
+          : 'mt-3 rounded-card border border-ember/25 bg-tint px-4 py-3 text-[0.9375rem]'}
         >
           <span className="font-medium">{dayLabel(day)} · {timeLabel(slot)}–{timeLabel(new Date(Date.parse(slot) + 30 * 60e3).toISOString())}</span>
           {tz && <span className="text-ink-soft"> ({tz})</span>}
         </p>
         {known ? (
-          <p className="mt-5 text-[14.5px] text-ink-soft">
+          <p className="mt-5 text-[0.90625rem] text-ink-soft">
             {booking.bookingAs} <span className="font-medium text-ink">{form.name}</span> · {form.email}{form.company ? ` · ${form.company}` : ''}
           </p>
         ) : null}
@@ -254,7 +254,7 @@ export default function BookingWidget({ embedded = false, prefill = null, notesE
             <label key={k} className="mt-7 block">
               <span className={labelCls}>{booking.fields[k]}</span>
               <input type={type} name={k} value={form[k]} onChange={handleChange} autoComplete={ac} maxLength={k === 'email' ? 255 : 160} aria-invalid={!!errors[k]} className={inputCls} />
-              {errors[k] && <span role="alert" className="mt-2 block font-mono text-[11px] uppercase tracking-[0.08em] text-ember-deep">{errors[k]}</span>}
+              {errors[k] && <span role="alert" className="mt-2 block font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-ember-deep">{errors[k]}</span>}
             </label>
           ))}
         {/* In the /get-started flow Step 2 already asked for a note (it rides in notesExtra). */}
@@ -267,7 +267,7 @@ export default function BookingWidget({ embedded = false, prefill = null, notesE
         <label className="mt-7 block">
           <span className={labelCls}>{booking.fields.guests}</span>
           <input type="text" name="guests" value={form.guests} onChange={handleChange} placeholder={booking.placeholders.guests} aria-invalid={!!errors.guests} className={inputCls} />
-          {errors.guests && <span role="alert" className="mt-2 block font-mono text-[11px] uppercase tracking-[0.08em] text-ember-deep">{errors.guests}</span>}
+          {errors.guests && <span role="alert" className="mt-2 block font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-ember-deep">{errors.guests}</span>}
         </label>
 
         {/* Honeypot: bots spray every field; humans never see this one. */}
@@ -278,7 +278,7 @@ export default function BookingWidget({ embedded = false, prefill = null, notesE
           <Button variant="ghost" onClick={() => setStep('pick')}>{booking.cta.back}</Button>
           <Button type="submit" variant="ember" disabled={busy}>{busy ? booking.cta.confirming : booking.cta.confirm}</Button>
         </div>
-        <p className="mt-4 text-[12.5px] leading-relaxed text-ink-faint">
+        <p className="mt-4 text-[0.78125rem] leading-relaxed text-ink-faint">
           By booking you consent to our <Link to="/privacy" className="text-ember-deep underline underline-offset-2 hover:text-ink">Privacy Policy</Link>. We use your details only to run this call.
         </p>
       </form>
@@ -298,14 +298,14 @@ export default function BookingWidget({ embedded = false, prefill = null, notesE
       <div className="mt-8 grid gap-8 md:grid-cols-[1.15fr_0.85fr]">
         <div>
           <div className="flex items-center justify-between">
-            <b className="font-display text-[22px] font-normal">{MONTHS[m]} {y}</b>
+            <b className="font-display text-[1.375rem] font-normal">{MONTHS[m]} {y}</b>
             <span className="flex gap-1.5">
               <button type="button" aria-label="Previous month" disabled={idx <= monthBounds.first} onClick={() => shiftMonth(-1)} className="h-8 w-8 rounded-full border border-line bg-paper-0 text-sm hover:border-ink disabled:opacity-30">←</button>
               <button type="button" aria-label="Next month" disabled={idx >= monthBounds.last} onClick={() => shiftMonth(1)} className="h-8 w-8 rounded-full border border-line bg-paper-0 text-sm hover:border-ink disabled:opacity-30">→</button>
             </span>
           </div>
           <div className="mt-4 grid grid-cols-7 gap-1">
-            {DOW.map((x) => <div key={x} className="pb-1 text-center font-mono text-[11px] text-ink-faint">{x}</div>)}
+            {DOW.map((x) => <div key={x} className="pb-1 text-center font-mono text-[0.6875rem] text-ink-faint">{x}</div>)}
             {cells}
           </div>
         </div>
@@ -318,7 +318,7 @@ export default function BookingWidget({ embedded = false, prefill = null, notesE
                 {daySlots.map((iso) => (
                   <button
                     key={iso} type="button" onClick={() => setSlot(iso)} aria-pressed={slot === iso}
-                    className={`rounded-lg border px-2 py-2.5 font-mono text-[12.5px] transition-colors ${slot === iso ? 'border-ember bg-ember text-void' : 'border-line bg-white hover:border-ink'}`}
+                    className={`rounded-lg border px-2 py-2.5 font-mono text-[0.78125rem] transition-colors ${slot === iso ? 'border-ember bg-ember text-void' : 'border-line bg-white hover:border-ink'}`}
                   >
                     {timeLabel(iso)}
                   </button>
@@ -329,12 +329,12 @@ export default function BookingWidget({ embedded = false, prefill = null, notesE
         </div>
       </div>
 
-      <p className="mt-6 flex items-center gap-2 font-mono text-[11.5px] text-ink-faint"><span className="h-[7px] w-[7px] rounded-full bg-ember" />Times shown in {tz || 'your local time'}</p>
+      <p className="mt-6 flex items-center gap-2 font-mono text-[0.71875rem] text-ink-faint"><span className="h-[7px] w-[7px] rounded-full bg-ember" />Times shown in {tz || 'your local time'}</p>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-        <span className="font-mono text-[11.5px] text-ink-faint">{slot ? `${dayLabel(day)} · ${timeLabel(slot)}` : booking.none}</span>
+        <span className="font-mono text-[0.71875rem] text-ink-faint">{slot ? `${dayLabel(day)} · ${timeLabel(slot)}` : booking.none}</span>
         <Button variant="ember" disabled={!slot} onClick={() => setStep('details')}>{booking.cta.continue}</Button>
       </div>
-      <p className="mt-5 text-[13px] leading-relaxed text-ink-faint">{booking.note}</p>
+      <p className="mt-5 text-[0.8125rem] leading-relaxed text-ink-faint">{booking.note}</p>
     </div>
   );
 }

@@ -30,8 +30,8 @@ const header = () => within(screen.getByRole('banner'));
 afterEach(cleanup);
 
 describe('nav data', () => {
-  it('has exactly six items, ending in Contact, without Home or the roadmap button', () => {
-    expect(nav.map((i) => i.label)).toEqual(['Products', 'Pricing', 'Industries', 'Company', 'Blog', 'Contact']);
+  it('has exactly seven items, ending in Contact, without Home or the roadmap button', () => {
+    expect(nav.map((i) => i.label)).toEqual(['Products', 'Infrastructure', 'Pricing', 'Industries', 'Company', 'Blog', 'Contact']);
     const industries = nav.find((i) => i.label === 'Industries');
     expect(industries.to).toBe('/case-studies');
     expect(industries.mega).toBe(true);

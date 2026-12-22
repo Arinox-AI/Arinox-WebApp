@@ -144,7 +144,7 @@ export const deploymentSteps = [
 export const kogo = {
   name: 'KOGO OS',
   role: 'The agentic layer',
-  desc: 'KOGO OS is an agentic operating system: the layer between your infrastructure and your work. It builds agents, orchestrates them as a mesh, manages their memory and tools, and logs every action, so the work runs itself and every step stays auditable.',
+  desc: 'KOGO OS is our flagship agentic operating system: the layer between your infrastructure and your work. It builds agents, orchestrates them as a mesh, manages their memory and tools, and logs every action, so the work runs itself and every step stays auditable.',
   badges: ['Built-in', '250+ models · 500+ connectors', 'No cloud lock-in', '100+ ready agents'],
   points: [
     'Agent Builder, low/no-code drag-and-drop workflows',
@@ -193,7 +193,8 @@ export const appsIntro = {
 export const kogoHome = {
   label: 'The agentic layer',
   title: 'Infrastructure becomes work.',
-  lead: 'KOGO OS builds, runs and governs AI agents on your own infrastructure. Every step they take is logged and auditable.',
+  name: 'KOGO OS is our flagship agentic operating system.',
+  lead: 'It builds, runs and governs AI agents on your own infrastructure. Every step they take is logged and auditable.',
   stats: [
     { big: '250+', small: 'AI models supported' },
     { big: '500+', small: 'native tools' },
@@ -201,7 +202,7 @@ export const kogoHome = {
     { big: '0', small: 'cloud lock-in' },
   ],
   appsLabel: 'Agents built into your business systems',
-  link: { label: 'How KOGO works', to: '/commandcore#kogo' },
+  link: { label: 'How KOGO OS works', to: '/commandcore#kogo' },
 };
 
 /* FAQ for /commandcore: visible on the page and emitted as FAQPage schema.
@@ -219,7 +220,7 @@ export const commandCoreFaq = {
     },
     {
       q: 'What is KOGO OS, and how does it relate to CommandCore?',
-      a: 'KOGO OS is the agentic operating system built into CommandCore. It builds AI agents, orchestrates them as a mesh, manages their memory and tools, and logs every action so each step stays auditable.',
+      a: 'KOGO OS is our flagship agentic operating system, and it comes built into CommandCore. It builds AI agents, orchestrates them as a mesh, manages their memory and tools, and logs every action so each step stays auditable.',
     },
     {
       q: 'Does it have to run on-premises?',

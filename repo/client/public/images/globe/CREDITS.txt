@@ -1,0 +1,4 @@
+earth.png: land/sea and elevation, combined from the earth-topology.png and
+earth-water.png example images of the open-source three-globe library
+(https://github.com/vasturiano/three-globe, MIT). The underlying data is
+NASA Blue Marble satellite imagery.

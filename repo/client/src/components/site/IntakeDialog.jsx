@@ -58,7 +58,7 @@ export function IntakeDialog({ open, onClose, prefill = null, source = null, sho
       aria-labelledby="intake-dialog-title"
       onCancel={onCancel}
       onClick={onBackdrop}
-      className="m-0 h-full max-h-none w-full max-w-none overflow-y-auto bg-paper p-0 text-left text-ink backdrop:bg-ink/50 md:m-auto md:h-fit md:max-h-[92vh] md:max-w-3xl md:rounded-card md:border md:border-line"
+      className="hm-dark m-0 h-full max-h-none w-full max-w-none overflow-y-auto p-0 text-left backdrop:bg-void/75 md:m-auto md:h-fit md:max-h-[92vh] md:max-w-3xl md:rounded-card md:border md:border-line"
     >
       {open ? (
         <div className="px-5 pb-10 pt-4 md:px-10 md:pb-8 md:pt-5">
@@ -73,10 +73,10 @@ export function IntakeDialog({ open, onClose, prefill = null, source = null, sho
               <X size={20} strokeWidth={1.8} aria-hidden />
             </button>
           </div>
-          <h2 id="intake-dialog-title" className="mt-5 font-display text-[28px] leading-[1.1] tracking-[-0.02em] md:text-[36px]">
+          <h2 id="intake-dialog-title" className="mt-5 font-display text-[1.75rem] leading-[1.1] tracking-[-0.02em] md:text-[2.25rem]">
             {copy.title}
           </h2>
-          <p className="mt-2 text-[13.5px] text-ink-faint">{copy.saved}</p>
+          <p className="mt-2 text-[0.84375rem] text-ink-faint">{copy.saved}</p>
           <div className="mt-5">
             <ClientIntake
               variant="dialog"
@@ -136,12 +136,12 @@ export function IntakeOffer({
   if (inline) {
     return (
       <>
-        <p className={`text-[14px] text-ink-soft ${className}`}>
+        <p className={`text-[0.875rem] text-ink-soft ${className}`}>
           {lead}{' '}
           <button
             type="button"
             onClick={openDialog}
-            className="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-ember"
+            className="py-1 text-left font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-ember"
           >
             {cta}
           </button>
@@ -154,7 +154,7 @@ export function IntakeOffer({
   return (
     <div className={`border-t border-ink/80 pt-5 ${className}`}>
       <p className="eyebrow text-ember-deep">{eyebrow}</p>
-      <p className="mt-2 max-w-md text-[15px] leading-relaxed text-ink-soft">{text}</p>
+      <p className="mt-2 max-w-md text-[0.9375rem] leading-relaxed text-ink-soft">{text}</p>
       <Button variant="ember" size="sm" className="mt-5" onClick={openDialog}>{cta}</Button>
       {dialog}
     </div>

@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { LinkedinIcon } from '../components/site/Icons';
 import SEO from '../components/ui/SEO';
 import { Eyebrow } from '../components/site/Eyebrow';
-import { HalftoneBackground } from '../components/site/HalftoneBackground';
+import { PageField } from '../components/site/PageField';
 import { Pill } from '../components/site/Pill';
 import BookingWidget from '../components/booking/BookingWidget';
 import { InquiryForm } from '../components/site/InquiryForm';
@@ -44,11 +44,10 @@ const Contact = () => {
         description="Talk to Arinox about private AI: a focused call to map where CommandCore and KOGO fit your operations, strategy and compliance needs."
         canonical="https://www.arinox.ai/contact"
       />
+      <div className="hm-dark">
 
       <section className="relative overflow-hidden border-b border-line px-7 pb-12 pt-20 text-center md:pt-28">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-56 opacity-70" aria-hidden>
-          <HalftoneBackground dotSize={4} spacing={20} dotColor="#ff6301" opacity={0.35} gradient={{ type: 'linear', angle: 90 }} />
-        </div>
+        <PageField shape="talk" side="foot" />
         <div className="relative mx-auto max-w-3xl">
           <Eyebrow centered>Contact</Eyebrow>
           {/* The page follows the button that brought the visitor here: "Book a
@@ -58,14 +57,14 @@ const Contact = () => {
           <div key={mode} className={swapped ? 'fade-swap' : undefined}>
             {mode === 'book' ? (
               <>
-                <h1 className="font-display text-[40px] leading-[1.06] tracking-[-0.025em] md:text-[62px]">
+                <h1 className="font-display text-[2.5rem] leading-[1.06] tracking-[-0.025em] md:text-[3.875rem]">
                   Book a <span className="italic text-ember">discovery session.</span>
                 </h1>
                 <p className="mx-auto mt-6 max-w-[560px] text-lg leading-relaxed text-ink-soft">
                   One focused call. We map where intelligent AI fits your operations, strategy, and
                   compliance needs, free, and the map is yours whatever you decide.
                 </p>
-                <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 font-mono text-[11.5px] text-ink-faint">
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 font-mono text-[0.71875rem] text-ink-faint">
                   <Pill>zero jargon</Pill>
                   <Pill>zero commitment</Pill>
                   <Pill>map is yours either way</Pill>
@@ -73,7 +72,7 @@ const Contact = () => {
               </>
             ) : (
               <>
-                <h1 className="font-display text-[40px] leading-[1.06] tracking-[-0.025em] md:text-[62px]">
+                <h1 className="font-display text-[2.5rem] leading-[1.06] tracking-[-0.025em] md:text-[3.875rem]">
                   Send us a <span className="italic text-ember">message.</span>
                 </h1>
                 <p className="mx-auto mt-6 max-w-[560px] text-lg leading-relaxed text-ink-soft">
@@ -82,7 +81,7 @@ const Contact = () => {
               </>
             )}
           </div>
-          <p className="mt-8 text-[15px] text-ink-soft">
+          <p className="mt-8 text-[0.9375rem] text-ink-soft">
             {mode === 'book' ? booking.switchToMessage.lead : booking.switchToBook.lead}{' '}
             <button
               type="button"
@@ -104,7 +103,7 @@ const Contact = () => {
         </div>
       </section>
 
-      <section className="pb-28">
+      <section className="pb-28 pt-14 md:pt-20">
         <div className="mx-auto grid max-w-6xl items-start gap-12 px-7 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
           <div key={mode} className={swapped ? 'fade-swap' : undefined}>
           {mode === 'book' ? (
@@ -128,16 +127,16 @@ const Contact = () => {
 
           <div>
             <div className="mb-8 card-light p-7">
-              <h4 className="font-display text-lg">Offices</h4>
+              <h2 className="font-display text-lg">Offices</h2>
               {company.offices.map(({ group, cities }) => (
                 <div key={group} className="mt-5">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ember-deep">
+                  <p className="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-ember-deep">
                     {group}
                   </p>
                   <div className="mt-3 grid grid-cols-2 gap-3">
                     {cities.map(({ city, note }) => (
                       <div key={city}>
-                        <p className="text-[15px] font-medium">{city}</p>
+                        <p className="text-[0.9375rem] font-medium">{city}</p>
                         {note && <p className="mt-0.5 text-xs text-ink-faint">{note}</p>}
                       </div>
                     ))}
@@ -146,8 +145,8 @@ const Contact = () => {
               ))}
             </div>
             <div className="mb-8 card-light p-7">
-              <h4 className="font-display text-lg">Direct</h4>
-              <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
+              <h2 className="font-display text-lg">Direct</h2>
+              <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-soft">
                 <a href={`mailto:${company.email}`} className="font-medium text-ink underline underline-offset-2">
                   {company.email}
                 </a>
@@ -156,7 +155,7 @@ const Contact = () => {
                 href={company.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="-mb-3 mt-1 inline-flex items-center gap-2 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-ember-deep transition-opacity hover:opacity-75"
+                className="-mb-3 mt-1 inline-flex items-center gap-2 py-3 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-ember-deep transition-opacity hover:opacity-75"
               >
                 <LinkedinIcon size={15} />
                 LinkedIn
@@ -165,6 +164,7 @@ const Contact = () => {
           </div>
         </div>
       </section>
+      </div>
     </>
   );
 };

@@ -11,7 +11,7 @@ export function SixBusinesses({ suite }) {
   return (
     <div>
       <p className="eyebrow text-ember-deep">{systems.label}</p>
-      <ol className="mt-5 flex flex-wrap gap-x-9 gap-y-1 font-display text-[40px] leading-[1.06] tracking-[-0.025em] md:text-[64px]">
+      <ol className="mt-5 flex flex-wrap gap-x-9 gap-y-1 font-display text-[2.5rem] leading-[1.06] tracking-[-0.025em] md:text-[4rem]">
         {systems.items.map((s) => (
           <li key={s.n}>
             {s.t}
@@ -20,7 +20,7 @@ export function SixBusinesses({ suite }) {
         ))}
       </ol>
       <span aria-hidden className="draw-line mt-8 block h-px bg-ember" />
-      <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-soft">{systems.footer}</p>
+      <p className="mt-4 max-w-2xl text-[0.9375rem] leading-relaxed text-ink-soft">{systems.footer}</p>
     </div>
   );
 }
@@ -45,9 +45,9 @@ export function ThreadRail({ thread }) {
                   ai ? 'border-ember bg-ember' : 'border-ink/35 bg-paper'
                 }`}
               />
-              <span className="num block font-mono text-[11px] text-ink-faint">{String(i + 1).padStart(2, '0')}</span>
-              <span className="mt-1 block font-display text-[17px] leading-snug tracking-[-0.01em]">{n}</span>
-              {ai && <span className="mt-1.5 block font-mono text-[10.5px] uppercase tracking-[0.1em] text-ember-deep">AI verifies</span>}
+              <span className="num block font-mono text-[0.6875rem] text-ink-faint">{String(i + 1).padStart(2, '0')}</span>
+              <span className="mt-1 block font-display text-[1.0625rem] leading-snug tracking-[-0.01em]">{n}</span>
+              {ai && <span className="mt-1.5 block font-mono text-[0.65625rem] uppercase tracking-[0.1em] text-ember-deep">AI verifies</span>}
             </li>
           );
         })}
@@ -63,8 +63,8 @@ export function RuleList({ thread }) {
       <p className="eyebrow text-ink-faint">{thread.rulesLabel}</p>
       <ul className="mt-4 flex flex-wrap gap-x-9 gap-y-2.5 border-t border-ink/80 pt-4">
         {thread.rules.map((r, i) => (
-          <li key={r} className="flex items-baseline gap-2.5 text-[16px] text-ink">
-            <span className="num font-mono text-[11px] text-ember-deep">{i + 1}</span>
+          <li key={r} className="flex items-baseline gap-2.5 text-[1rem] text-ink">
+            <span className="num font-mono text-[0.6875rem] text-ember-deep">{i + 1}</span>
             {r}
           </li>
         ))}
@@ -78,7 +78,7 @@ export function RuleList({ thread }) {
 export function LadderRail({ control }) {
   return (
     <div>
-      <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-ghost">
+      <div className="flex items-center justify-between font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-ghost">
         <span>AI acts alone</span>
         <span>People decide</span>
       </div>
@@ -88,9 +88,9 @@ export function LadderRail({ control }) {
             <div className="h-[3px] bg-white/15" aria-hidden>
               <div className="h-full bg-ember" style={{ width: `${(4 - i) * 25}%` }} />
             </div>
-            <span className="num mt-5 block font-mono text-[12px] text-ember">{lv.l}</span>
-            <h3 className="mt-1.5 font-display text-[22px] leading-snug tracking-[-0.01em] text-phos">{lv.t}</h3>
-            <p className="mt-2 max-w-[17rem] text-[14px] leading-relaxed text-ghost">{lv.d}</p>
+            <span className="num mt-5 block font-mono text-[0.75rem] text-ember">{lv.l}</span>
+            <h3 className="mt-1.5 font-display text-[1.375rem] leading-snug tracking-[-0.01em] text-phos">{lv.t}</h3>
+            <p className="mt-2 max-w-[17rem] text-[0.875rem] leading-relaxed text-ghost">{lv.d}</p>
           </li>
         ))}
       </ol>
@@ -104,10 +104,10 @@ export function MoveList({ beyond }) {
     <ol className="grid md:grid-cols-2 md:gap-x-16">
       {beyond.items.map((it) => (
         <li key={it.n} className="grid grid-cols-[2.25rem_1fr] items-baseline border-t border-line py-5 first:border-t-ink/80 md:[&:nth-child(2)]:border-t-ink/80">
-          <span className="font-mono text-[11px] text-ink-faint">{it.n}</span>
+          <span className="font-mono text-[0.6875rem] text-ink-faint">{it.n}</span>
           <div>
-            <h3 className="font-display text-[22px] tracking-[-0.01em]">{it.t}</h3>
-            <p className="mt-1.5 text-[14px] leading-relaxed text-ink-soft">{it.d}</p>
+            <h3 className="font-display text-[1.375rem] tracking-[-0.01em]">{it.t}</h3>
+            <p className="mt-1.5 text-[0.875rem] leading-relaxed text-ink-soft">{it.d}</p>
           </div>
         </li>
       ))}

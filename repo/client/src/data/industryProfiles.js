@@ -33,7 +33,20 @@ const profiles = {
     h1Lead: 'Intelligence that never',
     h1Accent: 'phones home.',
     meta: 'Air-gapped AI for defence: situational awareness, geospatial analysis on edge hardware, critical asset ledgers and drone threat detection.',
-    summary: 'Deployed on classified, air-gapped networks with zero cloud dependency: multi-source situational awareness with the National Data Centre, geospatial analysis on edge hardware, a live ledger of critical assets, and drone threat detection that gives the operator a ranked, explainable read.',
+    summary: 'Built for classified, air-gapped networks with zero cloud dependency: multi-source situational awareness, geospatial analysis on edge hardware, a live ledger of critical assets, and drone threat detection that gives the operator a ranked, explainable read.',
+    /* Keep to what the certificate says: a pilot, not a deployment. Never publish
+       the certificate itself, and add no unit, system or personnel details. */
+    record: {
+      title: 'Pilot completed with the Indian Army.',
+      /* The same fact as one sentence, for llms.txt */
+      line: 'Arinox completed a pilot with the Indian Army. The Directorate General of Information Systems (DGIS) certified the successful pilot integration of its agentic AI platform.',
+      logo: { src: '/images/logos/dark/indian-army.webp', alt: 'Indian Army' },
+      facts: [
+        { k: 'Certified by', v: 'Directorate General of Information Systems (DGIS)' },
+        { k: 'What we piloted', v: 'Integration of our agentic AI platform' },
+        { k: 'Result', v: 'Certified as successful' },
+      ],
+    },
   },
   government: {
     h1Lead: 'AI for tenders, policy',

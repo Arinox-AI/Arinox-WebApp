@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, m as motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m as motion } from 'framer-motion'
+import { useReducedMotion } from '../../lib/useReducedMotion'
 import { Check, ShieldCheck, Clock, UserCheck } from 'lucide-react'
 import axios from 'axios'
 import HumanCheck from './HumanCheck'
@@ -27,6 +28,7 @@ import {
   loadAnswers,
   saveAnswers,
   clearAnswers,
+  markIntakeDone,
   blankAnswers,
   hasAnyAnswer,
 } from '../pricing/wizardLogic'
@@ -42,7 +44,7 @@ function TextAction({ children, onClick, arrow = 'after', className = '' }) {
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex min-h-[44px] items-center gap-2 font-mono text-[12px] uppercase tracking-[0.08em] text-ink-soft transition-colors hover:text-ember-deep ${className}`}
+      className={`inline-flex min-h-[44px] items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-ink-soft transition-colors hover:text-ember-deep ${className}`}
     >
       {arrow === 'before' ? <span aria-hidden>←</span> : null}
       {children}
@@ -67,7 +69,7 @@ function StepOptions({ question, value, onPick, capNote, currency, onCurrency })
                 aria-pressed={currency === c.symbol}
                 aria-label={c.label}
                 onClick={() => onCurrency?.(c.symbol)}
-                className={`inline-flex h-[48px] min-w-[44px] items-center justify-center border-b-2 px-3 font-display text-[22px] transition-colors ${
+                className={`inline-flex h-[48px] min-w-[44px] items-center justify-center border-b-2 px-3 font-display text-[1.375rem] transition-colors ${
                   currency === c.symbol ? 'border-ink text-ink' : 'border-line text-ink-faint hover:border-ink/50 hover:text-ink'
                 }`}
               >
@@ -83,7 +85,7 @@ function StepOptions({ question, value, onPick, capNote, currency, onCurrency })
           maxLength={question.maxLength || 120}
           placeholder={question.placeholder}
           aria-label={question.question}
-          className="min-w-[200px] flex-1 rounded-none border-b border-line bg-transparent py-3 font-display text-[19px] outline-none transition-colors placeholder:font-sans placeholder:text-[15px] placeholder:text-ink-faint focus:border-ember md:text-[22px]"
+          className="min-w-[200px] flex-1 rounded-none border-b border-line bg-transparent py-3 font-display text-[1.1875rem] outline-none transition-colors placeholder:font-sans placeholder:text-[0.9375rem] placeholder:text-ink-faint focus:border-ember md:text-[1.375rem]"
         />
       </div>
     )
@@ -125,12 +127,12 @@ function StepOptions({ question, value, onPick, capNote, currency, onCurrency })
               >
                 {sel && <Check size={11} strokeWidth={3} />}
               </span>
-              <span className={`text-[15px] leading-snug ${sel ? 'font-medium' : ''}`}>{opt}</span>
+              <span className={`text-[0.9375rem] leading-snug ${sel ? 'font-medium' : ''}`}>{opt}</span>
             </button>
           )
         })}
         {capNote && (
-          <p role="status" className="col-span-full pt-1 font-mono text-[11px] uppercase tracking-[0.08em] text-ember-deep">
+          <p role="status" className="col-span-full pt-1 font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-ember-deep">
             {capNote}
           </p>
         )}
@@ -150,14 +152,14 @@ function ProfileCard({ answers, activeKey, restored, onStartOver }) {
   })
   return (
     <div className="border-t border-ink/80 pt-4">
-      <p className="chip text-ink-faint">{intake.profileLabel.toUpperCase()}</p>
+      <p className="chip text-ink-faint">{intake.profileLabel}</p>
       {restored && (
-        <p className="mt-2 flex flex-wrap items-baseline gap-x-2 text-[12.5px] text-ink-soft">
+        <p className="mt-2 flex flex-wrap items-baseline gap-x-2 text-[0.78125rem] text-ink-soft">
           {intake.restored}
           <button
             type="button"
             onClick={onStartOver}
-            className="font-mono text-[11px] uppercase tracking-[0.08em] text-ember-deep underline-offset-2 hover:underline"
+            className="font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-ember-deep underline-offset-2 hover:underline"
           >
             {intake.startOver}
           </button>
@@ -166,8 +168,8 @@ function ProfileCard({ answers, activeKey, restored, onStartOver }) {
       <dl className="mt-3" aria-live="polite">
         {rows.map((r) => (
           <div key={r.key} className="grid grid-cols-[84px_1fr] items-baseline gap-3 border-b border-line py-2">
-            <dt className={`font-mono text-[11px] uppercase tracking-[0.08em] ${r.key === activeKey ? 'text-ink' : 'text-ink-faint'}`}>{r.label}</dt>
-            <dd className={`line-clamp-2 text-[13px] leading-snug ${r.value ? 'text-ink' : 'text-ink-faint/60'}`}>
+            <dt className={`font-mono text-[0.6875rem] uppercase tracking-[0.08em] ${r.key === activeKey ? 'text-ink' : 'text-ink-faint'}`}>{r.label}</dt>
+            <dd className={`line-clamp-2 text-[0.8125rem] leading-snug ${r.value ? 'text-ink' : 'text-ink-faint/60'}`}>
               {r.value || '—'}
             </dd>
           </div>
@@ -191,7 +193,7 @@ function ProfileCard({ answers, activeKey, restored, onStartOver }) {
  *     subject (and deck) preselected
  * Only the answers persist (sessionStorage); contact fields never do.
  */
-export function ClientIntake({ headingLevel = 'h2', start = null, intent = null, asset = null, alreadyBooked = false }) {
+export function ClientIntake({ headingLevel = 'h2', start = null, intent = null, asset = null, alreadyBooked = false, variant = 'page' }) {
   const Heading = headingLevel
   const reduce = useReducedMotion()
 
@@ -338,11 +340,12 @@ export function ClientIntake({ headingLevel = 'h2', start = null, intent = null,
     setSubmitting(true)
     try {
       const payload = buildFlowPayload({ answers, contact, enquiry, token })
-      const res = await axios.post('/api/v1/inquiries', payload)
-      track('intake_submit', { successful: true, id: res.data?.id ?? null, intent: payload.intent })
+      await axios.post('/api/v1/inquiries', payload)
+      track('intake_submit', { successful: true, intent: payload.intent })
       setSummary(roadmapSummary(answers))
       setProfileDone(answerLines(answers, { onlyAnswered: true }).length > 0)
       clearAnswers()
+      markIntakeDone()
       setSubmitError(null)
       /* From the booking email (?booked=1): they already have a call - no calendar again. */
       goPhase(alreadyBooked ? 'done' : 'call')
@@ -360,7 +363,7 @@ export function ClientIntake({ headingLevel = 'h2', start = null, intent = null,
   }
 
   const slide = reduce ? 0 : 18
-  const headCls = 'mt-4 max-w-xl font-display text-[24px] leading-[1.15] tracking-[-0.01em] outline-none md:text-[30px]'
+  const headCls = 'mt-4 max-w-xl font-display text-[1.5rem] leading-[1.15] tracking-[-0.01em] outline-none md:text-[1.875rem]'
   const stepIndex = { business: 0, you: 1, call: 2 }[phase]
   const stepLabel =
     phase === 'done'
@@ -372,10 +375,10 @@ export function ClientIntake({ headingLevel = 'h2', start = null, intent = null,
   const framing = (
     <div className="lg:sticky lg:top-24">
       <Label>{intake.eyebrow}</Label>
-      <Heading className="mt-5 max-w-md font-display text-[34px] leading-[1.08] tracking-[-0.02em] md:text-[46px]">
+      <Heading className="mt-5 max-w-md font-display text-[2.125rem] leading-[1.08] tracking-[-0.02em] md:text-[2.875rem]">
         {intake.title}
       </Heading>
-      <p className="mt-5 max-w-md text-[16px] leading-relaxed text-ink-soft">{intake.sub}</p>
+      <p className="mt-5 max-w-md text-[1rem] leading-relaxed text-ink-soft">{intake.sub}</p>
       {phase === 'business' ? (
         <div className="mt-8 hidden lg:block">
           <ProfileCard answers={answers} activeKey={question?.key} restored={restored} onStartOver={startOver} />
@@ -385,7 +388,7 @@ export function ClientIntake({ headingLevel = 'h2', start = null, intent = null,
         {intake.trust.map((t, i) => {
           const Icon = TRUST_ICONS[i] || ShieldCheck
           return (
-            <li key={t} className="flex items-center gap-3 text-[14px] text-ink-soft">
+            <li key={t} className="flex items-center gap-3 text-[0.875rem] text-ink-soft">
               <Icon size={16} strokeWidth={2} className="shrink-0 text-ink-faint" aria-hidden />
               {t}
             </li>
@@ -396,7 +399,7 @@ export function ClientIntake({ headingLevel = 'h2', start = null, intent = null,
   )
 
   const privacyNote = (
-    <p className="mt-4 text-[12.5px] leading-relaxed text-ink-faint">
+    <p className="mt-4 text-[0.78125rem] leading-relaxed text-ink-faint">
       By sending this you consent to our{' '}
       <Link to="/privacy" className="text-ember-deep underline underline-offset-2 hover:text-ink">
         Privacy Policy
@@ -414,22 +417,22 @@ export function ClientIntake({ headingLevel = 'h2', start = null, intent = null,
           <h2 ref={headRef} tabIndex={-1} className={headCls}>
             {booked ? d.booked.heading(firstName) : alreadyBooked ? d.prepared.heading : d.received.heading}
           </h2>
-          <p className="mt-3 max-w-xl text-[15.5px] leading-relaxed text-ink-soft">
+          <p className="mt-3 max-w-xl text-[0.96875rem] leading-relaxed text-ink-soft">
             {booked ? d.booked.sub(contact.email.trim()) : alreadyBooked ? d.prepared.sub : d.received.sub(contact.email.trim())}
           </p>
           {booked ? (
-            <dl className="mt-7 border-t border-ink/80 text-[15px]">
+            <dl className="mt-7 border-t border-ink/80 text-[0.9375rem]">
               <div className="grid grid-cols-[84px_1fr] gap-3 border-b border-line py-3">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint">{d.booked.when}</dt>
+                <dt className="font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-ink-faint">{d.booked.when}</dt>
                 <dd>{whenLabel(booked.startAt)}</dd>
               </div>
               <div className="grid grid-cols-[84px_1fr] gap-3 border-b border-line py-3">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint">{d.booked.topic}</dt>
+                <dt className="font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-ink-faint">{d.booked.topic}</dt>
                 <dd>{booked.topic}</dd>
               </div>
               {booked.meetLink ? (
                 <div className="grid grid-cols-[84px_1fr] gap-3 border-b border-line py-3">
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint">{d.booked.join}</dt>
+                  <dt className="font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-ink-faint">{d.booked.join}</dt>
                   <dd>
                     <a href={booked.meetLink} className="text-ember-deep underline underline-offset-2">{d.booked.joinLink}</a>
                   </dd>
@@ -439,18 +442,18 @@ export function ClientIntake({ headingLevel = 'h2', start = null, intent = null,
           ) : (
             <ol className="mt-7 border-t border-ink/80">
               {d.next.map((n, i) => (
-                <li key={n} className="grid grid-cols-[2rem_1fr] items-baseline border-b border-line py-3 text-[14.5px] text-ink-soft">
-                  <span className="num font-mono text-[11px] text-ink-faint">{String(i + 1).padStart(2, '0')}</span>
+                <li key={n} className="grid grid-cols-[2rem_1fr] items-baseline border-b border-line py-3 text-[0.90625rem] text-ink-soft">
+                  <span className="num font-mono text-[0.6875rem] text-ink-faint">{String(i + 1).padStart(2, '0')}</span>
                   {n}
                 </li>
               ))}
             </ol>
           )}
-          {booked ? <p className="mt-5 text-[13.5px] text-ink-faint">{d.booked.move}</p> : null}
+          {booked ? <p className="mt-5 text-[0.84375rem] text-ink-faint">{d.booked.move}</p> : null}
           <div className="mt-6">
             <Link
               to="/"
-              className="inline-flex min-h-[44px] items-center gap-2 font-mono text-[12px] uppercase tracking-[0.08em] text-ink-soft transition-colors hover:text-ember-deep"
+              className="inline-flex min-h-[44px] items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-ink-soft transition-colors hover:text-ember-deep"
             >
               {d.home} <span aria-hidden>→</span>
             </Link>
@@ -464,7 +467,7 @@ export function ClientIntake({ headingLevel = 'h2', start = null, intent = null,
         <div>
           <p className="chip text-ink-faint">{intake.stepLabel(qStep, QUESTION_COUNT)}</p>
           <h2 ref={headRef} tabIndex={-1} className={headCls}>{question.question}</h2>
-          <p className="mt-2 text-[14px] text-ink-faint">{question.sub}</p>
+          <p className="mt-2 text-[0.875rem] text-ink-faint">{question.sub}</p>
           <div className="mt-6">
             <StepOptions
               question={question}
@@ -492,7 +495,7 @@ export function ClientIntake({ headingLevel = 'h2', start = null, intent = null,
       return (
         <form onSubmit={handleSubmit} noValidate className="relative">
           <h2 ref={headRef} tabIndex={-1} className={headCls}>{intake.contact.heading}</h2>
-          <p className="mt-2 max-w-lg text-[14.5px] leading-relaxed text-ink-soft">
+          <p className="mt-2 max-w-lg text-[0.90625rem] leading-relaxed text-ink-soft">
             {hasAnyAnswer(answers) ? `${intake.contact.sub} ${intake.contact.subSent}` : intake.contact.sub}
           </p>
 
@@ -561,11 +564,11 @@ export function ClientIntake({ headingLevel = 'h2', start = null, intent = null,
           <HumanCheck onToken={setToken} />
 
           {submitError && (
-            <p role="alert" className="mt-5 border-t border-ink/80 pt-3 text-[13.5px] text-ink">
+            <p role="alert" className="mt-5 border-t border-ink/80 pt-3 text-[0.84375rem] text-ink">
               {submitError}{' '}
               <button
                 type="submit"
-                className="font-mono text-[11px] uppercase tracking-[0.08em] text-ember-deep underline underline-offset-2"
+                className="font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-ember-deep underline underline-offset-2"
               >
                 Retry
               </button>
@@ -587,7 +590,7 @@ export function ClientIntake({ headingLevel = 'h2', start = null, intent = null,
     return (
       <div>
         <h2 ref={headRef} tabIndex={-1} className={headCls}>{intake.call.heading}</h2>
-        <p className="mt-2 max-w-lg text-[14.5px] leading-relaxed text-ink-soft">{intake.call.sub}</p>
+        <p className="mt-2 max-w-lg text-[0.90625rem] leading-relaxed text-ink-soft">{intake.call.sub}</p>
         <div className="mt-6">
           <BookingWidget
             embedded
@@ -608,7 +611,7 @@ export function ClientIntake({ headingLevel = 'h2', start = null, intent = null,
   const flow = (
     <div>
       <p
-        className="border-t border-ink/80 pt-4 font-mono text-[11.5px] uppercase tracking-[0.1em] text-ink-faint"
+        className="border-t border-ink/80 pt-4 font-mono text-[0.71875rem] uppercase tracking-[0.1em] text-ink-faint"
         aria-live="polite"
         data-testid="step-label"
       >
@@ -638,8 +641,11 @@ export function ClientIntake({ headingLevel = 'h2', start = null, intent = null,
     </div>
   )
 
+  /* The dialog brings its own heading, so it shows the questions only. */
+  if (variant === 'dialog') return flow
+
   return (
-    <Section id="intake" className="scroll-mt-[72px]" border>
+    <Section id="intake" className="scroll-mt-[72px]" border={false}>
       <div className="grid items-start gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14">
         {framing}
         {flow}

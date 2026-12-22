@@ -13,19 +13,19 @@
 export const testimonials = [
   {
     company: 'Minera Steel and Power',
-    logo: { src: '/images/logos/minera.svg', w: 119, h: 35 },
+    logo: { src: '/images/logos/dark/minera.webp', w: 119, h: 35 },
     quote:
       'Working with Arinox AI has been a good experience. They took the time to understand our business challenges and turned them into practical AI solutions. The team has been responsive and collaborative, and focused on solutions that create real value.',
   },
   {
     company: 'Blackberrys',
-    logo: { src: '/images/logos/blackberrys.png', w: 150, h: 19 },
+    logo: { src: '/images/logos/dark/blackberrys.webp', w: 150, h: 19 },
     quote:
       'What we appreciate about Arinox AI is that they look beyond the technology to what the business actually needs. Their approach opens up interesting possibilities for improving processes, working more efficiently and making better use of data. The team has been supportive and proactive throughout.',
   },
   {
     company: 'HPE',
-    logo: { src: '/images/logos/hpe.svg', w: 100, h: 42 },
+    logo: { src: '/images/logos/dark/hpe.webp', w: 100, h: 42 },
     quote:
       'Arinox AI brings an interesting perspective to enterprise AI adoption. Their focus on intelligent automation, workflow optimisation and practical implementation makes them a valuable technology partner. We appreciate their collaborative approach and their commitment to solving real enterprise challenges.',
   },

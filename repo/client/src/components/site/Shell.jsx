@@ -1,31 +1,31 @@
 import { Img } from '../ui/Img'
 import { Link, useLocation } from 'react-router-dom'
 import { Button, ArrowLink } from './Button'
-import { HalftoneBackground } from './HalftoneBackground'
+import { PageField } from './PageField'
 import { LinkedinIcon, YoutubeIcon } from './Icons'
 import { company } from '../../data/site'
 import { industryMenu as industryList } from '../../data/industryMenu'
 import { openSettings } from '../../lib/consent'
 import { lastModifiedFor, formatDate } from '../../data/pageDates'
 
-/* quiet: the light closing used on People and Careers only (user-approved
-   2026-11-27). Paper, a strong top rule, headline left, the action as an
+/* quiet: the plain closing used on People and Careers only. A strong top rule, headline left, the action as an
    arrow text link: no halftone, no radial, no ember button. */
-export function CtaBand({ title, offer, primary = { label: 'Get your AI roadmap', to: '/get-started' }, secondary, facts, quiet = false }) {
+/* field: the light shape behind the band, a different one on each page. */
+export function CtaBand({ title, offer, primary = { label: 'Get your AI roadmap', to: '/get-started' }, secondary, facts, quiet = false, field = 'cityLit' }) {
   if (quiet) {
     return (
-      <section className="bg-paper pb-20 md:pb-28">
+      <section className="hm-dark pb-20 md:pb-28">
         <div className="mx-auto max-w-6xl px-7">
           <div className="grid gap-8 border-t border-ink/80 pt-10 md:grid-cols-12 md:items-end md:gap-10 md:pt-14">
-            <h2 className="font-display text-[34px] leading-[1.08] tracking-[-0.01em] text-ink md:col-span-7 md:text-[54px]">{title}</h2>
+            <h2 className="font-display text-[2.125rem] leading-[1.08] tracking-[-0.01em] text-ink md:col-span-7 md:text-[3.375rem]">{title}</h2>
             <div className="md:col-span-5">
-              {offer && <p className="max-w-sm text-[15.5px] leading-relaxed text-ink-soft">{offer}</p>}
+              {offer && <p className="max-w-sm text-[0.96875rem] leading-relaxed text-ink-soft">{offer}</p>}
               <div className="mt-4 flex flex-wrap items-center gap-x-8">
                 <ArrowLink to={primary.to}>{primary.label}</ArrowLink>
                 {secondary && <ArrowLink to={secondary.to} className="text-ink-soft">{secondary.label}</ArrowLink>}
               </div>
               {facts && facts.length > 0 && (
-                <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-faint">{facts.join(' · ')}</p>
+                <p className="mt-4 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-ink-faint">{facts.join(', ')}</p>
               )}
             </div>
           </div>
@@ -35,12 +35,10 @@ export function CtaBand({ title, offer, primary = { label: 'Get your AI roadmap'
   }
   return (
     <section className="relative overflow-hidden bg-void py-28 text-white md:py-36">
-      <div className="pointer-events-none absolute inset-0 opacity-60">
-        <HalftoneBackground dotSize={5} spacing={26} dotColor="#ff6301" baseColor="transparent" opacity={0.35} gradient={{ type: 'radial', from: 'center' }} />
-      </div>
+      <PageField shape={field} side="foot" />
       <div className="relative mx-auto max-w-3xl px-7 text-center">
-        <h2 className="font-display text-[34px] leading-[1.08] tracking-[-0.01em] text-phos md:text-[54px]">{title}</h2>
-        <p className="mx-auto mt-5 max-w-md text-[17px] leading-relaxed text-ghost">{offer}</p>
+        <h2 className="font-display text-[2.125rem] leading-[1.08] tracking-[-0.01em] text-phos md:text-[3.375rem]">{title}</h2>
+        <p className="mx-auto mt-5 max-w-md text-[1.0625rem] leading-relaxed text-ghost">{offer}</p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
           <Button to={primary.to} variant="ember">
             {primary.label}
@@ -48,25 +46,26 @@ export function CtaBand({ title, offer, primary = { label: 'Get your AI roadmap'
           {secondary && (
             <Link
               to={secondary.to}
-              className="border-b border-white/30 pb-1 font-mono text-[12px] uppercase tracking-[0.08em] text-phos transition-colors hover:border-white"
+              className="border-b border-white/30 pb-1 text-[0.9375rem] text-phos transition-colors hover:border-white"
             >
               {secondary.label}
             </Link>
           )}
         </div>
         {facts && facts.length > 0 && (
-          <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-ghost">{facts.join(' · ')}</p>
+          <p className="mt-6 text-sm text-ghost">{facts.join(', ')}</p>
         )}
       </div>
     </section>
   )
 }
 
+/* The footer of the live site, on the dark ground */
 export function Footer() {
   const { pathname } = useLocation()
   const modified = lastModifiedFor(pathname)
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-paper">
+    <footer className="hm-dark relative overflow-hidden border-t border-line">
       <Img
         src="/images/brand/arinox-a-orange.avif"
         alt=""
@@ -77,11 +76,11 @@ export function Footer() {
       <div className="relative z-10 mx-auto max-w-6xl px-7 pb-12 pt-16">
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3 lg:grid-cols-[1.5fr_repeat(5,1fr)]">
           <div className="col-span-2 md:col-span-3 lg:col-span-1">
-            <Img src="/images/brand/logo-black.avif" alt="Arinox" loading="lazy" className="mb-4 h-[22px] w-auto" />
+            <Img src="/images/brand/logo-orange.avif" alt="Arinox" loading="lazy" className="mb-4 h-[22px] w-auto" />
             <p className="max-w-[240px] text-sm text-ink-soft">
               Enterprise AI that runs the work, not the deck.
             </p>
-            <p className="mt-3 font-mono text-[11.5px] text-ink-faint">Sovereign. Scalable. Yours.</p>
+            <p className="mt-3 font-mono text-[0.8125rem] uppercase tracking-[0.08em] text-ink-faint">Sovereign AI infrastructure company</p>
             <img
               src={company.inception.src}
               alt={company.inception.alt}
@@ -109,6 +108,7 @@ export function Footer() {
             <FooterLink to="/case-studies">All case studies</FooterLink>
           </FooterCol>
           <FooterCol title="Company">
+            <FooterLink to="/infrastructure">Infrastructure</FooterLink>
             <FooterLink to="/people">People</FooterLink>
             <FooterLink to="/partners">Partners</FooterLink>
             <FooterLink to="/careers">Careers</FooterLink>
@@ -124,13 +124,13 @@ export function Footer() {
             <FooterExternal href={company.youtube} icon={<YoutubeIcon size={16} className="text-ember-deep" />}>YouTube</FooterExternal>
           </FooterCol>
         </div>
-        <div className="mt-16 flex flex-wrap justify-between gap-2.5 border-t border-line pt-6 font-mono text-[11.5px] text-ink-faint">
+        <div className="mt-16 flex flex-wrap justify-between gap-2.5 border-t border-line pt-6 font-mono text-[0.71875rem] text-ink-faint">
           <span>© 2026 Adisen Tech Private Limited · Bengaluru · All rights reserved.</span>
           <span className="flex gap-5">
-            <Link to="/privacy" className="transition-colors hover:text-ink">Privacy</Link>
-            <Link to="/terms" className="transition-colors hover:text-ink">Terms</Link>
-            <Link to="/cookies" className="transition-colors hover:text-ink">Cookies</Link>
-            <button type="button" onClick={openSettings} className="transition-colors hover:text-ink">
+            <Link to="/privacy" className="inline-flex min-h-[28px] items-center transition-colors hover:text-ink">Privacy</Link>
+            <Link to="/terms" className="inline-flex min-h-[28px] items-center transition-colors hover:text-ink">Terms</Link>
+            <Link to="/cookies" className="inline-flex min-h-[28px] items-center transition-colors hover:text-ink">Cookies</Link>
+            <button type="button" onClick={openSettings} className="inline-flex min-h-[28px] items-center transition-colors hover:text-ink">
               Cookie settings
             </button>
           </span>

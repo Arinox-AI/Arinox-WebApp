@@ -11,7 +11,7 @@ export const STATIC_ROUTES = [
   '/industries/construction', '/industries/secure', '/industries/digital-twin',
   '/industry/bfsi', '/industry/healthcare', '/industry/manufacturing', '/industry/defence',
   '/industry/government', '/industry/fmcg', '/industry/retail',
-  '/partners', '/people', '/get-started', '/contact', '/pricing', '/blog', '/careers',
+  '/infrastructure', '/partners', '/people', '/get-started', '/contact', '/pricing', '/blog', '/careers',
   '/privacy', '/terms', '/cookies',
 ];
 

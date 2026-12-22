@@ -1,8 +1,9 @@
 import { FileDown } from 'lucide-react';
-import SEO from '../components/ui/SEO';
+import SEO, { faqJsonLd } from '../components/ui/SEO';
 import { Section } from '../components/site/Section';
 import { Button } from '../components/site/Button';
-import { HalftoneBackground } from '../components/site/HalftoneBackground';
+import { PageField } from '../components/site/PageField';
+import { SceneFilm } from '../components/site/SceneFilm';
 import { Label } from '../components/site/Layout';
 import { CtaBand } from '../components/site/Shell';
 import { ComplianceBadges } from '../components/site/ComplianceBadges';
@@ -10,15 +11,7 @@ import { hardwareGroup } from '../data/compliance';
 import { tiers, headlineClaims, governance, kogo, businessApps, appsIntro, commandCoreFaq } from '../data/commandcore';
 import { PricingFaq } from '../components/pricing/PricingFaq';
 
-const faqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: commandCoreFaq.items.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
+import { GuideLinks } from '../components/site/GuideLinks';
 import { Img } from '../components/ui/Img';
 
 const SPECS_PDF = '/downloads/arinox-commandcore-specs.pdf';
@@ -35,7 +28,7 @@ const CommandCore = () => (
       title="CommandCore™ | Arinox AI"
       description="CommandCore is Arinox's sovereign AI micro-datacenter: compute, models, KOGO and governance inside your perimeter. Fully air-gapped."
       canonical="https://www.arinox.ai/commandcore"
-      jsonLd={[faqJsonLd, {
+      jsonLd={[faqJsonLd(commandCoreFaq.items, 'https://www.arinox.ai/commandcore'), {
         '@context': 'https://schema.org',
         '@type': 'Product',
         name: 'CommandCore',
@@ -46,15 +39,14 @@ const CommandCore = () => (
         manufacturer: { '@type': 'Organization', name: 'Arinox AI', url: 'https://www.arinox.ai' },
       }]}
     />
+    <div className="hm-dark">
 
     <section className="relative overflow-hidden px-7 pb-8 pt-20 md:pt-28">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-56 opacity-70" aria-hidden>
-        <HalftoneBackground dotSize={4} spacing={20} dotColor="#ff6301" opacity={0.35} gradient={{ type: 'linear', angle: 90 }} />
-      </div>
+      <PageField shape="orbit" side="back" />
       <div className="relative mx-auto grid max-w-[68.5rem] items-center gap-12 lg:grid-cols-[1fr_0.9fr]">
         <div className="text-center lg:text-left">
           <div className="mb-5 flex justify-center lg:justify-start"><Label>Sovereign · on-premises · air-gapped</Label></div>
-          <h1 className="font-display text-[40px] leading-[1.06] tracking-[-0.025em] md:text-[62px]">
+          <h1 className="one-word font-display text-[2.5rem] leading-[1.06] tracking-[-0.025em] md:text-[3.875rem]">
             Command<span className="italic text-ember">Core™</span>
           </h1>
           <p className="mx-auto mt-6 max-w-[540px] text-lg leading-relaxed text-ink-soft lg:mx-0">
@@ -81,9 +73,9 @@ const CommandCore = () => (
       <div className="grid gap-10 md:grid-cols-3">
         {headlineClaims.map((c) => (
           <div key={c.big} className="border-t border-ink/80 pt-6">
-            <p className="num font-display text-[38px] leading-none tracking-[-0.03em]">{c.big}</p>
-            <p className="mt-3 font-mono text-[12px] uppercase tracking-[0.12em] text-ember-deep">{c.small}</p>
-            <p className="mt-3 text-[14.5px] leading-relaxed text-ink-soft">{c.note}</p>
+            <p className="num font-display text-[2.375rem] leading-none tracking-[-0.03em]">{c.big}</p>
+            <p className="mt-3 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-ember-deep">{c.small}</p>
+            <p className="mt-3 text-[0.90625rem] leading-relaxed text-ink-soft">{c.note}</p>
           </div>
         ))}
       </div>
@@ -93,10 +85,10 @@ const CommandCore = () => (
     <Section border>
       <Label>The lineup</Label>
       <div className="mt-5 flex flex-wrap items-end justify-between gap-6">
-        <h2 className="max-w-2xl font-display text-[34px] leading-[1.08] tracking-[-0.02em] md:text-[46px]">
+        <h2 className="max-w-2xl font-display text-[2.125rem] leading-[1.08] tracking-[-0.02em] md:text-[2.875rem]">
           Three machines. One operating system.
         </h2>
-        <p className="max-w-sm text-[15px] leading-relaxed text-ink-soft">
+        <p className="max-w-sm text-[0.9375rem] leading-relaxed text-ink-soft">
           Pick the footprint that fits the room. Every form factor runs the same agents and the
           same governance.
         </p>
@@ -115,13 +107,13 @@ const CommandCore = () => (
             </div>
             <div>
               <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <h3 className="font-display text-[24px] tracking-[-0.01em]">{m.name}</h3>
-                <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-ember-deep">{m.tagline}</span>
+                <h3 className="font-display text-[1.5rem] tracking-[-0.01em]">{m.name}</h3>
+                <span className="font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-ember-deep">{m.tagline}</span>
               </div>
-              <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ink-soft">{m.desc}</p>
+              <p className="mt-3 max-w-xl text-[0.9375rem] leading-relaxed text-ink-soft">{m.desc}</p>
               <div className="mt-5">
                 {m.specs.slice(0, 3).map((s) => (
-                  <div key={s.label} className="grid grid-cols-[110px_1fr] gap-4 border-t border-line py-2.5 text-[13.5px]">
+                  <div key={s.label} className="grid grid-cols-[110px_1fr] gap-4 border-t border-line py-2.5 text-[0.84375rem]">
                     <span className="eyebrow text-ink-faint">{s.label}</span>
                     <span className="font-medium">{s.value[0]}</span>
                   </div>
@@ -143,10 +135,10 @@ const CommandCore = () => (
       <div className="grid items-start gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
         <div>
           <Label>Why a box, not a cloud</Label>
-          <h2 className="mt-5 font-display text-[30px] leading-tight tracking-[-0.01em] md:text-[40px]">
+          <h2 className="mt-5 font-display text-[1.875rem] leading-tight tracking-[-0.01em] md:text-[2.5rem]">
             Compliance is where the compute sits.
           </h2>
-          <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-ink-soft">
+          <p className="mt-4 max-w-lg text-[1rem] leading-relaxed text-ink-soft">
             A model that never leaves the building cannot leak. CommandCore puts the compute, the
             data, and the audit trail inside your walls, and leaves them there.
           </p>
@@ -154,8 +146,8 @@ const CommandCore = () => (
         <div className="border-t border-ink/80">
           {governance.map((g) => (
             <div key={g.title} className="border-b border-line py-5">
-              <p className="font-display text-[18px] tracking-[-0.01em]">{g.title}</p>
-              <p className="mt-1.5 text-[14.5px] leading-relaxed text-ink-soft">{g.desc}</p>
+              <p className="font-display text-[1.125rem] tracking-[-0.01em]">{g.title}</p>
+              <p className="mt-1.5 text-[0.90625rem] leading-relaxed text-ink-soft">{g.desc}</p>
             </div>
           ))}
         </div>
@@ -166,19 +158,24 @@ const CommandCore = () => (
     <Section border id="kogo" className="scroll-mt-[72px]">
       <Label>The agentic layer &middot; {kogo.name}</Label>
       <div className="mt-5 flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
-        <h2 className="max-w-2xl font-display text-[32px] leading-[1.08] tracking-[-0.02em] md:text-[42px]">
+        <h2 className="max-w-2xl font-display text-[2rem] leading-[1.08] tracking-[-0.02em] md:text-[2.625rem]">
           Infrastructure becomes work.
         </h2>
-        <p className="max-w-sm text-[15px] leading-relaxed text-ink-soft">
+        <p className="max-w-sm text-[0.9375rem] leading-relaxed text-ink-soft">
           Sitting on the data layer, {kogo.name} turns that infrastructure into agents that plan,
           act and stay accountable.
         </p>
       </div>
-      <p className="mt-6 max-w-3xl text-[17px] leading-relaxed text-ink-soft">{kogo.desc}</p>
-      <div className="mt-10 grid gap-x-16 gap-y-0 sm:grid-cols-2">
-        {kogo.points.map((p) => (
-          <div key={p} className="border-b border-line py-3.5 text-[14.5px] leading-relaxed text-ink-soft">{p}</div>
-        ))}
+      <div className="mt-8 grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14">
+        <SceneFilm name="arm" />
+        <div>
+          <p className="text-[1.0625rem] leading-relaxed text-ink-soft">{kogo.desc}</p>
+          <div className="mt-6">
+            {kogo.points.map((p) => (
+              <div key={p} className="border-b border-line py-3 text-[0.90625rem] leading-relaxed text-ink-soft">{p}</div>
+            ))}
+          </div>
+        </div>
       </div>
     </Section>
 
@@ -187,39 +184,46 @@ const CommandCore = () => (
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <Label dark>{appsIntro.overline}</Label>
-          <h2 className="mt-5 max-w-2xl font-display text-[34px] leading-[1.08] tracking-[-0.02em] text-phos md:text-[46px]">
+          <h2 className="mt-5 max-w-2xl font-display text-[2.125rem] leading-[1.08] tracking-[-0.02em] text-phos md:text-[2.875rem]">
             {appsIntro.title}
           </h2>
         </div>
-        <p className="max-w-sm text-[15px] leading-relaxed text-ghost">{appsIntro.side}</p>
+        <p className="max-w-sm text-[0.9375rem] leading-relaxed text-ghost">{appsIntro.side}</p>
       </div>
-      <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-ghost">{appsIntro.lead}</p>
+      <div className="mt-8 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14">
+        <p className="text-[1.0625rem] leading-relaxed text-ghost">{appsIntro.lead}</p>
+        <SceneFilm name="suite" />
+      </div>
       <div className="mt-10 grid gap-x-16 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         {businessApps.map((a) => (
           <div key={a.name} className="border-t border-white/20 pt-6">
             <p className="eyebrow text-ember">{a.name}</p>
             {a.full && (
-              <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ghost">{a.full}</p>
+              <p className="mt-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-ghost">{a.full}</p>
             )}
-            <p className="mt-3 text-[14.5px] leading-relaxed text-ghost">{a.desc}</p>
+            <p className="mt-3 text-[0.90625rem] leading-relaxed text-ghost">{a.desc}</p>
           </div>
         ))}
       </div>
       <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
         <Button to="/contact" variant="ghostDark" size="sm">{appsIntro.cta}</Button>
-        <span className="font-mono text-[11.5px] uppercase tracking-[0.08em] text-ghost">{appsIntro.foot}</span>
+        <span className="font-mono text-[0.71875rem] uppercase tracking-[0.08em] text-ghost">{appsIntro.foot}</span>
       </div>
     </Section>
 
     <Section border id="faq" className="scroll-mt-[72px]">
       <Label>FAQ</Label>
-      <h2 className="mt-5 font-display text-3xl tracking-[-0.01em] md:text-[40px]">{commandCoreFaq.title}</h2>
+      <h2 className="mt-5 font-display text-3xl tracking-[-0.01em] md:text-[2.5rem]">{commandCoreFaq.title}</h2>
       <div className="mt-8 max-w-[860px]">
         <PricingFaq items={commandCoreFaq.items} />
       </div>
+      <GuideLinks slugs={['what-is-commandcore', 'what-is-kogo-os', 'air-gapped-vs-cloud-ai']} />
     </Section>
 
+    </div>
+
     <CtaBand
+      field="shield"
       title="Ask for the benchmarks."
       offer={
         <>

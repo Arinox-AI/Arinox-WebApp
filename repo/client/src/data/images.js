@@ -45,6 +45,12 @@ export const IMAGES = {
   /* industries/, sector photography (blog imagery) */
   banking:    '/images/industries/banking.webp',
   technology: '/images/industries/technology.webp',
+
+  /* scenes/, 3D stills for the guides (source: scripts/bundle-art) */
+  'sovereign-ai': '/images/scenes/lock.webp',
+  'air-gapped':   '/images/scenes/gap.webp',
+  'agentic-os':   '/images/scenes/layers.webp',
+  'edge-to-core': '/images/scenes/chip.webp',
 };
 
 export const img = (key) => IMAGES[key] || IMAGES['commandcore-hero'];

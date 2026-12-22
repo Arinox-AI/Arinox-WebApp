@@ -288,12 +288,13 @@ export function buildFlowPayload({ answers, contact, enquiry = null, token }) {
 }
 
 /* Contact page intake offer: once someone has answered the ten questions,
-   the offer stops showing. */
+   the offer stops showing for the rest of the visit. */
 export const DONE_KEY = 'arinox-intake-done';
 
 export function hasCompletedIntake() {
   try {
-    return localStorage.getItem(DONE_KEY) === '1';
+    localStorage.removeItem(DONE_KEY); // earlier versions kept it for good
+    return sessionStorage.getItem(DONE_KEY) === '1';
   } catch {
     return false;
   }
@@ -301,7 +302,7 @@ export function hasCompletedIntake() {
 
 export function markIntakeDone() {
   try {
-    localStorage.setItem(DONE_KEY, '1');
+    sessionStorage.setItem(DONE_KEY, '1');
   } catch {
     /* storage unavailable - the offer simply shows again next time */
   }

@@ -5,10 +5,9 @@
    publishedAt/readTime persona: `author` + `image` in client shape);
    API posts merge into this list by slug, never duplicating. */
 
-import { img } from './images';
+import { img } from './images.js';
 
 const AI_FINANCE_IMG   = img('banking');
-const SERVER_ROOM_IMG  = img('commandcore-hero');
 const FACTORY_AUTO_IMG = img('technology');
 
 export const blogPosts = [
@@ -19,7 +18,7 @@ export const blogPosts = [
     seoDescription: 'Sovereign AI runs under your control: your infrastructure, your data, your rules. What it means, who needs it, and how it can be deployed.',
     title: 'What Is Sovereign AI, and Who Needs It?',
     excerpt: 'Sovereign AI is AI that runs under your control: your infrastructure, your data and your rules, with nothing leaving your perimeter unless you decide it should. It matters most where data cannot leave, such as government, defence and banking.',
-    image: SERVER_ROOM_IMG,
+    image: img('sovereign-ai'),
     author: { name: 'Arinox AI Team', role: 'AI Transformation' },
     category: 'Guide', domain: 'Sovereign AI', publishedAt: '2026-12-03', readTime: 4,
     body: [
@@ -38,7 +37,7 @@ export const blogPosts = [
     seoDescription: 'Air-gapped, private cloud or public cloud? How to choose where enterprise AI runs, by industry and use case. Government and defence run air-gapped.',
     title: 'Air-Gapped vs Cloud AI: How to Choose by Industry and Use Case',
     excerpt: 'Choose air-gapped AI where data cannot leave the building, as in government and defence. Choose a private or public cloud where speed and scale matter more. With the right platform, your data stays under your control wherever it runs.',
-    image: img('technology'),
+    image: img('air-gapped'),
     author: { name: 'Arinox AI Team', role: 'AI Transformation' },
     category: 'Guide', domain: 'Sovereign AI', publishedAt: '2026-12-03', readTime: 5,
     body: [
@@ -54,14 +53,14 @@ export const blogPosts = [
     _id: 'what-is-kogo-os',
     slug: 'what-is-kogo-os',
     seoTitle: 'What Is KOGO OS? The Agentic Layer Explained',
-    seoDescription: 'KOGO OS is Arinox’s agentic operating system: it builds and orchestrates AI agents, manages their memory and logs every action on your infrastructure.',
+    seoDescription: 'KOGO OS is Arinox’s flagship agentic operating system: it builds and runs AI agents, manages their memory and logs every action they take.',
     title: 'What Is KOGO OS? The Agentic Operating System Explained',
-    excerpt: 'KOGO OS is Arinox’s agentic operating system. It sits between your infrastructure and your work, building AI agents, running them together, managing their memory and tools, and logging every action so each step stays auditable.',
-    image: img('commandcore-hero'),
+    excerpt: 'KOGO OS is Arinox’s flagship agentic operating system. It sits between your infrastructure and your work, building AI agents, running them together, managing their memory and tools, and logging every action so each step stays auditable.',
+    image: img('agentic-os'),
     author: { name: 'Arinox AI Team', role: 'AI Transformation' },
     category: 'Guide', domain: 'Agentic AI', publishedAt: '2026-12-03', readTime: 4,
     body: [
-      'KOGO OS is an agentic operating system: the layer between your infrastructure and your work. Where a chatbot answers questions, an agent carries out a task such as reviewing, reconciling, scheduling or deciding, and KOGO OS is where those agents are built, run and governed. It runs on CommandCore and can also run in a private cloud or in your own cloud.',
+      'KOGO OS is Arinox’s flagship agentic operating system: the layer between your infrastructure and your work. Where a chatbot answers questions, an agent carries out a task such as reviewing, reconciling, scheduling or deciding, and KOGO OS is where those agents are built, run and governed. It runs on CommandCore and can also run in a private cloud or in your own cloud.',
       'It has four jobs. The Agent Builder lets teams create workflows with low-code, drag-and-drop tools. The Agent Store provides ready agents for video, audio, text and OCR. The Agentic Mesh orchestrates multiple agents together with shared memory. The model manager hosts, fine-tunes and routes open models, with support for 250+ models and 500+ tools and connectors, and no cloud lock-in.',
       'Governance is built in, not added later. Policy and guardrails include PII controls, there is a red-team and evaluation harness, and live runs can be replayed with full observability. Access uses SSO (SAML or OIDC) with MFA and role- and attribute-based controls, data is protected with TLS 1.2+ in transit and AES-256 at rest, and keys can be customer-managed through KMS or HSM. Every run can produce an exportable audit pack.',
       'KOGO OS also drives the business systems a company already depends on. ERP, HRMS, CRM, Accounting, Legal, SCM, CLM, Marketing and Helpdesk are included in the platform, with agents doing the work that used to be handled by hand in each. It connects to the systems you already run, so there is no rip-and-replace.',
@@ -91,7 +90,7 @@ export const blogPosts = [
   {
     _id: 'uae-india-enterprise-ai-roundtable',
     slug: 'uae-india-enterprise-ai-roundtable',
-    seoTitle: 'UAE-India Enterprise AI Roundtable at IIM Bangalore',
+    seoTitle: 'UAE-India Enterprise AI Roundtable, IIM Bangalore',
     seoDescription: 'Arinox facilitated the Interaction session at the UAE Embassy roundtable at IIM Bangalore NSRCEL: what AI firms must prove to enter the UAE market.',
     title: 'Arinox AI – UAE-India – Enterprise AI Possibilities',
     excerpt: 'Arinox AI facilitated the Interaction session at a UAE Embassy roundtable at IIM Bangalore\'s NSRCEL, ahead of the UAE-India Start-Up Series 2.0, and presented its views on enterprise AI transformation and KOGO OS.',
@@ -300,7 +299,7 @@ export const blogPosts = [
     seoTitle: 'Edge-to-Core AI: On-Prem HPC as a Profit Center',
     title: 'Edge-to-Core AI: Turning On-Prem HPC Into a Profit Center',
     excerpt: 'Inside a Tier-1 bank that flipped its dormant DGX cluster into an agent farm and paid off hardware amortisation two quarters early.',
-    image: SERVER_ROOM_IMG,
+    image: img('edge-to-core'),
     author: { name: 'P.N. Sudarshan', role: 'Global CTO, HPE' },
     category: 'Technology', domain: 'BFSI', publishedAt: '2025-04-20', readTime: 9,
     body: [

@@ -12,10 +12,25 @@
 
 export const industriesMeta = {
   overline: 'All products',
-  titleLead: 'One AI appliance.',
-  titleAccent: 'Five operating systems.',
-  lead: 'CommandCore, our sovereign AI appliance, and packaged AI operating systems built sector by sector: your data inside, every decision yours.',
-  spine: 'Signals in, decisions out, you approve: the same loop under every product.',
+  title: 'One platform. A system for every part of your business.',
+  lead: 'KOGO OS, our flagship agentic operating system, runs the AI agents. Each product puts them to work in one area. Your data stays inside, and every decision stays yours.',
+  spine: 'Signals in, decisions out, you approve. The same loop runs under every product.',
+};
+
+/* The flagship opens the hub, above the product list. It is told in full on the
+   CommandCore page, so it links there and is not in the Products menu. */
+export const flagship = {
+  id: 'kogo-os',
+  name: 'KOGO OS',
+  tagline: 'Our flagship agentic operating system.',
+  short: 'The layer between your infrastructure and your work. It builds AI agents, runs them together, manages their memory and tools, and logs every action.',
+  info: [
+    { t: 'Models', d: '250+ supported' },
+    { t: 'Integrations', d: '500+ with the tools you use' },
+    { t: 'Agents', d: '100+ ready to start with' },
+  ],
+  to: '/commandcore#kogo',
+  cta: 'Explore KOGO OS',
 };
 
 export const products = [
@@ -27,6 +42,7 @@ export const products = [
     status: '',
     available: true,
     tagline: 'Agentic AI in a box.',
+    short: 'Our own AI appliance: compute, models, agents and governance in one machine, inside your building.',
     line: 'Our sovereign AI appliance: a self-contained micro-datacenter that brings compute, models, agentic intelligence and governance inside your perimeter.',
     info: [
       { t: 'Runs', d: 'in your building, air-gapped' },
@@ -44,6 +60,7 @@ export const products = [
     status: '',
     available: true,
     tagline: 'Every signal read as it lands. Every fix drafted with its reason.',
+    short: 'Ads, funnel, footfall and CRM in one operating picture. You approve every move.',
     line: 'An AI-native control plane for marketing: ads, funnel, footfall and CRM in one operating picture. You approve every move.',
     info: [
       { t: 'Signals in', d: 'ads, funnel, store and CRM' },
@@ -61,6 +78,7 @@ export const products = [
     status: '',
     available: true,
     tagline: 'From product concept to delivery, in one picture.',
+    short: 'Product development, sourcing, production, inventory and sales in one place, for apparel, footwear, accessories, home goods and workwear.',
     line: 'One control plane across product development, sourcing, production, inventory and sales, for apparel, footwear, accessories, home goods, lifestyle products and workwear.',
     info: [
       { t: 'Signals in', d: 'orders, production, materials, quality' },
@@ -79,6 +97,7 @@ export const products = [
     status: '',
     available: true,
     tagline: 'From order to production to delivery, in one picture.',
+    short: 'For factories, manufacturers and exporters: planning, materials, capacity, shop floor, quality and delivery read together, so problems surface before they cost the shift.',
     line: 'One control plane for factories, manufacturers, exporters and production-led businesses: production planning, materials, capacity, shop-floor visibility, quality and delivery commitments read together, so problems surface before they cost the shift.',
     info: [
       { t: 'Signals in', d: 'orders, materials, machines, quality' },
@@ -97,6 +116,7 @@ export const products = [
     status: '',
     available: true,
     tagline: 'One chain from land to the bank entry.',
+    short: 'Land, contracts, approvals, sales, site work and money, linked in one chain. Agents run the routine, people handle the exceptions.',
     line: 'Every project is six businesses in one — land, contracts, approvals, sales, site work and money. One AI-native chain links them, where every link carries proof, AI agents run the routine and people handle the exceptions.',
     info: [
       { t: 'Signals in', d: 'contracts, site evidence, sales, bank entries' },
@@ -115,6 +135,7 @@ export const products = [
     status: '',
     available: true,
     tagline: 'The perimeter watches back.',
+    short: 'Agents that attack and defend on your side of the wall, a perimeter that learns every attempt, and files that refuse to move quietly.',
     line: 'One control plane for security operations: agents that attack and defend on your side of the wall, a perimeter that learns every attempt, files that refuse to move quietly.',
     info: [
       { t: 'Signals in', d: 'the whole estate, live' },
@@ -132,6 +153,7 @@ export const products = [
     status: '',
     available: true,
     tagline: 'A twin that sees, predicts and acts.',
+    short: 'Operations, security, assets, simulation, cyber and crisis response in one live picture of government and defence sites. Air-gapped, with a human approving every action.',
     line: 'The sovereign, AI-native digital twin for government and defence sites: operations, security, assets, simulation, cyber and crisis response in one live picture. Air-gapped, with a human approving every action.',
     info: [
       { t: 'Signals in', d: 'cameras, sensors, systems, drawings' },

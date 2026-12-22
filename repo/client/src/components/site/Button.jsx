@@ -23,7 +23,7 @@ export function Button({
   className = '',
 }) {
   const cls = `chip inline-flex items-center justify-center gap-2 rounded-btn font-medium leading-none transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-out active:scale-[0.97] ${
-    size === 'sm' ? 'px-[18px] py-3 text-[11.5px]' : 'px-6 py-3.5 text-[12.5px]'
+    size === 'sm' ? 'px-[18px] py-3 text-[0.71875rem]' : 'px-6 py-3.5 text-[0.78125rem]'
   } ${styles[variant]} ${disabled ? 'pointer-events-none opacity-50' : ''} ${className}`
 
   if (to) {
@@ -51,7 +51,7 @@ export function Button({
 }
 
 export function TextLink({ children, to, dark = false }) {
-  const cls = `text-[15px] font-medium inline-block border-b pb-0.5 transition-colors duration-150 ${
+  const cls = `text-[0.9375rem] font-medium inline-block border-b pb-0.5 transition-colors duration-150 ${
     dark ? 'text-white border-white/30 hover:border-white' : 'text-ink border-line hover:border-ink'
   }`
   return <Link to={to} className={cls}>{children}</Link>
@@ -61,7 +61,7 @@ export function TextLink({ children, to, dark = false }) {
  *  Use for every action that is not the one filled primary in a view.
  *  Renders a router Link (`to`), an anchor (`href`) or a button (`onClick`). */
 export function ArrowLink({ children, to, href, onClick, download, dark = false, arrow = 'after', className = '' }) {
-  const cls = `inline-flex min-h-[44px] items-center gap-2 font-mono text-[12px] uppercase tracking-[0.08em] transition-colors ${
+  const cls = `inline-flex min-h-[44px] items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.08em] transition-colors ${
     dark ? 'text-phos hover:text-ember' : 'text-ink hover:text-ember-deep'
   } ${className}`
   const inner = (

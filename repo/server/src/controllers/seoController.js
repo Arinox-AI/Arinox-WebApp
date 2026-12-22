@@ -9,7 +9,7 @@ const { getShell, getNotFoundPage, injectMeta, minimalShell, esc, seoOrigin, rea
 const { CASE_STUDY_SLUGS, BLOG_POSTS } = require('../data/sitemap');
 
 const BLOG_DESC = 'Field notes from the AI transformation frontier. Strategy, case studies, technology insights, and research from the Arinox AI team.';
-const SITE_DESC = 'Arinox is an AI transformation company. We implement private AI end to end through CommandCore and KOGO OS, on your own infrastructure or cloud, so your data stays under your control wherever it runs. Built in India.';
+const SITE_DESC = 'Arinox is an AI infrastructure company. We deliver solutions, models and infrastructure as one system, deployed in the cloud or on your premises.';
 
 const withTimeout = async (q, ms = 2500) => {
   const sleep = new Promise((resolve) => setTimeout(() => resolve('__timeout__'), ms));
@@ -87,7 +87,7 @@ const staticPage = (req, res, next) => {
   const base = seoOrigin();
   const pathname = req.path === '/' ? '/' : req.path.replace(/\/+$/, '');
   return sendShell({
-    title: 'Arinox AI | Private AI, Implemented End-to-End',
+    title: 'Arinox AI',
     description: SITE_DESC,
     canonical: `${base}${pathname}`,
     image: `${base}/og-image.png`,
@@ -219,7 +219,7 @@ const INDUSTRIES = {
   bfsi: ['BFSI', 'Across banking and financial services: an AI-orchestrated contact floor live at a PSU bank, autonomous tax data retrieval for mortgage operations, and an expense agent that pushes approved claims straight into the ERP with an audit trail of every action.'],
   healthcare: ['Healthcare', 'Agents for hospitals and healthcare operations: first-touch patient queries handled inside the hospital network, claims processed at roughly double the throughput, and clinical protocols kept through staff turnover with every answer cited to its source.'],
   manufacturing: ['Manufacturing', 'Agents for factories and manufacturers: demand forecasting that cuts surplus inventory, predictive maintenance that flags drift before failure, constraint-aware production scheduling, and a multi-agent pipeline that processes 100K+ part lines without adding headcount.'],
-  defence: ['Defence', 'Deployed on classified, air-gapped networks with zero cloud dependency: multi-source situational awareness with the National Data Centre, geospatial analysis on edge hardware, a live ledger of critical assets, and drone threat detection that gives the operator a ranked, explainable read.'],
+  defence: ['Defence', 'Built for classified, air-gapped networks with zero cloud dependency: multi-source situational awareness, geospatial analysis on edge hardware, a live ledger of critical assets, and drone threat detection that gives the operator a ranked, explainable read.'],
   government: ['Government', 'Agents for public bodies: round-the-clock tender monitoring with alerts within hours of publication, policy precedents kept through officer rotation with answers cited to source, and cross-department analytics across disconnected citizen databases.'],
   fmcg: ['FMCG', 'Agents across the FMCG chain: demand forecasting and replenishment, live distributor visibility for route-to-market, outlet-level shelf and out-of-stock detection, and one governed data layer across seven-plus business units.'],
   retail: ['Retail', 'Agents for stores and contact centres: every customer call scored instead of a sample, incentive payouts computed with a full audit trail, and existing CCTV turned into a decision layer for staffing, service and sales.'],

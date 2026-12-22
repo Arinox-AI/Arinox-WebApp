@@ -10,7 +10,7 @@ vi.mock('@vercel/analytics/react', () => ({ Analytics: () => null }));
 afterEach(cleanup);
 
 describe('/industries hub list', () => {
-  it('renders one flat list in menu order, with no group labels and no numerals', () => {
+  it('renders the flagship, then one flat list in menu order, with no group labels and no numerals', () => {
     const { container } = render(
       <MemoryRouter>
         <HelmetProvider>
@@ -19,8 +19,9 @@ describe('/industries hub list', () => {
       </MemoryRouter>
     );
     expect(container.textContent).not.toMatch(/Hardware|By industry|By function/);
-    const names = [...container.querySelectorAll('h2')].map((h) => h.textContent).filter((t) => t !== 'Start with your industry.')
+    const names = [...container.querySelectorAll('.hm-panel h2')].map((h) => h.textContent).filter((t) => t !== 'Start with your industry.')
     expect(names).toEqual([
+      'KOGO OS',
       'CommandCore™',
       'Marketing OS',
       'Fashion & Lifestyle OS',

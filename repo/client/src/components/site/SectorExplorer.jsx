@@ -36,7 +36,7 @@ export function SectorExplorer({ explorer, icons = {} }) {
                 aria-hidden
                 className={selected ? 'text-ember' : 'text-ink-faint transition-colors group-hover:text-ink'}
               />
-              <span className={`text-[13px] font-medium leading-snug ${selected ? 'text-ink' : 'text-ink-soft'}`}>
+              <span className={`text-[0.8125rem] font-medium leading-snug ${selected ? 'text-ink' : 'text-ink-soft'}`}>
                 {s.name}
               </span>
             </button>
@@ -48,20 +48,20 @@ export function SectorExplorer({ explorer, icons = {} }) {
       <div className="grid gap-10 pt-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16" aria-live="polite">
         <div>
           <p className="eyebrow text-ember-deep">{active.name}</p>
-          <p className="mt-4 font-display text-[22px] leading-snug tracking-[-0.01em] md:text-[26px]">
+          <p className="mt-4 font-display text-[1.375rem] leading-snug tracking-[-0.01em] md:text-[1.625rem]">
             {active.intro}
           </p>
         </div>
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint">
+          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-ink-faint">
             {explorer.watchLabel}
           </p>
           <ul className="mt-3 border-t border-ink/80">
             {active.watch.map((r) => (
               <li key={r.t} className="grid grid-cols-[auto_7.5rem_1fr] items-start gap-x-3 border-b border-line py-3">
                 <span aria-hidden className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-ember/80" />
-                <span className="pt-0.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-faint">{r.t}</span>
-                <span className="text-[13.5px] leading-relaxed text-ink-soft">{r.d}</span>
+                <span className="pt-0.5 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-ink-faint">{r.t}</span>
+                <span className="text-[0.84375rem] leading-relaxed text-ink-soft">{r.d}</span>
               </li>
             ))}
           </ul>

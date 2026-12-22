@@ -1,22 +1,28 @@
 import { Helmet } from 'react-helmet-async';
-import { company } from '../../data/site';
+import { company, home } from '../../data/site';
 import { lastModifiedFor } from '../../data/pageDates';
 
 const SITE = 'https://www.arinox.ai';
 const ORG_ID = `${SITE}/#organization`;
-const ORG_DESCRIPTION = 'Arinox AI is a Bengaluru-based, end-to-end enterprise AI transformation company, a brand of Adisen Tech Private Limited. It helps enterprises and governments adopt AI through solutioning, buildout and managed services, on KOGO OS with CommandCore for private and sovereign deployments.';
+const ORG_DESCRIPTION = `${home.definition} KOGO OS is its flagship agentic operating system, and CommandCore is its appliance for air-gapped sites. Arinox is a brand of Adisen Tech Private Limited.`;
 
 /* The one Organization node every page carries; page schema links to it by @id. */
 const organization = {
   '@type': 'Organization',
   '@id': ORG_ID,
   name: 'Arinox AI',
+  alternateName: 'Arinox',
   legalName: 'Adisen Tech Private Limited',
   url: SITE,
   logo: { '@type': 'ImageObject', '@id': `${SITE}/#logo`, url: `${SITE}/logo.png` },
   description: ORG_DESCRIPTION,
   email: 'assist@arinox.ai',
   foundingDate: '2022',
+  founder: [
+    { '@type': 'Person', name: 'Ajay Kharbanda', jobTitle: 'CEO & Founder' },
+    { '@type': 'Person', name: 'Dr Chytra V Anand', jobTitle: 'Director & Co-Founder' },
+  ],
+  knowsAbout: ['AI infrastructure', 'Agentic AI', 'Sovereign AI', 'Private AI', 'Air-gapped AI', 'On-premises AI', 'KOGO OS', 'CommandCore'],
   sameAs: [
     company.linkedin,
     'https://www.youtube.com/@arinoxai',
@@ -79,8 +85,9 @@ const asNodes = (jsonLd) => (Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] 
  *  - noindex: the 404 and legal pages (no canonical, robots noindex)
  */
 const SEO = ({
-  title = 'Arinox AI | Private AI, Implemented End-to-End',
-  description = ORG_DESCRIPTION,
+  title = 'Arinox AI',
+  socialTitle,
+  description = home.definition,
   canonical = `${SITE}/`,
   image = `${SITE}/og-image.png`,
   type = 'website',
@@ -122,7 +129,7 @@ const SEO = ({
       {!noindex && <link rel="canonical" href={canonical} />}
 
       {/* Open Graph */}
-      <meta property="og:title" content={fullTitle} />
+      <meta property="og:title" content={socialTitle || fullTitle} />
       <meta property="og:description" content={metaDescription} />
       <meta property="og:type" content={type} />
       {!noindex && <meta property="og:url" content={canonical} />}
@@ -136,7 +143,7 @@ const SEO = ({
       {/* Twitter Card */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:site" content="@ArinoxAI" />
-      <meta name="twitter:title" content={fullTitle} />
+      <meta name="twitter:title" content={socialTitle || fullTitle} />
       <meta name="twitter:description" content={metaDescription} />
       <meta name="twitter:image" content={image} />
 
@@ -159,6 +166,17 @@ export const videoJsonLd = (film, description) => ({
   contentUrl: `https://www.youtube.com/watch?v=${film.youtubeId}`,
   embedUrl: `https://www.youtube.com/embed/${film.youtubeId}`,
   publisher: { '@id': ORG_ID },
+});
+
+/* FAQPage node for the questions shown on a page ([{ q, a }]). */
+export const faqJsonLd = (items, url) => ({
+  '@type': 'FAQPage',
+  '@id': `${url}#faq`,
+  mainEntity: items.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
 });
 
 /* Service node for a product/OS page, provided by the Organization. */

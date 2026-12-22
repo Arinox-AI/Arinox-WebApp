@@ -28,7 +28,9 @@ export function startScrollReveal(root) {
         io.unobserve(e.target)
       }
     },
-    { rootMargin: '0px 0px -6% 0px', threshold: 0.06 },
+    // The tall top margin counts everything already scrolled past, so a fast
+    // flick or a jump link never leaves a blank behind.
+    { rootMargin: '100000px 0px 2% 0px', threshold: 0 },
   )
 
   const seen = new WeakSet()

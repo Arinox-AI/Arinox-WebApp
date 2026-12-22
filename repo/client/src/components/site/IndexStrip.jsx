@@ -5,7 +5,7 @@ import { ArrowDown } from 'lucide-react';
    Marketing Suite page into a shared component. Items:
    [{ n: '01', label: 'What changed', href: '#changed' }].
    Highlights the section currently in view (IntersectionObserver). */
-export function IndexStrip({ items, cols = 'sm:grid-cols-3', className = '' }) {
+export function IndexStrip({ items, cols = items.length === 4 ? 'sm:grid-cols-4' : 'sm:grid-cols-3', className = '' }) {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -38,9 +38,9 @@ export function IndexStrip({ items, cols = 'sm:grid-cols-3', className = '' }) {
                   i === active ? 'text-ember-deep' : ''
                 }`}
               >
-                <span className="num font-mono text-[11px] text-ember-deep">{it.n}</span>
+                <span className="num font-mono text-[0.6875rem] text-ember-deep">{it.n}</span>
                 <span
-                  className={`font-display text-[17px] tracking-[-0.01em] transition-colors ${
+                  className={`font-display text-[1.0625rem] tracking-[-0.01em] transition-colors ${
                     i === active ? 'text-ember-deep' : 'text-ink group-hover:text-ember-deep'
                   }`}
                 >

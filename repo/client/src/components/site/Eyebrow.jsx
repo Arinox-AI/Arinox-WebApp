@@ -5,7 +5,7 @@ export function Eyebrow({ children, dark = false, tone, centered = false }) {
     <div className={`mb-4 ${centered ? 'flex justify-center' : ''}`}>
       <span className="inline-flex items-center gap-3">
         <span className={`h-px w-7 shrink-0 ${rule}`} aria-hidden />
-        <span className={`eyebrow ${color}`} style={{ letterSpacing: '0.14em' }}>
+        <span className={`eyebrow ${color}`}>
           {children}
         </span>
       </span>

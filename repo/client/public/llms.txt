@@ -1,11 +1,12 @@
 # Arinox AI
 
-> Arinox is an AI transformation company. We help large organisations implement private AI inside their own environment, strategy, deployment, integration, and operations, end to end. Built in India.
+> Arinox AI is an AI infrastructure company based in Bengaluru, India. We deliver the solutions, models and infrastructure an enterprise needs as one system, deployed in the cloud or on your premises.
 
 Arinox AI is operated by Adisen Tech Private Limited (Registered in Bengaluru, Karnataka, India). Recognised by Startup India (DPIIT). Contact: assist@arinox.ai.
 
 ## Products
 
+- [KOGO OS](https://www.arinox.ai/blog/what-is-kogo-os): Our flagship agentic operating system. The layer between your infrastructure and your work. It builds AI agents, runs them together, manages their memory and tools, and logs every action. Models: 250+ supported; Integrations: 500+ with the tools you use; Agents: 100+ ready to start with.
 - [CommandCore](https://www.arinox.ai/commandcore): Our sovereign AI appliance: a self-contained micro-datacenter that brings compute, models, agentic intelligence and governance inside your perimeter.
 - [Marketing OS](https://www.arinox.ai/industries/marketing): An AI-native control plane for marketing: ads, funnel, footfall and CRM in one operating picture. You approve every move.
 - [Fashion & Lifestyle OS](https://www.arinox.ai/industries/fashion-lifestyle): One control plane across product development, sourcing, production, inventory and sales, for apparel, footwear, accessories, home goods, lifestyle products and workwear.
@@ -53,7 +54,9 @@ Agents for factories and manufacturers: demand forecasting that cuts surplus inv
 
 Regulatory context: Classified networks · air-gapped · MoD.
 
-Deployed on classified, air-gapped networks with zero cloud dependency: multi-source situational awareness with the National Data Centre, geospatial analysis on edge hardware, a live ledger of critical assets, and drone threat detection that gives the operator a ranked, explainable read.
+Built for classified, air-gapped networks with zero cloud dependency: multi-source situational awareness, geospatial analysis on edge hardware, a live ledger of critical assets, and drone threat detection that gives the operator a ranked, explainable read.
+
+Arinox completed a pilot with the Indian Army. The Directorate General of Information Systems (DGIS) certified the successful pilot integration of its agentic AI platform.
 
 - [Situational Awareness](https://www.arinox.ai/case-studies/situational-awareness): Deployed within the classified network: multi-source intelligence fused into one operational picture, alert triage cut dramatically, zero cloud dependency at that layer.
 - [Geospatial & Sentinel Analysis](https://www.arinox.ai/case-studies/geospatial-and-sentinel-analysis): Days of manual imagery processing compressed to near-real-time, automated change detection at scale, pushed straight into existing GIS workflows.
@@ -111,10 +114,92 @@ Multi-source intelligence feeds are fused into a single operational picture. Ale
 
 Each figure on the site carries its basis: client outcome (published on this site), earlier figure (published on an earlier version of the site), platform capability (not a client outcome), industry benchmark (not a client result), or on request (not cleared to publish). Read figures on the case pages with that basis.
 
+## Questions and answers
+
+### What does Arinox do?
+
+Arinox is an AI infrastructure company based in Bengaluru. We deliver the solutions, models and infrastructure an enterprise needs as one system, then deploy it and keep it running. (https://www.arinox.ai/)
+
+### Does our data leave our building?
+
+Only if you choose a cloud. On CommandCore, our own appliance, models, prompts and data stay on your premises with no internet connection. In your own cloud or a private cloud we host for you, the environment is dedicated to you. (https://www.arinox.ai/)
+
+### Do we have to replace the systems we already run?
+
+No. Agents connect to the ERP, CRM, HRMS and other tools your teams already use, and every system stays where it is. (https://www.arinox.ai/)
+
+### What is KOGO OS?
+
+KOGO OS is our flagship agentic operating system, the platform our agents are built and run on. It supports 250+ AI models and 500+ native tools, comes with 100+ ready-made agents, and logs every step an agent takes. (https://www.arinox.ai/)
+
+### How do we start?
+
+With one free working session. We map the workflows worth transforming first, by cost, risk and payback speed, and you keep the map whether or not you go further. (https://www.arinox.ai/)
+
+### How do the Arinox products fit together?
+
+KOGO OS is our flagship agentic operating system, which AI agents are built and run on. CommandCore is the appliance that runs it inside your building. Marketing OS, Fashion & Lifestyle OS, Manufacturing OS, Construction OS, Secure OS and Digital Twin++ each run one part of a business with AI agents. (https://www.arinox.ai/industries)
+
+### How is KOGO OS different from a chatbot?
+
+A chatbot answers questions. An agent on KOGO OS carries out a task, such as reviewing, reconciling, scheduling or deciding, inside your rules and approvals, and every step it takes is logged. (https://www.arinox.ai/industries)
+
+### Where can KOGO OS run?
+
+KOGO OS can run in your own public cloud, in a private cloud that Arinox hosts for you, or on CommandCore in your own building with no internet connection. (https://www.arinox.ai/industries)
+
+### Does it replace our ERP or CRM?
+
+No. KOGO OS connects to the ERP, CRM, HRMS and other systems you already run, with 500+ integrations, so there is no rip-and-replace. (https://www.arinox.ai/industries)
+
+### What is bundled infrastructure?
+
+Bundled infrastructure is hosting, GPU capacity, KOGO OS and deployment supplied by Arinox as one system, in one proposal. You buy a working system instead of assembling one from separate suppliers. (https://www.arinox.ai/infrastructure)
+
+### Who provides the GPUs and hosting?
+
+Our infrastructure partners provide the hosting and the GPU capacity. Arinox provides KOGO OS, the solution design and the deployment, and is the one team you call. (https://www.arinox.ai/infrastructure)
+
+### Do we have to buy hardware?
+
+No. Bundled infrastructure is hosted on partner infrastructure and sized to your workload, so there is no hardware to buy or house. If your data cannot leave the premises, CommandCore is the appliance that runs inside your own building. (https://www.arinox.ai/infrastructure)
+
+### Can we train models on our own data?
+
+Yes. GPU capacity for training and tuning models on your own data can be part of the bundle, next to the capacity reserved for running models every day. (https://www.arinox.ai/infrastructure)
+
+### What is CommandCore?
+
+CommandCore is our sovereign AI appliance: a self-contained micro-datacenter that brings compute, models, agentic intelligence and governance inside your perimeter. It is built in India and sits in your server room, branch office or plant floor. (https://www.arinox.ai/commandcore)
+
+### Does CommandCore work without internet?
+
+Yes. It is air-gapped by design: advanced AI runs with no internet access at any layer, and nothing leaves your perimeter by architecture, not by policy. (https://www.arinox.ai/commandcore)
+
+### What is KOGO OS, and how does it relate to CommandCore?
+
+KOGO OS is our flagship agentic operating system, and it comes built into CommandCore. It builds AI agents, orchestrates them as a mesh, manages their memory and tools, and logs every action so each step stays auditable. (https://www.arinox.ai/commandcore)
+
+### Does it have to run on-premises?
+
+No. The same platform can run in your own public cloud, or in a private cloud that we host for you, and your data stays under your control wherever it runs. CommandCore is the air-gapped option, and government and defence deployments are air-gapped. (https://www.arinox.ai/commandcore)
+
+### How are access and activity controlled and audited?
+
+Access uses SSO (SAML or OIDC) with MFA and role- and attribute-based controls. Data is protected with TLS 1.2+ in transit and AES-256 at rest, with customer-managed keys through KMS or HSM. Every agent decision is logged, and audit packs can be exported for every run. (https://www.arinox.ai/commandcore)
+
+## Guides
+
+- [What Is Sovereign AI, and Who Needs It?](https://www.arinox.ai/blog/what-is-sovereign-ai): Sovereign AI is AI that runs under your control: your infrastructure, your data and your rules, with nothing leaving your perimeter unless you decide it should. It matters most where data cannot leave, such as government, defence and banking.
+- [Air-Gapped vs Cloud AI: How to Choose by Industry and Use Case](https://www.arinox.ai/blog/air-gapped-vs-cloud-ai): Choose air-gapped AI where data cannot leave the building, as in government and defence. Choose a private or public cloud where speed and scale matter more. With the right platform, your data stays under your control wherever it runs.
+- [What Is KOGO OS? The Agentic Operating System Explained](https://www.arinox.ai/blog/what-is-kogo-os): KOGO OS is Arinox’s flagship agentic operating system. It sits between your infrastructure and your work, building AI agents, running them together, managing their memory and tools, and logging every action so each step stays auditable.
+- [What Is CommandCore? Agentic AI in a Box, Explained](https://www.arinox.ai/blog/what-is-commandcore): CommandCore is Arinox’s sovereign AI appliance: a self-contained micro-datacenter that brings compute, models, agentic intelligence and governance inside your perimeter, fully air-gapped, from edge to datacenter.
+
 ## Pages
 
 - [CommandCore](https://www.arinox.ai/commandcore): the sovereign AI appliance
 - [All products](https://www.arinox.ai/industries): the product line
+- [AI infrastructure](https://www.arinox.ai/infrastructure): hosting, GPUs and KOGO OS, bundled and set up by one team
 - [Pricing](https://www.arinox.ai/pricing): how engagements are priced
 - [Get your AI roadmap](https://www.arinox.ai/get-started): client intake
 - [People](https://www.arinox.ai/people): leadership and advisors

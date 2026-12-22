@@ -17,10 +17,10 @@ export function ProductTour({ tour, hideLabel = false }) {
   return (
     <>
       {!hideLabel && <Label>{tour.label}</Label>}
-      <h2 className="mt-5 max-w-3xl font-display text-[30px] leading-[1.08] tracking-[-0.02em] md:text-[40px]">
+      <h2 className="mt-5 max-w-3xl font-display text-[1.875rem] leading-[1.08] tracking-[-0.02em] md:text-[2.5rem]">
         {tour.titleLead} <span className="italic text-ember">{tour.titleAccent}</span>
       </h2>
-      <p className="mt-4 max-w-2xl text-[15.5px] leading-relaxed text-ink-soft">{tour.note}</p>
+      <p className="mt-4 max-w-2xl text-[0.96875rem] leading-relaxed text-ink-soft">{tour.note}</p>
 
       <div className="mt-10">
         {/* the stage rail */}
@@ -37,8 +37,8 @@ export function ProductTour({ tour, hideLabel = false }) {
                   selected ? 'text-ink shadow-[inset_0_-2px_0_var(--color-ember)]' : 'text-ink-faint hover:text-ink'
                 }`}
               >
-                <span className="font-mono text-[11px] text-ink-faint">{String(i + 1).padStart(2, '0')}</span>
-                <span className="text-[13.5px] font-medium">{s.name}</span>
+                <span className="font-mono text-[0.6875rem] text-ink-faint">{String(i + 1).padStart(2, '0')}</span>
+                <span className="text-[0.84375rem] font-medium">{s.name}</span>
               </button>
             );
           })}
@@ -48,17 +48,17 @@ export function ProductTour({ tour, hideLabel = false }) {
         <div className="grid items-start gap-10 pt-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16" aria-live="polite">
           <div>
             <p className="eyebrow text-ember-deep">{active.name}</p>
-            <p className="mt-4 font-display text-[20px] leading-snug tracking-[-0.01em] md:text-[22px]">
+            <p className="mt-4 font-display text-[1.25rem] leading-snug tracking-[-0.01em] md:text-[1.375rem]">
               {active.blurb}
             </p>
-            <p className="mt-7 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint">
+            <p className="mt-7 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-ink-faint">
               Systems on this stage
             </p>
             <ul className="mt-3 border-t border-line">
               {active.systems.map((sys) => (
                 <li key={sys} className="flex items-center gap-2.5 border-b border-line py-2.5">
                   <span aria-hidden className="h-1 w-1 shrink-0 rounded-full bg-ember" />
-                  <span className="text-[13.5px] leading-relaxed text-ink-soft">{sys}</span>
+                  <span className="text-[0.84375rem] leading-relaxed text-ink-soft">{sys}</span>
                 </li>
               ))}
             </ul>
@@ -66,7 +66,7 @@ export function ProductTour({ tour, hideLabel = false }) {
 
           {/* the stage's own read — signals, then what the OS drafts */}
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint">
+            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-ink-faint">
               Signals on this stage
             </p>
             <ul className="mt-3 border-t border-line">
@@ -78,24 +78,24 @@ export function ProductTour({ tour, hideLabel = false }) {
                       r.tone === 'flag' ? 'bg-ember' : r.tone === 'new' ? 'bg-ember/50' : 'bg-ink-faint/50'
                     }`}
                   />
-                  <span className="w-24 shrink-0 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint">
+                  <span className="w-24 shrink-0 font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-ink-faint">
                     {r.k}
                   </span>
-                  <span className="min-w-0 text-[13.5px] leading-relaxed text-ink-soft">{r.v}</span>
+                  <span className="min-w-0 text-[0.84375rem] leading-relaxed text-ink-soft">{r.v}</span>
                 </li>
               ))}
             </ul>
 
             {active.console.approve ? (
               <div className="mt-7">
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember-deep">
+                <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-ember-deep">
                   {active.console.approve.label}
                 </p>
                 <ul className="mt-3 border-t border-ember/30">
                   {active.console.approve.items.map((t) => (
                     <li key={t} className="flex items-baseline gap-x-3 border-b border-ember/20 py-2.5">
                       <span aria-hidden className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-ember" />
-                      <span className="text-[13.5px] leading-relaxed text-ink">{t}</span>
+                      <span className="text-[0.84375rem] leading-relaxed text-ink">{t}</span>
                     </li>
                   ))}
                 </ul>

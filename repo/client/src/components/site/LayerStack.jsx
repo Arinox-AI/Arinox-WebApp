@@ -4,6 +4,7 @@ const layers = [
   {
     n: '01',
     name: 'Your estate',
+    short: 'Public cloud, private cloud, or our CommandCore™ appliance on your own premises. You choose, and the systems you run today stay where they are.',
     role: 'Where it runs',
     desc: 'CommandCore™ appliance, private cloud, or your own on-premises estate. The connection targets stay yours.',
     parts: ['Public cloud', 'Private cloud', 'CommandCore™'],
@@ -11,6 +12,7 @@ const layers = [
   {
     n: '02',
     name: 'Data layer',
+    short: 'Scattered documents, systems and media become clean, connected, governed knowledge, inside your perimeter.',
     role: 'The AI-ready foundation',
     desc: 'Scattered documents, systems and media are discovered, cleansed, structured, connected, governed and enriched into machine-readable knowledge, inside your perimeter. Without it, the layers above run on guesses.',
     parts: ['Discover', 'Cleanse', 'Structure', 'Connect', 'Govern', 'Enrich'],
@@ -18,6 +20,7 @@ const layers = [
   {
     n: '03',
     name: 'KOGO OS',
+    short: 'LLMOps, agent orchestration, agent registry and memory, running on your hardware.',
     role: 'The agentic AI layer',
     desc: 'LLMOps, agent orchestration, agent registry and memory, running on your hardware, grounded in the data layer beneath it.',
     parts: ['LLMOps', 'Orchestration', 'Registry', 'Memory'],
@@ -25,6 +28,7 @@ const layers = [
   {
     n: '04',
     name: 'Business applications',
+    short: 'ERP, HRMS, CRM, Accounting, Legal, SCM and CLM are built in, and agents can work in every one.',
     role: 'Included in the OS',
     desc: 'ERP, HRMS, CRM, Accounting, Legal, SCM and CLM are built in, not stitched on, and every module is agent-addressable.',
     parts: ['ERP', 'HRMS', 'CRM', 'Accounting', 'Legal', 'SCM', 'CLM'],
@@ -32,15 +36,18 @@ const layers = [
   {
     n: '05',
     name: 'AI Agents',
+    short: 'Document, voice, vision and governance agents, wired into the tools you already run, from SAP to Salesforce to plain email.',
     role: 'What your teams touch',
     desc: 'Document, voice, vision, and governance agents, wired into the tools you already run, from SAP to Salesforce to plain email.',
     parts: ['Document', 'Voice', 'Vision', 'Governance'],
   },
 ]
 
+// Foundation first: the order the bundle is put together in (Home).
+export const bundleLayers = layers
 // Top of the stack first, so the list reads like the drawing.
-const stack = [...layers].reverse()
-const DEFAULT_ACTIVE = '03'
+export const stack = [...layers].reverse()
+export const DEFAULT_ACTIVE = '03'
 
 // ---- Isometric drawing -------------------------------------------------------
 // True 2:1 projection. Plate-floor coordinates (u, v) run -66..66 on a plate; u steps right-down,
@@ -357,7 +364,7 @@ function Plate({ layer, index, active, onSelect }) {
           </g>
         </g>
         <line x1={30} y1={cy + t / 2} x2={CX - W - 6} y2={cy + t / 2} strokeWidth={1} strokeDasharray="2 3" className="stroke-ink/30" />
-        <text x={0} y={cy + t / 2 + 4} className={`font-mono text-[11px] ${ease} ${active ? 'fill-ember-deep' : 'fill-ink-faint'}`}>
+        <text x={0} y={cy + t / 2 + 4} className={`font-mono text-[0.6875rem] ${ease} ${active ? 'fill-ember-deep' : 'fill-ink-faint'}`}>
           {layer.n}
         </text>
       </g>
@@ -365,7 +372,7 @@ function Plate({ layer, index, active, onSelect }) {
   )
 }
 
-function StrataDrawing({ active, onSelect }) {
+export function StrataDrawing({ active, onSelect }) {
   const height = H * 2 + (stack.length - 1) * PITCH + thick('01') + 4
   return (
     <svg
@@ -388,7 +395,7 @@ export function LayerStack({ className = '' }) {
 
   return (
     <div className={className}>
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-line pb-3 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-faint">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-line pb-3 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-ink-faint">
         <span>Foundation first · layer by layer</span>
         <span>Runs entirely inside your perimeter</span>
       </div>
@@ -420,14 +427,14 @@ export function LayerStack({ className = '' }) {
                   aria-hidden
                   className={`absolute -top-px left-0 h-[2px] bg-ember transition-all duration-300 motion-reduce:transition-none ${on ? 'w-12' : 'w-0'}`}
                 />
-                <span className={`num font-mono text-[26px] leading-none ${ease} ${on ? 'text-ink' : 'text-ink-faint'}`}>{l.n}</span>
+                <span className={`num font-mono text-[1.625rem] leading-none ${ease} ${on ? 'text-ink' : 'text-ink-faint'}`}>{l.n}</span>
                 <div className="mt-3 sm:mt-0">
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <h3 className="font-display text-[24px] leading-tight tracking-[-0.015em]">{l.name}</h3>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.11em] text-ember-deep">{l.role}</span>
+                    <h3 className="font-display text-[1.5rem] leading-tight tracking-[-0.015em]">{l.name}</h3>
+                    <span className="font-mono text-[0.6875rem] uppercase tracking-[0.11em] text-ember-deep">{l.role}</span>
                   </div>
-                  <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-ink-soft">{l.desc}</p>
-                  <p className="mt-3 font-mono text-[11.5px] uppercase tracking-[0.08em] text-ink-soft">
+                  <p className="mt-2 max-w-xl text-[0.90625rem] leading-relaxed text-ink-soft">{l.desc}</p>
+                  <p className="mt-3 font-mono text-[0.71875rem] uppercase tracking-[0.08em] text-ink-soft">
                     {l.parts.map((c, j) => (
                       <Fragment key={c}>
                         {j > 0 ? ' ' : null}

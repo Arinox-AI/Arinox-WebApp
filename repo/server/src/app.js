@@ -50,6 +50,8 @@ app.use(cors({
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
 }));
 app.options('*', cors()); // pre-flight for all routes
+// Site health reports: before the general limiter and parser (see the route)
+app.use('/api/v1/reports', require('./routes/reports'));
 app.use(express.json({ limit: '10kb' }));
 
 const limiter = rateLimit({ windowMs: 15 * 60 * 1000, max: process.env.NODE_ENV === 'development' ? 2000 : 100, message: 'Too many requests.' });
@@ -100,7 +102,7 @@ app.get([
   '/', '/commandcore', '/case-studies', '/industries',
   '/industries/marketing', '/industries/fashion-lifestyle',
   '/industries/industrial', '/industries/construction', '/industries/secure', '/industries/digital-twin',
-  '/partners', '/people', '/get-started', '/contact', '/pricing', '/careers',
+  '/infrastructure', '/partners', '/people', '/get-started', '/contact', '/pricing', '/careers',
   '/privacy', '/terms', '/cookies',
 ], seo.staticPage);
 

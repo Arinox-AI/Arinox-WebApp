@@ -45,7 +45,7 @@ const routes = [
   { path: '/case-studies', heading: /deployed inside the perimeter/i },
   { path: '/case-studies/situational-awareness', heading: /situational awareness/i },
   { path: '/case-studies/does-not-exist', heading: /case study not found/i },
-  { path: '/industries', heading: /one ai appliance/i },
+  { path: '/industries', heading: /one platform/i },
   { path: '/industries/marketing', heading: /marketing\s+os/i },
   { path: '/industries/fashion-lifestyle', heading: /fashion\s*&\s*lifestyle\s+os/i },
   { path: '/industries/industrial', heading: /manufacturing\s+os/i },
@@ -53,7 +53,8 @@ const routes = [
   { path: '/industries/secure', heading: /secure\s+os/i },
   { path: '/industries/digital-twin', heading: /digital\s+twin/i },
   { path: '/pricing', heading: /we don\u2019t sell seats/i },
-  { path: '/partners', heading: /assembled around/i },
+  { path: '/partners', heading: /partners behind every deployment/i },
+  { path: '/infrastructure', heading: /ai infrastructure, ready to run/i },
   { path: '/people', heading: /people behind arinox/i },
   { path: '/get-started', heading: /tell us about your business/i },
   { path: '/blog', heading: /from inside/i },
@@ -82,10 +83,11 @@ describe('footer', () => {
 });
 
 describe('partners page', () => {
-  it('hero uses the unDraw building-blocks illustration', async () => {
+  it('hero shows the linked-rings light field, not a drawn illustration', async () => {
     const { container } = renderAt('/partners');
-    await heading(/assembled around/i);
-    expect(container.querySelector('img[src$="partners-hero.svg"]')).toBeTruthy();
+    await heading(/partners behind every deployment/i);
+    expect(container.querySelector('.pf[data-shape="links"] canvas')).toBeTruthy();
+    expect(container.querySelector('img[src$="partners-hero.svg"]')).toBeNull();
     expect(container.querySelector('img[src*="partners-stack"]')).toBeNull();
   }, 20000);
 });
@@ -116,7 +118,7 @@ describe('header navigation', () => {
     fireEvent.focus(company);
     const partners = await mainNav().findByRole('link', { name: /^partners/i }, { timeout: 5000 });
     fireEvent.click(partners);
-    expect(await heading(/assembled around/i)).toBeTruthy();
+    expect(await heading(/partners behind every deployment/i)).toBeTruthy();
   }, 30000);
 
   it('mobile menu lists the six Products items flat, plus All products', async () => {

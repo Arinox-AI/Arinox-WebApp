@@ -1,14 +1,13 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import SEO from '../components/ui/SEO';
 import { Label } from '../components/site/Layout';
 import { Section } from '../components/site/Section';
-import { Button } from '../components/site/Button';
 import { CtaBand } from '../components/site/Shell';
-import { Perimeter } from '../components/site/Perimeter';
-import { HalftoneBackground } from '../components/site/HalftoneBackground';
+import { SceneFilm } from '../components/site/SceneFilm';
+import { PageField } from '../components/site/PageField';
 import { sectors, anchorDeployment, caseSlug } from '../data/caseStudies';
 import { industryList } from '../data/industryProfiles';
+import { industryScene } from '../data/industryScenes';
 
 /* ─── Industries & case studies (/case-studies) ─────────────
    The index. Each industry has its own page (/industry/:id) carrying the
@@ -19,7 +18,6 @@ import { industryList } from '../data/industryProfiles';
    indexed and linked from the home page, footer, menu and every case page.
    Copy is the page's original copy. ─────────────────────── */
 
-const num = (i) => String(i + 1).padStart(2, '0');
 const hasPage = new Set(industryList.map((s) => s.id));
 
 const CaseStudies = () => (
@@ -45,116 +43,72 @@ const CaseStudies = () => (
       }}
     />
 
-    {/* Hero — light, same pattern as the Products hub */}
-    <section className="relative overflow-hidden border-b border-line px-7 pb-12 pt-16 md:pb-16 md:pt-24">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-56 opacity-70" aria-hidden>
-        <HalftoneBackground dotSize={4} spacing={20} dotColor="#ff6301" opacity={0.35} gradient={{ type: 'linear', angle: 90 }} />
-      </div>
-      <div className="relative mx-auto max-w-[68.5rem]">
-        <Label>Industries &amp; case studies</Label>
-        <h1 className="mt-5 max-w-3xl font-display text-[40px] leading-[1.06] tracking-[-0.025em] md:text-[62px]">
-          Deployed inside the <span className="italic text-ember">perimeter.</span>
-        </h1>
-        <p className="mt-6 max-w-[600px] text-lg leading-relaxed text-ink-soft">
-          Every solution runs on your hardware, under your governance, with your data never
-          leaving your premises. Pick an industry to see what we&apos;ve built, shipped, and operated.
-        </p>
-        <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Button to="/contact" variant="ember">Book a call</Button>
-          <span className="font-mono text-[11.5px] uppercase tracking-[0.08em] text-ink-faint">
-            Zero egress · audit-ready from day one
-          </span>
+    <div className="hm hm-products" data-no-reveal>
+      <section className="hm-products__open">
+        <PageField shape="shelf" />
+        <div className="hm-in relative">
+          <h1>Deployed inside the perimeter.</h1>
+          <p className="hm-lead">
+            Every solution runs on your hardware, under your governance, with your data never
+            leaving your premises. Pick an industry to see what we&apos;ve built, shipped, and operated.
+          </p>
+          <Link className="hm-btn hm-btn--ember" to="/contact">Book a call</Link>
         </div>
-      </div>
-    </section>
+      </section>
 
-    {/* The index — one tile per industry, every case linked */}
-    <section id="industries" className="px-7 py-16 md:py-20">
-      <div className="mx-auto max-w-6xl">
-        <ul className="grid gap-px overflow-hidden rounded-card border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
-          {sectors.map((s, i) => {
-            const page = hasPage.has(s.id) ? `/industry/${s.id}` : null;
-            return (
-              <li key={s.id} className="flex flex-col bg-paper p-6 md:p-7">
-                <span className="num font-display text-[40px] leading-none tracking-[-0.03em] text-ember">{num(i)}</span>
-                <h2 className="mt-5 font-display text-[26px] leading-tight tracking-[-0.015em]">
-                  {page ? (
-                    <Link to={page} className="transition-colors hover:text-ember-deep">{s.label}</Link>
-                  ) : (
-                    s.label
-                  )}
-                </h2>
-                <p className="mt-1.5 font-mono text-[11px] uppercase leading-snug tracking-[0.08em] text-ember-deep">{s.regHook}</p>
-
-                <ul className="mt-5 flex-1 border-t border-line">
-                  {s.useCases.map((c) => (
+      {/* One row per industry: the picture, then every case with its published result */}
+      <section id="industries" className="hm-in ind-index">
+        <nav aria-label="Industries on this page">
+          {sectors.map((s) => <a key={s.id} href={`#${s.id}`}>{s.label}</a>)}
+        </nav>
+        {sectors.map((s) => (
+          <article key={s.id} id={s.id}>
+            <SceneFilm name={industryScene[s.id]} />
+            <div>
+              <header>
+                <h2>{s.label}</h2>
+                <p>{s.regHook.split(' · ').join(', ')}</p>
+                {hasPage.has(s.id) && <Link className="hm-link" to={`/industry/${s.id}`}>Open {s.label}</Link>}
+              </header>
+              <ul>
+                {s.useCases.map((c) => {
+                  const m = c.metrics?.find((x) => x.basis === 'published');
+                  return (
                     <li key={c.title}>
-                      <Link
-                        to={`/case-studies/${caseSlug(c.title)}`}
-                        className="group flex items-start justify-between gap-3 border-b border-line py-2.5 text-[14.5px] leading-snug text-ink-soft transition-colors hover:text-ink"
-                      >
-                        {c.title}
-                        <ArrowRight size={14} strokeWidth={2} className="mt-0.5 shrink-0 text-ink-faint transition-colors group-hover:text-ember" aria-hidden />
-                      </Link>
+                      <Link to={`/case-studies/${caseSlug(c.title)}`}>{c.title}</Link>
+                      {m ? <p><strong>{m.value}</strong> {m.label}</p> : <p aria-hidden="true">Read the case</p>}
                     </li>
-                  ))}
-                </ul>
-
-                {page && (
-                  <Link
-                    to={page}
-                    className="mt-5 inline-flex items-center gap-2 font-sans text-[14px] font-semibold text-ember-deep transition-colors hover:text-ink"
-                  >
-                    Open {s.label}
-                    <ArrowRight size={15} strokeWidth={2.2} aria-hidden />
-                  </Link>
-                )}
-              </li>
-            );
-          })}
-
-          {/* Spare cell: an invitation, not a hole */}
-          {sectors.length % 3 !== 0 && (
-            <li className={`bg-void ${sectors.length % 2 === 1 ? 'md:col-span-1' : 'md:col-span-2 lg:col-span-1'}`}>
-              <Link to="/contact" className="group flex h-full flex-col p-6 md:p-7">
-                <Perimeter tone="light" className="flex h-full min-h-[220px] flex-col justify-between p-5">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember">Not listed here?</span>
-                  <span className="mt-6 font-display text-[26px] leading-tight tracking-[-0.015em] text-phos">
-                    Start with a problem.
-                  </span>
-                  <span className="mt-4 inline-flex items-center gap-2 font-sans text-[14px] font-semibold text-phos transition-colors group-hover:text-ember">
-                    Book a call
-                    <ArrowRight size={15} strokeWidth={2.2} className="transition-transform group-hover:translate-x-0.5" aria-hidden />
-                  </span>
-                </Perimeter>
-              </Link>
-            </li>
-          )}
-        </ul>
-      </div>
-    </section>
+                  );
+                })}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </section>
+    </div>
 
     {/* The anchor deployment (unchanged content) */}
+    <div className="hm-dark">
     <Section dark id="anchor" border={false}>
       <Label dark>{anchorDeployment.label}</Label>
-      <h2 className="mt-5 max-w-2xl font-display text-[30px] leading-tight tracking-[-0.01em] text-phos md:text-[42px]">
+      <h2 className="mt-5 max-w-2xl font-display text-[1.875rem] leading-tight tracking-[-0.01em] text-phos md:text-[2.625rem]">
         {anchorDeployment.headline}
       </h2>
-      <p className="mt-4 font-mono text-[12.5px] uppercase tracking-[0.08em] text-ember">{anchorDeployment.client}</p>
+      <p className="mt-4 font-mono text-[0.78125rem] uppercase tracking-[0.08em] text-ember">{anchorDeployment.client}</p>
       <div className="mt-7 grid gap-7 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10">
         <div className="space-y-3">
           {anchorDeployment.body.map((p) => (
-            <p key={p.slice(0, 24)} className="max-w-2xl text-[16px] leading-relaxed text-ghost">{p}</p>
+            <p key={p.slice(0, 24)} className="max-w-2xl text-[1rem] leading-relaxed text-ghost">{p}</p>
           ))}
         </div>
         <div className="border-t border-white/15">
           <div className="border-b border-white/10 py-4">
             <p className="eyebrow text-ember">{anchorDeployment.metricSlot.label}</p>
-            <p className="mt-2 text-[15px] leading-relaxed text-ghost">{anchorDeployment.metricSlot.note}</p>
+            <p className="mt-2 text-[0.9375rem] leading-relaxed text-ghost">{anchorDeployment.metricSlot.note}</p>
           </div>
           <ul className="mt-4 space-y-2">
             {anchorDeployment.capabilities.map((c) => (
-              <li key={c} className="flex gap-3 text-[14px] leading-relaxed text-ghost">
+              <li key={c} className="flex gap-3 text-[0.875rem] leading-relaxed text-ghost">
                 <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-ember" />
                 {c}
               </li>
@@ -163,8 +117,10 @@ const CaseStudies = () => (
         </div>
       </div>
     </Section>
+    </div>
 
     <CtaBand
+      field="building"
       title="Start with a problem."
       offer={
         <>

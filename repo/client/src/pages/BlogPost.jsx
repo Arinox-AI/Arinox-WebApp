@@ -12,6 +12,19 @@ import { Img } from '../components/ui/Img';
 // UTC: the build (prerender) and every visitor's browser print the same date.
 const formatDate = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
+/* What to read next: the same subject first, then the explainers */
+const nextReads = (post) => {
+  const rank = (p) => (p.domain === post.domain ? 0 : p.category === 'Guide' ? 1 : 2);
+  return blogPosts.filter((p) => p.slug !== post.slug).sort((a, b) => rank(a) - rank(b)).slice(0, 3);
+};
+
+/* The page about the thing the article is about */
+const SUBJECT = [
+  [/commandcore/i, '/commandcore', 'See CommandCore'],
+  [/kogo/i, '/industries', 'See KOGO OS and our products'],
+  [/./, '/infrastructure', 'See how we deliver AI infrastructure'],
+];
+
 const BlogPost = () => {
   const { slug } = useParams();
   const localPost = blogPosts.find(p => p.slug === slug);
@@ -52,26 +65,28 @@ const BlogPost = () => {
   if (!post) {
     if (dbState === 'loading') {
       return (
-        <div className="mx-auto max-w-3xl px-7 pb-24 pt-20 md:pt-24">
+        <div className="hm-dark"><div className="mx-auto max-w-3xl px-7 pb-24 pt-20 md:pt-24">
           <div className="skeleton h-5 w-40 rounded-md" />
           <div className="skeleton mt-6 h-10 w-full rounded-md md:w-3/4" />
           <div className="skeleton mt-16 aspect-[16/9] w-full rounded-2xl" />
           <div className="skeleton mt-8 h-4 w-full rounded" />
           <div className="skeleton mt-3 h-4 w-11/12 rounded" />
           <div className="skeleton mt-3 h-4 w-9/12 rounded" />
-        </div>
+        </div></div>
       );
     }
     return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-7">
-        <p className="text-[16px] text-ink-soft">Post not found.</p>
-        <Link to="/blog" className="-my-3 inline-flex items-center gap-2 py-3 font-mono text-[12px] uppercase tracking-[0.08em] text-ember-deep hover:text-ink">
+      <div className="hm-dark flex min-h-[60vh] flex-col items-center justify-center gap-4 px-7">
+        <p className="text-[1rem] text-ink-soft">Post not found.</p>
+        <Link to="/blog" className="-my-3 inline-flex items-center gap-2 py-3 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-ember-deep hover:text-ink">
           <ArrowLeft size={14} strokeWidth={2.2} />
           Back to Blog
         </Link>
       </div>
     );
   }
+
+  const subject = SUBJECT.find(([about]) => about.test(`${post.title} ${post.slug}`));
 
   return (
     <>
@@ -88,7 +103,10 @@ const BlogPost = () => {
           headline: post.title,
           description: post.excerpt,
           datePublished: post.publishedAt,
-          author: { '@type': post.author?.name === 'Arinox AI Team' ? 'Organization' : 'Person', name: post.author?.name || 'Arinox AI Team' },
+          ...(typeof post.image === 'string' ? { image: new URL(post.image, 'https://www.arinox.ai').href } : {}),
+          author: !post.author?.name || post.author.name === 'Arinox AI Team'
+            ? { '@id': 'https://www.arinox.ai/#organization' }
+            : { '@type': 'Person', name: post.author.name },
           '@id': `https://www.arinox.ai/blog/${post.slug}#article`,
           publisher: { '@id': 'https://www.arinox.ai/#organization' },
           isPartOf: { '@id': 'https://www.arinox.ai/#website' },
@@ -96,12 +114,13 @@ const BlogPost = () => {
           mainEntityOfPage: { '@type': 'WebPage', '@id': `https://www.arinox.ai/blog/${post.slug}` },
         }}
       />
+      <div className="hm-dark hm-read">
 
       <article className="mx-auto max-w-3xl px-7 pb-24 pt-20 md:pt-24">
 
         {/* Back */}
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-          <Link to="/blog" className="mb-6 inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.08em] text-ink-soft transition-colors hover:text-ember-deep">
+          <Link to="/blog" className="mb-6 inline-flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-ink-soft transition-colors hover:text-ember-deep">
             <ArrowLeft size={14} strokeWidth={2.2} />
             Back to Blog
           </Link>
@@ -109,9 +128,9 @@ const BlogPost = () => {
 
         {/* Meta */}
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="flex flex-wrap items-center gap-3">
-          <span className="rounded-full border border-ember/30 bg-ember/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-ember-deep">{post.category}</span>
-          {post.domain && <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-faint">{post.domain}</span>}
-          <span className="ml-auto font-mono text-[11px] uppercase tracking-[0.1em] text-ink-faint">
+          <span className="rounded-full border border-ember/30 bg-ember/10 px-3 py-1 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-ember-deep">{post.category}</span>
+          {post.domain && <span className="font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-ink-faint">{post.domain}</span>}
+          <span className="ml-auto font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-ink-faint">
             {formatDate(post.publishedAt)} · {post.readTime} min read
           </span>
         </motion.div>
@@ -121,7 +140,7 @@ const BlogPost = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="mb-8 mt-5 font-display text-[34px] leading-[1.08] tracking-[-0.025em] text-ink md:text-[46px]"
+          className="mb-8 mt-5 font-display text-[2.125rem] leading-[1.08] tracking-[-0.025em] text-ink md:text-[2.875rem]"
         >
           {post.title}
         </motion.h1>
@@ -139,27 +158,27 @@ const BlogPost = () => {
 
         {/* Author */}
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }} className="mb-10 flex items-center gap-3 border-b border-line pb-8">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-paper-2 font-mono text-[13px] text-ember-deep">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-paper-2 font-mono text-[0.8125rem] text-ember-deep">
             {post.author.name.charAt(0)}
           </div>
           <div>
-            <p className="font-display text-[17px] tracking-[-0.01em] text-ink">{post.author.name}</p>
-            <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-faint">{post.author.role}</p>
+            <p className="font-display text-[1.0625rem] tracking-[-0.01em] text-ink">{post.author.name}</p>
+            <p className="mt-0.5 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-ink-faint">{post.author.role}</p>
           </div>
         </motion.div>
 
         {/* Content */}
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="space-y-5">
-          <p className="text-[17.5px] leading-[1.75] text-ink">{post.excerpt}</p>
+          <p className="text-[1.09375rem] leading-[1.75] text-ink">{post.excerpt}</p>
           {post.body?.map((para, i) => (
             i === post.body.length - 1 ? (
               <div key={i} className="mt-10 border-t border-line pt-6">
                 <p className="eyebrow mb-2 text-ink-faint">Research Note</p>
-                <p className="text-[14.5px] leading-relaxed text-ink-soft">{para.replace(/^Do your own research:\s*/i, '')}</p>
+                <p className="text-[0.90625rem] leading-relaxed text-ink-soft">{para.replace(/^Do your own research:\s*/i, '')}</p>
               </div>
             ) : (
               <Fragment key={i}>
-                <p className="text-[16.5px] leading-[1.75] text-ink-soft">{para}</p>
+                <p className="text-[1.03125rem] leading-[1.75] text-ink-soft">{para}</p>
                 {post.inlineImage && post.inlineImage.after === i && (
                   <figure className="my-8">
                     <img
@@ -170,7 +189,7 @@ const BlogPost = () => {
                       className="w-full border border-line"
                     />
                     {post.inlineImage.caption && (
-                      <figcaption className="mt-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint">
+                      <figcaption className="mt-2 font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-ink-faint">
                         {post.inlineImage.caption}
                       </figcaption>
                     )}
@@ -185,7 +204,18 @@ const BlogPost = () => {
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25 }} className="mt-12">
           <ShareRow label="Share this piece" title={post.title} url={`https://www.arinox.ai/blog/${post.slug}`} />
         </motion.div>
+
+        <nav className="guides" aria-label="Read next">
+          <h2>Read next</h2>
+          <ul>
+            {nextReads(post).map((p) => (
+              <li key={p.slug}><Link className="hm-link" to={`/blog/${p.slug}`}>{p.title}</Link></li>
+            ))}
+            <li><Link className="hm-link" to={subject[1]}>{subject[2]}</Link></li>
+          </ul>
+        </nav>
       </article>
+      </div>
     </>
   );
 };

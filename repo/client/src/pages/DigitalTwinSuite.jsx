@@ -1,13 +1,11 @@
-import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, FileDown } from 'lucide-react';
+import { FileDown } from 'lucide-react';
 import SEO, { serviceJsonLd, videoJsonLd } from '../components/ui/SEO';
 import { Label } from '../components/site/Layout';
 import { Section } from '../components/site/Section';
-import { HalftoneBackground } from '../components/site/HalftoneBackground';
+import { SuiteHero } from '../components/site/SuiteHero';
 import { inquiries } from '../data/inquiries';
 import { Button } from '../components/site/Button';
 import { IndexStrip } from '../components/site/IndexStrip';
-import { VideoEmbed } from '../components/site/VideoEmbed';
 import { ProductTour } from '../components/site/ProductTour';
 import { SystemsPanel, WatchListCard, LoopBoard } from '../components/site/SuiteSections';
 import { digitalTwinSuite } from '../data/digitalTwinSuite';
@@ -32,56 +30,9 @@ const DigitalTwinSuite = () => (
         videoJsonLd(digitalTwinSuite.film, PAGE_DESCRIPTION),
       ]}
     />
+    <div className="hm-dark">
 
-    {/* Hero */}
-    <section className="relative overflow-hidden border-b border-line px-7 pb-10 pt-16 md:pt-24">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-56 opacity-70" aria-hidden>
-        <HalftoneBackground dotSize={4} spacing={20} dotColor="#ff6301" opacity={0.35} gradient={{ type: 'linear', angle: 90 }} />
-      </div>
-      <div className="relative mx-auto max-w-[68.5rem]">
-        <Link
-          to="/industries"
-          className="-my-3 inline-flex items-center gap-2 py-3 font-mono text-[11.5px] uppercase tracking-[0.08em] text-ink-faint transition-colors hover:text-ink"
-        >
-          <ArrowLeft size={13} strokeWidth={2.2} />
-          All solutions
-        </Link>
-
-        <div className="mt-8 grid items-center gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10">
-          <div>
-            <Label>{digitalTwinSuite.overline}</Label>
-            <h1 className="mt-5 max-w-3xl font-display text-[40px] leading-[1.06] tracking-[-0.025em] md:text-[62px]">
-              {digitalTwinSuite.hero.h1Lead}
-              <span className="italic text-ember">{digitalTwinSuite.hero.h1Accent}</span>
-            </h1>
-            <p className="mt-5 font-mono text-[12px] uppercase tracking-[0.16em] text-ink-soft">{digitalTwinSuite.tagline}</p>
-            <p className="mt-6 max-w-[560px] text-lg leading-relaxed text-ink-soft">{digitalTwinSuite.lead}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Button to={inquiries.deckHref(digitalTwinSuite.request.asset)} variant="ember">
-                <FileDown size={16} strokeWidth={2.2} />
-                {digitalTwinSuite.request.ctaButton}
-              </Button>
-              <Link
-                to="/get-started?start=book"
-                className="inline-flex items-center gap-2 border-b border-line pb-1 font-mono text-[12px] uppercase tracking-[0.08em] text-ink transition-colors hover:border-ink"
-              >
-                Book a call
-                <ArrowRight size={14} strokeWidth={2.2} />
-              </Link>
-            </div>
-          </div>
-
-          {/* The film is the hero visual: one place to watch, above the fold */}
-          <div className="relative mx-auto w-full max-w-[560px]">
-            <VideoEmbed
-              id={digitalTwinSuite.film.youtubeId}
-              title={digitalTwinSuite.film.videoTitle}
-              duration={digitalTwinSuite.film.duration}
-            />
-          </div>
-        </div>
-      </div>
-    </section>
+    <SuiteHero suite={digitalTwinSuite} scene="twin" lead={digitalTwinSuite.hero.h1Lead} accent={digitalTwinSuite.hero.h1Accent} />
 
     {/* On-page index, the reading path in three moves */}
     <IndexStrip
@@ -106,7 +57,7 @@ const DigitalTwinSuite = () => (
     <Section id="levels" border dense>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <Label>{digitalTwinSuite.levels.label}</Label>
-        <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-faint">{digitalTwinSuite.levels.note}</span>
+        <span className="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-ink-faint">{digitalTwinSuite.levels.note}</span>
       </div>
       <ol className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
         {digitalTwinSuite.levels.items.map((l) => (
@@ -114,9 +65,9 @@ const DigitalTwinSuite = () => (
             key={l.t}
             className={`border-t pb-6 pt-6 md:pt-7 ${l.hot ? 'border-ember' : 'border-ink/80'}`}
           >
-            <span className="num font-display text-[44px] leading-none text-ember">{l.n}</span>
-            <h3 className="mt-4 font-display text-[22px] tracking-[-0.01em]">{l.t}</h3>
-            <p className="mt-2 text-[14px] leading-relaxed text-ink-soft">{l.d}</p>
+            <span className="num font-display text-[2.75rem] leading-none text-ember">{l.n}</span>
+            <h3 className="mt-4 font-display text-[1.375rem] tracking-[-0.01em]">{l.t}</h3>
+            <p className="mt-2 text-[0.875rem] leading-relaxed text-ink-soft">{l.d}</p>
           </li>
         ))}
       </ol>
@@ -127,17 +78,17 @@ const DigitalTwinSuite = () => (
       <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <Label>{digitalTwinSuite.sectors.label}</Label>
-          <h2 className="mt-5 max-w-md font-display text-[30px] leading-[1.08] tracking-[-0.02em] md:text-[40px]">
+          <h2 className="mt-5 max-w-md font-display text-[1.875rem] leading-[1.08] tracking-[-0.02em] md:text-[2.5rem]">
             {digitalTwinSuite.sectors.title}
           </h2>
-          <p className="mt-3 max-w-md text-[15px] leading-relaxed text-ink-soft">{digitalTwinSuite.sectors.note}</p>
+          <p className="mt-3 max-w-md text-[0.9375rem] leading-relaxed text-ink-soft">{digitalTwinSuite.sectors.note}</p>
           <ul className="mt-8 border-t border-ink/80">
             {digitalTwinSuite.sectors.items.map((s, i) => (
               <li key={s.t} className="grid grid-cols-[2.25rem_1fr] items-baseline gap-x-3 border-b border-line py-3.5">
-                <span className="font-mono text-[11px] text-ink-faint">{String(i + 1).padStart(2, '0')}</span>
+                <span className="font-mono text-[0.6875rem] text-ink-faint">{String(i + 1).padStart(2, '0')}</span>
                 <span>
-                  <span className="font-display text-[18px] tracking-[-0.01em]">{s.t}</span>
-                  <span className="mt-0.5 block text-[13.5px] text-ink-soft">{s.d}</span>
+                  <span className="font-display text-[1.125rem] tracking-[-0.01em]">{s.t}</span>
+                  <span className="mt-0.5 block text-[0.84375rem] text-ink-soft">{s.d}</span>
                 </span>
               </li>
             ))}
@@ -146,17 +97,17 @@ const DigitalTwinSuite = () => (
 
         <div>
           <Label>{digitalTwinSuite.sovereign.label}</Label>
-          <h2 className="mt-5 max-w-md font-display text-[30px] leading-[1.08] tracking-[-0.02em] md:text-[40px]">
+          <h2 className="mt-5 max-w-md font-display text-[1.875rem] leading-[1.08] tracking-[-0.02em] md:text-[2.5rem]">
             {digitalTwinSuite.sovereign.title}
           </h2>
-          <p className="mt-3 max-w-md text-[15px] leading-relaxed text-ink-soft">{digitalTwinSuite.sovereign.note}</p>
+          <p className="mt-3 max-w-md text-[0.9375rem] leading-relaxed text-ink-soft">{digitalTwinSuite.sovereign.note}</p>
           <ul className="mt-8 border-t border-ink/80">
             {digitalTwinSuite.sovereign.items.map((s) => (
               <li key={s.t} className="flex items-start gap-3 border-b border-line py-3.5">
                 <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-ember" aria-hidden />
                 <span>
-                  <span className="font-display text-[18px] tracking-[-0.01em]">{s.t}</span>
-                  <span className="mt-0.5 block text-[13.5px] leading-relaxed text-ink-soft">{s.d}</span>
+                  <span className="font-display text-[1.125rem] tracking-[-0.01em]">{s.t}</span>
+                  <span className="mt-0.5 block text-[0.84375rem] leading-relaxed text-ink-soft">{s.d}</span>
                 </span>
               </li>
             ))}
@@ -175,12 +126,12 @@ const DigitalTwinSuite = () => (
       <div className="relative">
         <div className="max-w-4xl">
           <Label dark>{digitalTwinSuite.gap.label}</Label>
-          <h2 className="mt-6 font-display text-[34px] leading-[1.05] tracking-[-0.02em] text-phos md:text-[52px]">
+          <h2 className="mt-6 font-display text-[2.125rem] leading-[1.05] tracking-[-0.02em] text-phos md:text-[3.25rem]">
             {digitalTwinSuite.gap.titleLead}{' '}
             <span className="italic text-ember">{digitalTwinSuite.gap.titleAccent}</span>{' '}
             {digitalTwinSuite.gap.titleRest}
           </h2>
-          <p className="mt-7 max-w-2xl text-[17px] leading-relaxed text-ghost md:text-[19px]">
+          <p className="mt-7 max-w-2xl text-[1.0625rem] leading-relaxed text-ghost md:text-[1.1875rem]">
             {digitalTwinSuite.gap.note}
           </p>
         </div>
@@ -195,10 +146,10 @@ const DigitalTwinSuite = () => (
                 key={s.t}
                 className="group relative flex items-start gap-4 border-b border-white/10 py-4 md:py-5"
               >
-                <span className="num mt-1 w-5 shrink-0 font-mono text-[11px] text-ember">{i + 1}</span>
+                <span className="num mt-1 w-5 shrink-0 font-mono text-[0.6875rem] text-ember">{i + 1}</span>
                 <div>
-                  <h3 className="font-display text-[19px] leading-snug tracking-[-0.01em] text-phos md:text-[21px]">{s.t}</h3>
-                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-ghost">{s.d}</p>
+                  <h3 className="font-display text-[1.1875rem] leading-snug tracking-[-0.01em] text-phos md:text-[1.3125rem]">{s.t}</h3>
+                  <p className="mt-1.5 text-[0.84375rem] leading-relaxed text-ghost">{s.d}</p>
                 </div>
                 <span
                   aria-hidden
@@ -209,7 +160,7 @@ const DigitalTwinSuite = () => (
           </ol>
         </div>
 
-        <p className="mt-10 inline-flex items-center gap-3 font-mono text-[11.5px] uppercase tracking-[0.12em] text-ghost">
+        <p className="mt-10 inline-flex items-center gap-3 font-mono text-[0.71875rem] uppercase tracking-[0.12em] text-ghost">
           Without one picture, this is where the time goes.
         </p>
       </div>
@@ -218,7 +169,7 @@ const DigitalTwinSuite = () => (
     {/* The control plane — one board, read left to right, then looped back */}
     <Section id="cockpit" border dense>
       <Label>{digitalTwinSuite.cockpit.label}</Label>
-      <h2 className="mt-5 max-w-3xl font-display text-[30px] leading-[1.08] tracking-[-0.02em] md:text-[40px]">
+      <h2 className="mt-5 max-w-3xl font-display text-[1.875rem] leading-[1.08] tracking-[-0.02em] md:text-[2.5rem]">
         {digitalTwinSuite.cockpit.title}
       </h2>
 
@@ -226,7 +177,7 @@ const DigitalTwinSuite = () => (
 
       <div className="mt-8 flex items-start gap-3 border-t border-line pt-5">
         <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-ember" aria-hidden />
-        <p className="max-w-3xl text-[15.5px] leading-relaxed text-ink">{digitalTwinSuite.cockpit.command}</p>
+        <p className="max-w-3xl text-[0.96875rem] leading-relaxed text-ink">{digitalTwinSuite.cockpit.command}</p>
       </div>
     </Section>
 
@@ -235,22 +186,22 @@ const DigitalTwinSuite = () => (
       <div className="grid items-start gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
         <div>
           <Label>{digitalTwinSuite.request.label}</Label>
-          <h2 className="mt-5 max-w-md font-display text-[30px] leading-tight tracking-[-0.01em] md:text-[40px]">
+          <h2 className="mt-5 max-w-md font-display text-[1.875rem] leading-tight tracking-[-0.01em] md:text-[2.5rem]">
             {digitalTwinSuite.request.title}
           </h2>
-          <p className="mt-4 max-w-md text-[15.5px] leading-relaxed text-ink-soft">{digitalTwinSuite.request.note}</p>
+          <p className="mt-4 max-w-md text-[0.96875rem] leading-relaxed text-ink-soft">{digitalTwinSuite.request.note}</p>
 
           <div className="mt-10 max-w-md">
             <div className="flex items-center gap-5 border-y border-line py-5">
               <div aria-hidden className="flex h-16 w-[5.75rem] shrink-0 flex-col justify-between bg-ink p-2.5">
-                <span className="font-mono text-[6.5px] uppercase tracking-[0.16em] text-ember">Digital Twin++</span>
+                <span className="font-mono text-[0.40625rem] uppercase tracking-[0.16em] text-ember">Digital Twin++</span>
                 <span className="block h-px w-6 bg-ember/80" />
-                <span className="font-mono text-[6px] uppercase tracking-[0.16em] text-white/75">The brief</span>
+                <span className="font-mono text-[0.375rem] uppercase tracking-[0.16em] text-white/75">The brief</span>
               </div>
               <div className="min-w-0">
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember-deep">Digital Twin++</p>
-                <p className="mt-1 font-display text-[19px] tracking-[-0.01em]">The brief</p>
-                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-faint">
+                <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-ember-deep">Digital Twin++</p>
+                <p className="mt-1 font-display text-[1.1875rem] tracking-[-0.01em]">The brief</p>
+                <p className="mt-1 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-ink-faint">
                   Straight to your inbox · .pdf
                 </p>
               </div>
@@ -262,8 +213,8 @@ const DigitalTwinSuite = () => (
             <div className="mt-4 border-t border-ink/80">
               {digitalTwinSuite.request.autoReply.steps.map((s, i) => (
                 <div key={s} className="group grid grid-cols-[auto_1fr] gap-x-4 border-b border-line py-3.5">
-                  <span className="num pt-0.5 font-mono text-[12px] text-ember-deep">{i + 1}</span>
-                  <span className="text-[14.5px] leading-relaxed text-ink-soft">{s}</span>
+                  <span className="num pt-0.5 font-mono text-[0.75rem] text-ember-deep">{i + 1}</span>
+                  <span className="text-[0.90625rem] leading-relaxed text-ink-soft">{s}</span>
                 </div>
               ))}
             </div>
@@ -272,15 +223,16 @@ const DigitalTwinSuite = () => (
 
         <div className="border-t border-ink/80 pt-7">
           <p className="eyebrow text-ink-faint">{inquiries.hubCard.eyebrow}</p>
-          <p className="mt-4 text-[15.5px] leading-relaxed text-ink-soft">{inquiries.hubCard.body}</p>
+          <p className="mt-4 text-[0.96875rem] leading-relaxed text-ink-soft">{inquiries.hubCard.body}</p>
           <Button to={inquiries.deckHref(digitalTwinSuite.request.asset)} variant="ember" className="mt-7 w-full sm:w-auto">
             <FileDown size={16} strokeWidth={2.2} />
             {digitalTwinSuite.request.ctaButton}
           </Button>
-          <p className="mt-4 text-[12.5px] leading-relaxed text-ink-faint">{inquiries.hubCard.foot}</p>
+          <p className="mt-4 text-[0.78125rem] leading-relaxed text-ink-faint">{inquiries.hubCard.foot}</p>
         </div>
       </div>
     </Section>
+    </div>
   </>
 );
 

@@ -27,7 +27,7 @@ export function Section({
       {!inMargin && eyebrow && <Eyebrow dark={dark} centered={centered}>{eyebrow}</Eyebrow>}
       {title && (
         <h2
-          className={`${centered ? 'max-w-2xl mx-auto' : 'max-w-2xl'} font-display text-[34px] md:text-[46px] leading-[1.08] tracking-[-0.02em] ${
+          className={`${centered ? 'max-w-2xl mx-auto' : 'max-w-2xl'} font-display text-[2.125rem] md:text-[2.875rem] leading-[1.08] tracking-[-0.02em] ${
             dark ? 'text-phos' : ''
           }`}
         >
@@ -36,7 +36,7 @@ export function Section({
       )}
       {sub && (
         <p
-          className={`mt-5 ${centered ? 'max-w-xl mx-auto' : 'max-w-xl'} text-[17px] leading-relaxed ${dark ? 'text-ghost' : 'text-ink-soft'}`}
+          className={`mt-5 ${centered ? 'max-w-xl mx-auto' : 'max-w-xl'} text-[1.0625rem] leading-relaxed ${dark ? 'text-ghost' : 'text-ink-soft'}`}
         >
           {sub}
         </p>

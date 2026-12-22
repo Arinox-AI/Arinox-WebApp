@@ -5,13 +5,13 @@ import { Section } from '../components/site/Section';
 import { Button } from '../components/site/Button';
 import { Pill } from '../components/site/Pill';
 import { CtaBand } from '../components/site/Shell';
-import { HalftoneBackground } from '../components/site/HalftoneBackground';
+import { PageField } from '../components/site/PageField';
 import ShareRow from '../components/site/ShareRow';
 import { caseIndex, metricBasis } from '../data/caseStudies';
 
 /* Word-values ("SKU-level", "On request") would overflow the numeric scale. */
 const valueSize = (value) =>
-  String(value).length > 6 ? 'text-[20px] md:text-[24px]' : 'text-[30px] md:text-[36px]';
+  String(value).length > 6 ? 'text-[1.25rem] md:text-[1.5rem]' : 'text-[1.875rem] md:text-[2.25rem]';
 
 const CASE_STUDIES_DESC =
   'Deployed inside the perimeter. Private AI case studies across BFSI, Healthcare, Manufacturing, Defence, Government, FMCG, and Retail, verified where published.';
@@ -23,13 +23,13 @@ const CaseStudyDetail = () => {
   if (!entry) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-7 text-center">
-        <h1 className="font-display text-[30px] leading-tight tracking-[-0.01em] text-ink md:text-[36px]">
+        <h1 className="font-display text-[1.875rem] leading-tight tracking-[-0.01em] text-ink md:text-[2.25rem]">
           Case study not found.
         </h1>
-        <p className="max-w-md text-[14.5px] leading-relaxed text-ink-soft">
+        <p className="max-w-md text-[0.90625rem] leading-relaxed text-ink-soft">
           The use case you&apos;re looking for isn&apos;t published at this URL.
         </p>
-        <Link to="/case-studies" className="-my-3 inline-flex items-center gap-2 py-3 font-mono text-[12px] uppercase tracking-[0.08em] text-ember-deep hover:text-ink">
+        <Link to="/case-studies" className="-my-3 inline-flex items-center gap-2 py-3 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-ember-deep hover:text-ink">
           <ArrowLeft size={14} strokeWidth={2.2} />
           Back to Case Studies
         </Link>
@@ -39,6 +39,8 @@ const CaseStudyDetail = () => {
 
   const { sectorLabel, regHook, useCase: c } = entry;
   const { metrics = [], architecture = [], capabilities } = c;
+  // Only a published figure is written large; older ones stay in the list below.
+  const headline = metrics.find((m) => m.basis === 'published' && m.value.length < 7);
 
   /* Related cases: same sector first, then the next cases in the index (wrapping),
      so the list is stable at build time. Titles and outcomes come from the data map. */
@@ -52,7 +54,7 @@ const CaseStudyDetail = () => {
   return (
     <>
       <SEO
-        title={`${c.title} Case Study | Arinox AI`}
+        title={`${c.title}${c.title.length > 38 ? '' : ' Case Study'} | Arinox AI`}
         description={c.outcome || c.problem || CASE_STUDIES_DESC}
         canonical={`https://www.arinox.ai/case-studies/${entry.slug}`}
         breadcrumbs={[{ name: 'Case studies', url: 'https://www.arinox.ai/case-studies' }]}
@@ -71,20 +73,19 @@ const CaseStudyDetail = () => {
         }}
       />
 
+      <div className="hm-dark">
       <section className="relative overflow-hidden border-b border-line px-7 pb-8 pt-16 md:pt-24">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-56 opacity-70" aria-hidden>
-          <HalftoneBackground dotSize={4} spacing={20} dotColor="#ff6301" opacity={0.35} gradient={{ type: 'linear', angle: 90 }} />
-        </div>
+        <PageField shape={headline ? 'number' : 'log'} text={headline?.value} />
         <div className="relative mx-auto max-w-3xl">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.08em] text-ink-faint">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-mono text-[0.71875rem] uppercase tracking-[0.08em] text-ink-faint">
             <Link to="/case-studies" className="transition-colors hover:text-ember-deep">Case studies</Link>
             <span aria-hidden>/</span>
             <span className="text-ink">{sectorLabel}</span>
           </nav>
-          <h1 className="mt-5 font-display text-[36px] leading-[1.08] tracking-[-0.025em] md:text-[54px]">
+          <h1 className="mt-5 font-display text-[2.25rem] leading-[1.08] tracking-[-0.025em] md:text-[3.375rem]">
             {c.title}
           </h1>
-          <p className="mt-5 font-mono text-[12.5px] uppercase tracking-[0.08em] text-ember-deep">{regHook}</p>
+          <p className="mt-5 font-mono text-[0.78125rem] uppercase tracking-[0.08em] text-ember-deep">{regHook}</p>
           {c.agentNote && (
             <div className="mt-4 flex flex-wrap gap-2">
               {c.agentNote.split(' · ').map((d) => (
@@ -109,9 +110,9 @@ const CaseStudyDetail = () => {
                       <p className={`num break-words font-display leading-[1.05] tracking-[-0.02em] text-ink ${valueSize(m.value)}`}>
                         {m.value}
                       </p>
-                      <p className="mt-1.5 font-mono text-[11px] uppercase leading-snug tracking-[0.1em] text-ink-faint">{m.label}</p>
+                      <p className="mt-1.5 font-mono text-[0.6875rem] uppercase leading-snug tracking-[0.1em] text-ink-faint">{m.label}</p>
                       {basis && (
-                        <p className="mt-1 font-mono text-[11px] uppercase leading-none tracking-[0.14em] text-ink-faint" title={basis.title}>
+                        <p className="mt-1 font-mono text-[0.6875rem] uppercase leading-none tracking-[0.14em] text-ink-faint" title={basis.title}>
                           {basis.tag}
                         </p>
                       )}
@@ -126,11 +127,11 @@ const CaseStudyDetail = () => {
           <div className="grid gap-7 sm:grid-cols-2">
             <div>
               <p className="eyebrow text-ink-faint">The challenge</p>
-              <p className="mt-2.5 text-[15px] leading-relaxed text-ink-soft">{c.problem}</p>
+              <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-ink-soft">{c.problem}</p>
             </div>
             <div>
               <p className="eyebrow text-ember-deep">Outcome</p>
-              <p className="mt-2.5 text-[15px] leading-relaxed text-ink">{c.outcome}</p>
+              <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-ink">{c.outcome}</p>
             </div>
           </div>
 
@@ -138,7 +139,7 @@ const CaseStudyDetail = () => {
           {c.how && (
             <div className="mt-8 border-t border-line pt-5">
               <p className="eyebrow text-ink-faint">How it works</p>
-              <p className="mt-2.5 text-[15px] leading-relaxed text-ink">{c.how}</p>
+              <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-ink">{c.how}</p>
             </div>
           )}
 
@@ -149,12 +150,12 @@ const CaseStudyDetail = () => {
               <div className="mt-4 grid gap-x-10 gap-y-6 sm:grid-cols-2">
                 {architecture.map((a, i) => (
                   <div key={a.title} className="grid grid-cols-[auto_1fr] gap-x-3.5">
-                    <span className="num pt-1 font-mono text-[11px] text-ink-faint">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="num pt-1 font-mono text-[0.6875rem] text-ink-faint">{String(i + 1).padStart(2, '0')}</span>
                     <div>
-                      <h2 className="font-display text-[16px] tracking-[-0.01em]">{a.title}</h2>
+                      <h2 className="font-display text-[1rem] tracking-[-0.01em]">{a.title}</h2>
                       <ul className="mt-2 space-y-1">
                         {a.points.map((p) => (
-                          <li key={p} className="flex gap-2.5 text-[13.5px] leading-relaxed text-ink-soft">
+                          <li key={p} className="flex gap-2.5 text-[0.84375rem] leading-relaxed text-ink-soft">
                             <span className="mt-[8px] h-1 w-1 shrink-0 rounded-full bg-ember" aria-hidden />
                             {p}
                           </li>
@@ -171,7 +172,7 @@ const CaseStudyDetail = () => {
               <p className="eyebrow text-ink-faint">Capabilities</p>
               <ul className="mt-4 grid gap-x-10 gap-y-2 sm:grid-cols-2">
                 {capabilities.map((p) => (
-                  <li key={p} className="flex gap-2.5 text-[13.5px] leading-relaxed text-ink-soft">
+                  <li key={p} className="flex gap-2.5 text-[0.84375rem] leading-relaxed text-ink-soft">
                     <span className="mt-[8px] h-1 w-1 shrink-0 rounded-full bg-ember" aria-hidden />
                     {p}
                   </li>
@@ -186,11 +187,11 @@ const CaseStudyDetail = () => {
               {c.integrations && (
                 <div className="mb-4">
                   <p className="eyebrow text-ink-faint">Deployment</p>
-                  <p className="mt-2.5 text-[14px] leading-relaxed text-ink-soft">{c.integrations}</p>
+                  <p className="mt-2.5 text-[0.875rem] leading-relaxed text-ink-soft">{c.integrations}</p>
                 </div>
               )}
               {c.proofNote && (
-                <p className="font-mono text-[11.5px] leading-relaxed tracking-[0.02em] text-ink-faint">{c.proofNote}</p>
+                <p className="font-mono text-[0.71875rem] leading-relaxed tracking-[0.02em] text-ink-faint">{c.proofNote}</p>
               )}
             </div>
           )}
@@ -202,15 +203,15 @@ const CaseStudyDetail = () => {
               <ul className="mt-3">
                 {related.map((r) => (
                   <li key={r.slug} className="border-b border-line py-4">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-faint">{r.sectorLabel}</p>
+                    <p className="font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-ink-faint">{r.sectorLabel}</p>
                     <Link
                       to={`/case-studies/${r.slug}`}
-                      className="mt-1 block font-display text-[19px] leading-snug tracking-[-0.01em] transition-colors hover:text-ember-deep"
+                      className="mt-1 block font-display text-[1.1875rem] leading-snug tracking-[-0.01em] transition-colors hover:text-ember-deep"
                     >
                       {r.useCase.title}
                     </Link>
                     {r.useCase.outcome && (
-                      <p className="mt-1.5 max-w-2xl text-[14px] leading-relaxed text-ink-soft">{r.useCase.outcome}</p>
+                      <p className="mt-1.5 max-w-2xl text-[0.875rem] leading-relaxed text-ink-soft">{r.useCase.outcome}</p>
                     )}
                   </li>
                 ))}
@@ -225,7 +226,7 @@ const CaseStudyDetail = () => {
 
           <div className="mt-12 flex flex-wrap items-center gap-4 border-t border-ink/80 pt-6">
             <Button to="/get-started?start=book" variant="ember">Book a call</Button>
-            <Link to="/case-studies" className="-my-3 inline-flex items-center gap-2 py-3 font-mono text-[12px] uppercase tracking-[0.08em] text-ink-soft hover:text-ember-deep">
+            <Link to="/case-studies" className="-my-3 inline-flex items-center gap-2 py-3 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-ink-soft hover:text-ember-deep">
               <ArrowLeft size={14} strokeWidth={2.2} />
               All case studies
             </Link>
@@ -233,7 +234,10 @@ const CaseStudyDetail = () => {
         </div>
       </Section>
 
+      </div>
+
       <CtaBand
+        field="gears"
         title="Start with a problem."
         offer={
           <>

@@ -1,3 +1,5 @@
+import { useId } from 'react'
+
 /* The contact details every form on the site asks for.
  *
  * One component, one validation, one voice - used by the contact hub
@@ -10,10 +12,10 @@ export const fieldCls =
   'w-full rounded-none border-b border-line bg-transparent py-2.5 text-base outline-none transition-colors placeholder:text-ink-faint focus:border-ember';
 
 export const labelCls =
-  'mb-1.5 block font-mono text-[11.5px] font-medium uppercase tracking-[0.08em] text-ink-soft';
+  'mb-1.5 block font-mono text-[0.71875rem] font-medium uppercase tracking-[0.08em] text-ink-soft';
 
 export const errorCls =
-  'mt-2 block font-mono text-[11px] uppercase tracking-[0.08em] text-ember-deep';
+  'mt-2 block font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-ember-deep';
 
 /* The shared rule: a name, a real email, and - where the message is the
    point of the form - something more than whitespace. */
@@ -35,10 +37,13 @@ export function validateContact(values, { requireMessage = false, messageMin = 1
        placeholder, required, rows, maxLength, span: 'full'|'half' }
    `span` lets a form put two fields side by side on wide screens. */
 export function ContactFields({ fields, values, onChange, errors = {}, id, inputRef }) {
+  const uid = useId()
+  const errorId = (name) => (errors[name] ? `${uid}-${name}-error` : undefined)
   return (
     <div className={id ? `grid gap-x-8 ${id}` : ''}>
       {fields.map((f) => (
-        <label key={f.name} className="mt-6 block first:mt-0">
+        <div key={f.name} className="mt-6 first:mt-0">
+        <label className="block">
           <span className={labelCls}>{f.label}</span>
           {f.type === 'textarea' ? (
             <textarea
@@ -51,6 +56,7 @@ export function ContactFields({ fields, values, onChange, errors = {}, id, input
               required={f.required}
               placeholder={f.placeholder}
               aria-invalid={errors[f.name] ? 'true' : undefined}
+              aria-describedby={errorId(f.name)}
               className={`${fieldCls} resize-y`}
             />
           ) : (
@@ -61,17 +67,20 @@ export function ContactFields({ fields, values, onChange, errors = {}, id, input
               onChange={onChange}
               ref={inputRef ? (el) => inputRef(f.name, el) : undefined}
               autoComplete={f.autoComplete}
+              inputMode={f.inputMode}
               maxLength={f.maxLength || 255}
               required={f.required}
               placeholder={f.placeholder}
               aria-invalid={errors[f.name] ? 'true' : undefined}
+              aria-describedby={errorId(f.name)}
               className={fieldCls}
             />
           )}
-          {errors[f.name] ? (
-            <span role="alert" className={errorCls}>{errors[f.name]}</span>
-          ) : null}
         </label>
+          {errors[f.name] ? (
+            <span id={errorId(f.name)} role="alert" className={errorCls}>{errors[f.name]}</span>
+          ) : null}
+        </div>
       ))}
     </div>
   );

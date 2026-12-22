@@ -58,7 +58,7 @@ describe('SEO endpoints', () => {
       '/', '/commandcore', '/case-studies', '/industries',
       '/industries/marketing', '/industries/fashion-lifestyle',
       '/industries/industrial', '/industries/secure', '/industries/digital-twin',
-      '/partners', '/people', '/get-started', '/pricing', '/careers',
+      '/partners', '/people', '/get-started', '/pricing', '/careers', '/infrastructure',
     ];
     for (const path of paths) {
       const res = await request(app).get(path);
@@ -311,5 +311,18 @@ describe('consent audit endpoint', () => {
     expect(ok.status).toBe(204);
     const bad = await request(app).post('/api/v1/consent').send({ version: '', source: 'evil', preferences: {} });
     expect(bad.status).toBe(400);
+  });
+});
+
+describe('site health reports', () => {
+  const send = (body, path = '', type = 'application/json') => request(app).post(`/api/v1/reports${path}`).set('Content-Type', type).send(typeof body === 'string' ? body : JSON.stringify(body));
+
+  it('takes errors, speed figures and blocked content (204), and refuses junk (400)', async () => {
+    expect((await send({ kind: 'error', path: '/pricing', message: 'boom', stack: 'at x' })).status).toBe(204);
+    expect((await send({ kind: 'speed', path: '/', lcp: 900, cls: 0.01, inp: null, small: true })).status).toBe(204);
+    expect((await send({ 'csp-report': { 'document-uri': 'https://www.arinox.ai/', 'blocked-uri': 'https://evil.example/x.js', 'violated-directive': 'script-src' } }, '/blocked', 'application/csp-report')).status).toBe(204);
+    expect((await send([{ type: 'csp-violation', body: { documentURL: 'https://www.arinox.ai/', blockedURL: 'inline', effectiveDirective: 'script-src' } }], '/blocked', 'application/reports+json')).status).toBe(204);
+    expect((await send({ kind: 'speed', path: '/', lcp: 'fast' })).status).toBe(400);
+    expect((await send({ kind: 'error', path: 'javascript:1', message: 'x' })).status).toBe(400);
   });
 });

@@ -1,16 +1,13 @@
-import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ChevronRight, FileDown } from 'lucide-react';
+import { ChevronRight, FileDown } from 'lucide-react';
 import SEO, { serviceJsonLd, videoJsonLd } from '../components/ui/SEO';
 import { Label } from '../components/site/Layout';
 import { Section } from '../components/site/Section';
-import { HalftoneBackground } from '../components/site/HalftoneBackground';
+import { SuiteHero } from '../components/site/SuiteHero';
 import { inquiries } from '../data/inquiries';
 import { Button } from '../components/site/Button';
 import { IndexStrip } from '../components/site/IndexStrip';
 import { LoopBoard } from '../components/site/SuiteSections';
 import { marketingSuite } from '../data/marketingSuite';
-import { Img } from '../components/ui/Img';
-import { VideoEmbed } from '../components/site/VideoEmbed';
 
 /* Marketing OS — brief page. Copy is the deck's own lines, kept minimal.
    Composition: hero → on-page index → the leak ledger (dark) → the loop
@@ -32,7 +29,7 @@ const MultiplyMotif = () => {
             aria-hidden
             className="h-14 w-14 rounded-full bg-ember sm:h-16 sm:w-16"
           />
-          <span className="whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.16em] text-ghost">
+          <span className="whitespace-nowrap font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-ghost">
             One output
           </span>
         </div>
@@ -56,13 +53,13 @@ const MultiplyMotif = () => {
               />
             ))}
           </div>
-          <p className="mt-3 text-right font-mono text-[11px] uppercase tracking-[0.16em] text-ghost">
+          <p className="mt-3 text-right font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-ghost">
             The watch list
           </p>
         </div>
       </div>
 
-      <p className="mt-8 max-w-md text-[15px] leading-relaxed text-ghost">{gap.multipliedNote}</p>
+      <p className="mt-8 max-w-md text-[0.9375rem] leading-relaxed text-ghost">{gap.multipliedNote}</p>
     </div>
   );
 };
@@ -79,51 +76,9 @@ const MarketingSuite = () => (
         videoJsonLd(marketingSuite.film, PAGE_DESCRIPTION),
       ]}
     />
+    <div className="hm-dark">
 
-    {/* Hero */}
-    <section className="relative overflow-hidden border-b border-line px-7 pb-14 pt-20 md:pt-28">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-56 opacity-70" aria-hidden>
-        <HalftoneBackground dotSize={4} spacing={20} dotColor="#ff6301" opacity={0.35} gradient={{ type: 'linear', angle: 90 }} />
-      </div>
-      <div className="relative mx-auto max-w-[68.5rem]">
-        <Link
-          to="/industries"
-          className="-my-3 inline-flex items-center gap-2 py-3 font-mono text-[11.5px] uppercase tracking-[0.08em] text-ink-faint transition-colors hover:text-ink"
-        >
-          <ArrowLeft size={13} strokeWidth={2.2} />
-          All solutions
-        </Link>
-
-        <div className="mt-8 grid items-center gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14">
-          <div>
-            <Label>{marketingSuite.overline}</Label>
-            <h1 className="mt-5 max-w-3xl font-display text-[40px] leading-[1.06] tracking-[-0.025em] md:text-[62px]">
-              Marketing <span className="italic text-ember">OS.</span>
-            </h1>
-            <p className="mt-5 font-mono text-[12px] uppercase tracking-[0.16em] text-ink-soft">{marketingSuite.tagline}</p>
-            <p className="mt-6 max-w-[560px] text-lg leading-relaxed text-ink-soft">{marketingSuite.lead}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Button to={inquiries.deckHref(marketingSuite.request.asset)} variant="ember">
-                <FileDown size={16} strokeWidth={2.2} />
-                {marketingSuite.request.ctaButton}
-              </Button>
-              <Link
-                to="/get-started?start=book"
-                className="inline-flex items-center gap-2 border-b border-line pb-1 font-mono text-[12px] uppercase tracking-[0.08em] text-ink transition-colors hover:border-ink"
-              >
-                Book a call
-                <ArrowRight size={14} strokeWidth={2.2} />
-              </Link>
-            </div>
-          </div>
-
-          {/* The film is the hero visual: one place to watch, above the fold */}
-          <div className="relative mx-auto w-full max-w-[560px]">
-            <VideoEmbed id={marketingSuite.film.youtubeId} title={marketingSuite.film.videoTitle} />
-          </div>
-        </div>
-      </div>
-    </section>
+    <SuiteHero suite={marketingSuite} scene="marketing" lead="Marketing " accent="OS." />
 
     {/* On-page index, the reading path in three moves */}
     <IndexStrip
@@ -144,12 +99,12 @@ const MarketingSuite = () => (
       <div className="relative">
         <div className="max-w-4xl">
           <Label dark>{marketingSuite.gap.label}</Label>
-          <h2 className="mt-6 font-display text-[34px] leading-[1.05] tracking-[-0.02em] text-phos md:text-[52px]">
+          <h2 className="mt-6 font-display text-[2.125rem] leading-[1.05] tracking-[-0.02em] text-phos md:text-[3.25rem]">
             {marketingSuite.gap.titleLead}{' '}
             <span className="italic text-ember">{marketingSuite.gap.titleAccent}</span>{' '}
             {marketingSuite.gap.titleRest}
           </h2>
-          <p className="mt-7 max-w-2xl text-[17px] leading-relaxed text-ghost md:text-[19px]">
+          <p className="mt-7 max-w-2xl text-[1.0625rem] leading-relaxed text-ghost md:text-[1.1875rem]">
             {marketingSuite.gap.note}
           </p>
         </div>
@@ -164,10 +119,10 @@ const MarketingSuite = () => (
                 key={s.t}
                 className="group relative flex items-start gap-4 border-b border-white/10 py-4 md:py-5"
               >
-                <span className="num mt-1 w-5 shrink-0 font-mono text-[11px] text-ember">{i + 1}</span>
+                <span className="num mt-1 w-5 shrink-0 font-mono text-[0.6875rem] text-ember">{i + 1}</span>
                 <div>
-                  <h3 className="font-display text-[19px] leading-snug tracking-[-0.01em] text-phos md:text-[21px]">{s.t}</h3>
-                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-ghost">{s.d}</p>
+                  <h3 className="font-display text-[1.1875rem] leading-snug tracking-[-0.01em] text-phos md:text-[1.3125rem]">{s.t}</h3>
+                  <p className="mt-1.5 text-[0.84375rem] leading-relaxed text-ghost">{s.d}</p>
                 </div>
                 <span
                   aria-hidden
@@ -178,7 +133,7 @@ const MarketingSuite = () => (
           </ol>
         </div>
 
-        <p className="mt-10 inline-flex items-center gap-3 font-mono text-[11.5px] uppercase tracking-[0.12em] text-ghost">
+        <p className="mt-10 inline-flex items-center gap-3 font-mono text-[0.71875rem] uppercase tracking-[0.12em] text-ghost">
           Without a cockpit, this is where the money goes.
         </p>
       </div>
@@ -187,7 +142,7 @@ const MarketingSuite = () => (
     {/* The control plane — one board, read left to right, then looped back */}
     <Section id="cockpit" border>
       <Label>{marketingSuite.cockpit.label}</Label>
-      <h2 className="mt-5 max-w-3xl font-display text-[30px] leading-[1.08] tracking-[-0.02em] md:text-[40px]">
+      <h2 className="mt-5 max-w-3xl font-display text-[1.875rem] leading-[1.08] tracking-[-0.02em] md:text-[2.5rem]">
         {marketingSuite.cockpit.title}
       </h2>
 
@@ -195,7 +150,7 @@ const MarketingSuite = () => (
 
       <div className="mt-8 flex items-start gap-3 border-t border-line pt-5">
         <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-ember" aria-hidden />
-        <p className="max-w-3xl text-[15.5px] leading-relaxed text-ink">{marketingSuite.cockpit.command}</p>
+        <p className="max-w-3xl text-[0.96875rem] leading-relaxed text-ink">{marketingSuite.cockpit.command}</p>
       </div>
     </Section>
 
@@ -204,22 +159,22 @@ const MarketingSuite = () => (
       <div className="grid items-start gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
         <div>
           <Label>{marketingSuite.request.label}</Label>
-          <h2 className="mt-5 max-w-md font-display text-[30px] leading-tight tracking-[-0.01em] md:text-[40px]">
+          <h2 className="mt-5 max-w-md font-display text-[1.875rem] leading-tight tracking-[-0.01em] md:text-[2.5rem]">
             {marketingSuite.request.title}
           </h2>
-          <p className="mt-4 max-w-md text-[15.5px] leading-relaxed text-ink-soft">{marketingSuite.request.note}</p>
+          <p className="mt-4 max-w-md text-[0.96875rem] leading-relaxed text-ink-soft">{marketingSuite.request.note}</p>
 
           <div className="mt-10 max-w-md">
             <div className="flex items-center gap-5 border-y border-line py-5">
               <div aria-hidden className="flex h-16 w-[5.75rem] shrink-0 flex-col justify-between bg-ink p-2.5">
-                <span className="font-mono text-[6.5px] uppercase tracking-[0.16em] text-ember">Marketing OS</span>
+                <span className="font-mono text-[0.40625rem] uppercase tracking-[0.16em] text-ember">Marketing OS</span>
                 <span className="block h-px w-6 bg-ember/80" />
-                <span className="font-mono text-[6px] uppercase tracking-[0.16em] text-white/75">The deck</span>
+                <span className="font-mono text-[0.375rem] uppercase tracking-[0.16em] text-white/75">The deck</span>
               </div>
               <div className="min-w-0">
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember-deep">Marketing OS</p>
-                <p className="mt-1 font-display text-[19px] tracking-[-0.01em]">The deck</p>
-                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-faint">
+                <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-ember-deep">Marketing OS</p>
+                <p className="mt-1 font-display text-[1.1875rem] tracking-[-0.01em]">The deck</p>
+                <p className="mt-1 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-ink-faint">
                   Straight to your inbox · .pptx
                 </p>
               </div>
@@ -231,8 +186,8 @@ const MarketingSuite = () => (
             <div className="mt-4 border-t border-ink/80">
               {marketingSuite.request.autoReply.steps.map((s, i) => (
                 <div key={s} className="group grid grid-cols-[auto_1fr] gap-x-4 border-b border-line py-3.5">
-                  <span className="num pt-0.5 font-mono text-[12px] text-ember-deep">{i + 1}</span>
-                  <span className="text-[14.5px] leading-relaxed text-ink-soft">{s}</span>
+                  <span className="num pt-0.5 font-mono text-[0.75rem] text-ember-deep">{i + 1}</span>
+                  <span className="text-[0.90625rem] leading-relaxed text-ink-soft">{s}</span>
                 </div>
               ))}
             </div>
@@ -241,15 +196,16 @@ const MarketingSuite = () => (
 
         <div className="border-t border-ink/80 pt-7">
           <p className="eyebrow text-ink-faint">{inquiries.hubCard.eyebrow}</p>
-          <p className="mt-4 text-[15.5px] leading-relaxed text-ink-soft">{inquiries.hubCard.body}</p>
+          <p className="mt-4 text-[0.96875rem] leading-relaxed text-ink-soft">{inquiries.hubCard.body}</p>
           <Button to={inquiries.deckHref(marketingSuite.request.asset)} variant="ember" className="mt-7 w-full sm:w-auto">
             <FileDown size={16} strokeWidth={2.2} />
             {marketingSuite.request.ctaButton}
           </Button>
-          <p className="mt-4 text-[12.5px] leading-relaxed text-ink-faint">{inquiries.hubCard.foot}</p>
+          <p className="mt-4 text-[0.78125rem] leading-relaxed text-ink-faint">{inquiries.hubCard.foot}</p>
         </div>
       </div>
     </Section>
+    </div>
   </>
 );
 
