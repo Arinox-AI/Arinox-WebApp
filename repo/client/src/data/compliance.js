@@ -5,12 +5,12 @@
      covers how it is built. Shown on the CommandCore page.
    Each mark carries the designation the team gave it - keep them exact.
    ISO 27001 is "Compliant", not certified: never upgrade the label without
-   the certificate. */
+   the certificate. HIPAA lost its "(on-prem)" note at the team's request (2026-12-22). */
 
 export const softwareCompliance = [
   { k: 'CERT-In',   v: 'Certified' },
   { k: 'GDPR',      v: 'Ready' },
-  { k: 'HIPAA',     v: 'Compliant (on-prem)' },
+  { k: 'HIPAA',     v: 'Compliant' },
   { k: 'ISO 27001', v: 'Compliant' },
 ]
 

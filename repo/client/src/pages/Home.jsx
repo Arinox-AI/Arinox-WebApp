@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import SEO, { faqJsonLd } from '../components/ui/SEO'
 import { EnterpriseField, FieldBox } from '../components/site/EnterpriseField'
@@ -169,7 +170,7 @@ const Home = () => (
         <div className="hm-rows">
           {powerUseCases.map((s) => (
             <div key={s.sector} className="hm-sector">
-              <h3>{s.sector}</h3>
+              <h3><Link to={s.to}>{s.sector}<ArrowRight size={18} strokeWidth={2} aria-hidden="true" /></Link></h3>
               <ul>{s.items.map((it) => <li key={it}>{it}</li>)}</ul>
             </div>
           ))}

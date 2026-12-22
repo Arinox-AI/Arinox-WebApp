@@ -140,6 +140,13 @@ body:has(.hm) footer button { white-space: nowrap; }
 
 /* Sectors */
 .hm-sector { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--space-2xs) var(--space-lg); padding-block: var(--space-lg); border-top: 1px solid var(--color-rule-dark); }
+/* The whole row opens the sector's page */
+.hm-sector { position: relative; }
+.hm-sector a { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-sm); }
+.hm-sector a::after { content: ''; position: absolute; inset: 0; }
+.hm-sector svg { flex: none; align-self: center; color: var(--color-ember-lite); transition: transform 250ms var(--ease-out); }
+.hm-sector:hover a, .hm-sector a:focus-visible { color: var(--color-ember-lite); }
+.hm-sector:hover svg { transform: translateX(4px); }
 .hm-sector ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs) var(--space-lg); color: var(--color-ghost); }
 
 /* Certifications */

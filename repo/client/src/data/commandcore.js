@@ -121,10 +121,10 @@ export const tiers = [
 
 /* What CommandCore powers, from the brochure use-case map */
 export const powerUseCases = [
-  { sector: 'Government & public sector', image: '/images/sectors/government.svg', items: ['Secure analytics & dashboards', 'Citizen data intelligence', 'Policy simulation & planning', 'Offline AI for critical departments'] },
-  { sector: 'BFSI', image: '/images/sectors/bfsi.svg', items: ['Fraud detection & compliance', 'Risk analytics', 'Secure AI copilots'] },
-  { sector: 'Enterprise & industry', image: '/images/sectors/industry.svg', items: ['Process automation', 'Predictive maintenance', 'Supply chain intelligence', 'Autonomous enterprise workflows'] },
-  { sector: 'Security & surveillance', image: '/images/sectors/security.svg', items: ['Intelligence analysis & fusion', 'Sensor, satellite & video processing', 'Autonomous threat detection', 'Secure AI red-teaming'] },
+  { sector: 'Government & public sector', to: '/industry/government', image: '/images/sectors/government.svg', items: ['Secure analytics & dashboards', 'Citizen data intelligence', 'Policy simulation & planning', 'Offline AI for critical departments'] },
+  { sector: 'BFSI', to: '/industry/bfsi', image: '/images/sectors/bfsi.svg', items: ['Fraud detection & compliance', 'Risk analytics', 'Secure AI copilots'] },
+  { sector: 'Enterprise & industry', to: '/industry/manufacturing', image: '/images/sectors/industry.svg', items: ['Process automation', 'Predictive maintenance', 'Supply chain intelligence', 'Autonomous enterprise workflows'] },
+  { sector: 'Security & surveillance', to: '/industry/defence', image: '/images/sectors/security.svg', items: ['Intelligence analysis & fusion', 'Sensor, satellite & video processing', 'Autonomous threat detection', 'Secure AI red-teaming'] },
 ];
 
 export const governance = [
