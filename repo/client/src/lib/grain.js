@@ -1,6 +1,6 @@
 /* Draws the grain sculptures (grainShapes.js) with WebGL: each grain knows its
    place in two shapes, so a change of shape is only a number going 0 to 1. */
-import { FAR, STRIDE, VIEW } from './grainShapes'
+import { FAR, STRIDE, viewOf } from './grainShapes'
 
 /* ---- shapes, built once and shared by every field on the page ---- */
 const built = new Map()
@@ -92,7 +92,7 @@ export function grains(shape, count, text = '') {
 
 /* Fit a shape into a box: px per unit, view angles, and the column spacing for rows of three. */
 export function fit(shape, box) {
-  const v = VIEW[shape]
+  const v = viewOf(shape)
   const unit = Math.min(box.h / 2 / v.hh, v.hw ? box.w / (v.row ? 3 : 1) / 2 / v.hw : Infinity)
   return { yaw: v.yaw, tilt: v.tilt, unit, oy: v.oy || 0, spread: box.w / 3 / unit }
 }
@@ -122,7 +122,7 @@ vec4 place${s}(out float glow, out float near) {
   float f = FAR / max(1.0, FAR + e.z);
   vec2 at = u${s}At.xy + vec2(e.x, e.y) * f * u${s}View.w + vec2(a${s}Look.z * u${s}At.z * u${s}View.w, 0.0);
   vec4 r = u${s}Keep; vec2 out2 = max(vec2(r.x - at.x, r.y - at.y), vec2(at.x - r.z, at.y - r.w));
-  light *= 1.0 - clamp(max(out2.x, out2.y) / 60.0, 0.0, 1.0);
+  light *= 1.0 - clamp(max(out2.x, out2.y) / uFade, 0.0, 1.0);
   light *= clamp(1.15 - e.z * 0.42, 0.25, 1.3) * u${s}At.w;
   glow = light; near = e.z;
   float tone = fract(a${s}Look.x); glow *= tone * tone * 1.25 + 0.04;
@@ -133,7 +133,7 @@ precision highp float;
 #define FAR ${FAR.toFixed(1)}
 attribute vec3 aAPos, aANor, aALook, aBPos, aBNor, aBLook; attribute vec4 aAMove, aBMove; attribute vec4 aSeed;
 uniform vec4 uAView, uBView, uAAt, uBAt, uAKeep, uBKeep; uniform vec2 uSize;
-uniform float uTime, uTurn, uMix, uDpr, uShare;
+uniform float uTime, uTurn, uMix, uDpr, uShare, uLoose, uFade;
 varying vec4 vColor; varying float vSoft;
 ${PLACE('A')}${PLACE('B')}
 void main() {
@@ -144,8 +144,12 @@ void main() {
     float swing = sin(m * 3.14159);
     p = mix(a, b, m); p.w = m > 0.5 ? b.w : a.w; g = mix(ga, gb, m); z = mix(za, zb, m);
     float turn = aSeed.y * 6.283 + m * 2.2;
-    p.xy += vec2(cos(turn), sin(turn)) * swing * (0.25 + aSeed.z) * uSize.y * 0.1;
+    p.xy += vec2(cos(turn), sin(turn)) * swing * (0.25 + aSeed.z) * uLoose;
     g *= 1.0 - 0.35 * swing;
+    if (uFade < 20.0) { // held inside its box on the way too
+      vec2 o = max(vec2(uBKeep.x - p.x, uBKeep.y - p.y), vec2(p.x - uBKeep.z, p.y - uBKeep.w));
+      g *= 1.0 - clamp(max(o.x, o.y) / uFade, 0.0, 1.0);
+    }
   }
   float blur = clamp(abs(z + 0.15) - 0.55, 0.0, 1.3) * 1.5;
   float q = p.z * (p.w > 0.5 ? 1.55 : 1.35);
@@ -163,7 +167,9 @@ void main() { float d = length(gl_PointCoord - 0.5) * 2.0; float a = vColor.a * 
 
 const OPEN = [-1e5, -1e5, 1e5, 1e5]
 
-/* One canvas. draw({ from, to, mix, time }): a scene is
+/* One canvas. `loose`: how far, in px, grains stray while a shape changes; `fade`: over how many
+   px they go out past `keep`; `over`: keep what
+   is already drawn in this frame. draw({ from, to, mix, time }): a scene is
    { grains, view, cx, cy, keep: [l, t, r, b], light }. Returns null without WebGL. */
 export function createGrain(canvas, count) {
   const gl = canvas?.getContext?.('webgl', { alpha: true, antialias: false, depth: false, premultipliedAlpha: true, powerPreference: 'low-power' })
@@ -179,7 +185,7 @@ export function createGrain(canvas, count) {
     gl.useProgram(program)
     spots = {}; unis = {}; buffers = new Map()
     for (const s of ['A', 'B']) for (const n of ['Pos', 'Nor', 'Look', 'Move']) spots[s + n] = gl.getAttribLocation(program, `a${s}${n}`)
-    for (const n of ['AView', 'BView', 'AAt', 'BAt', 'AKeep', 'BKeep', 'Size', 'Time', 'Turn', 'Mix', 'Dpr', 'Share']) unis[n] = gl.getUniformLocation(program, `u${n}`)
+    for (const n of ['AView', 'BView', 'AAt', 'BAt', 'AKeep', 'BKeep', 'Size', 'Time', 'Turn', 'Mix', 'Dpr', 'Share', 'Loose', 'Fade']) unis[n] = gl.getUniformLocation(program, `u${n}`)
     seeds = gl.createBuffer()
     gl.bindBuffer(gl.ARRAY_BUFFER, seeds)
     gl.bufferData(gl.ARRAY_BUFFER, Float32Array.from({ length: count * 4 }, () => Math.random()), gl.STATIC_DRAW)
@@ -228,10 +234,12 @@ export function createGrain(canvas, count) {
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr)
       gl.viewport(0, 0, canvas.width, canvas.height)
     },
-    draw({ from, to, mix = 0, time, share = 1 }) {
+    draw({ from, to, mix = 0, time, share = 1, loose = h * 0.1, fade = 60, over = false }) {
       if (lost || !w || !h) return
-      gl.clearColor(0, 0, 0, 0)
-      gl.clear(gl.COLOR_BUFFER_BIT)
+      if (!over) {
+        gl.clearColor(0, 0, 0, 0)
+        gl.clear(gl.COLOR_BUFFER_BIT)
+      }
       scene('A', from)
       scene('B', to || from)
       gl.uniform2f(unis.Size, w, h)
@@ -240,6 +248,8 @@ export function createGrain(canvas, count) {
       gl.uniform1f(unis.Mix, to ? mix : 0)
       gl.uniform1f(unis.Dpr, dpr)
       gl.uniform1f(unis.Share, share)
+      gl.uniform1f(unis.Loose, loose)
+      gl.uniform1f(unis.Fade, fade)
       gl.drawArrays(gl.POINTS, 0, count)
     },
     clear() { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT) },

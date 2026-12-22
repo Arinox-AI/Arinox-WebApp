@@ -43,6 +43,8 @@ export const VIEW = {
   shelf: { yaw: 0.65, tilt: 0.34, hw: 1.05, hh: 0.8, oy: 0.36 },
 }
 VIEW.cityLit = VIEW.city
+/* 'moves:0' is the first of the three objects in 'moves', on its own */
+export const viewOf = (name) => { const [base, part] = name.split(':'); return part ? { ...VIEW[base], row: false } : VIEW[base] }
 
 export const FAR = 3.6 // the viewer's distance
 export const STRIDE = 13 // x y z, normal xyz, ember (0 or 1) plus tone, size, column, move xyzw
@@ -612,9 +614,12 @@ function letters(s, r, data, deep) {
 export function buildShape(name, count, data) {
   const out = new Float32Array(count * STRIDE)
   const r = rng(7)
-  const v = VIEW[name]
-  const { api, surfaces, solids } = studio(r)
-  SHAPES[name](api, r, false, data)
+  const v = viewOf(name)
+  const [base, part] = name.split(':')
+  const studied = studio(r)
+  const { api, solids } = studied
+  SHAPES[base](api, r, false, data)
+  const surfaces = part ? studied.surfaces.filter((q) => (q.o.col ?? 0) === part - 1) : studied.surfaces
   const eye = [-FAR * cos(v.tilt) * sin(v.yaw), FAR * sin(v.tilt) + (v.oy || 0), -FAR * cos(v.tilt) * cos(v.yaw)]
   const total = surfaces.reduce((n, s) => n + s.area, 0)
   const sums = []
@@ -644,7 +649,7 @@ export function buildShape(name, count, data) {
     const t = o.paint?.(p) || {}
     const l = (t.l ?? 1) * (o.lum ?? 1)
     const move = p.move || t.m || o.move
-    const col = p.col ?? o.col ?? 0
+    const col = part ? 0 : p.col ?? o.col ?? 0
     let light = l, ember = t.e ?? o.ember ?? 0
     if (!o.free) {
       let dx = eye[0] - p.x, dy = eye[1] - p.y, dz = eye[2] - p.z

@@ -73,6 +73,7 @@ body:has(.hm) footer button { white-space: nowrap; }
 /* Three columns under a band of light */
 .hm-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-md) var(--gap-columns); align-items: end; }
 .fx--band { height: min(44svh, 400px); margin-block: var(--space-xl) var(--space-lg); }
+.fx--one { display: none; }
 .hm-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .hm-three > * { padding-right: var(--space-2xl); }
 .hm-three h3 { font-size: clamp(1.5rem, 2.1vw, 2rem); }
@@ -224,6 +225,7 @@ section:has(> .pf[data-side='foot']) { padding-bottom: 350px; }
 }
 @media (max-width: 63.99rem) {
   .pf[data-side='right'] .pf-box { inset: 24px 28px auto; width: auto; height: 220px; }
+  .pf[data-shape='hall'] .pf-box { height: 184px; }
   section:has(> .pf[data-side='right']) { padding-top: 264px; }
   .pf[data-side='back'] canvas { opacity: 0.4; }
   .pf[data-side='back'] .pf-box { inset: auto 0 0; width: 100%; height: 60%; }
@@ -231,21 +233,33 @@ section:has(> .pf[data-side='foot']) { padding-bottom: 350px; }
 }
 
 @media (max-width: 60rem) {
-  .hm-screen { padding-block: var(--space-2xl); }
-  .hm-split { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); align-content: center; }
-  .hm-split > .fx { order: -1; height: 40svh; }
+  .hm-screen { padding-block: var(--space-xl); }
+  /* Title and sentence first, then the sculpture they describe, then the detail */
+  .hm-split { grid-template-columns: minmax(0, 1fr); gap: 0; align-content: center; }
+  .hm-split > div:not(.fx) { display: contents; }
+  .hm-split :is(h2, .hm-kogo, .hm-lead) { order: -2; }
+  .hm-split .hm-link { justify-self: start; }
+  .hm-split > .fx { order: -1; height: min(38svh, 340px); margin-block: var(--space-lg); }
+  .hm-asks { margin-top: 0; }
+  .hm-pause:not(.pf-pause) { position: absolute; top: calc(100svh - 69px - 60px); bottom: auto; }
   .hm-links { gap: 0 var(--space-md); padding-right: 56px; font-size: var(--text-sm); }
-  .hm-rows { margin-top: var(--space-md); }
+  .hm-rows { margin-top: 0; }
   .hm-head, .hm-certs { grid-template-columns: minmax(0, 1fr); }
+  .hm-head { row-gap: 0; }
   .hm-bundle { padding-block: var(--space-xl); }
   .hm-panel .hm-cell { grid-column: span 6; }
   .hm-panel .hm-cell[data-layer='01'] { grid-column: span 12; }
   .hm-cell__text { padding: var(--space-lg) var(--space-lg) 0; }
-  .hm-three { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
-  .hm-three > * { padding-right: 0; }
+  .hm-three { grid-template-columns: minmax(0, 1fr); margin-top: var(--space-lg); }
+  /* Each object beside its own title */
+  .hm-three > * { display: grid; grid-template-columns: 116px minmax(0, 1fr); column-gap: var(--space-md); padding-block: var(--space-md) var(--space-lg); padding-right: 0; border-top: 1px solid var(--color-rule-dark); }
+  .hm-three > * > * { grid-column: 1 / -1; }
+  .hm-three .fx--one { display: block; grid-column: 1; height: 112px; }
+  .hm-three .fx--one + h3 { grid-column: 2; align-self: center; }
+  .hm-three .hm-link { justify-self: start; }
   .hm-three article ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-md); }
   .hm-three article li { padding-block: 2px; border-top: 0; font-size: var(--text-sm); }
-  .fx--band { height: 170px; margin-block: var(--space-lg); }
+  .fx--band { display: none; }
   .hm-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: var(--space-lg); }
   .hm-certs dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hm-open > .fx { max-height: 38svh; }

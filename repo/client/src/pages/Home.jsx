@@ -89,8 +89,9 @@ const Home = () => (
       </div>
       <FieldBox shape="moves" className="fx--band" />
       <ol className="hm-three">
-        {home.method.steps.map((m) => (
+        {home.method.steps.map((m, i) => (
           <li key={m.n}>
+            <FieldBox shape={`moves:${i}`} className="fx--one" />
             <h3>{m.t}</h3>
             <p>{m.d}</p>
             <p className="hm-strong">{m.tag}</p>
@@ -145,8 +146,9 @@ const Home = () => (
       </div>
       <FieldBox shape="places" className="fx--band" />
       <div className="hm-three">
-        {deployOptions.map((d) => (
+        {deployOptions.map((d, i) => (
           <article key={d.t}>
+            <FieldBox shape={`places:${i}`} className="fx--one" />
             <h3>{d.t}</h3>
             <p>{d.d}</p>
             <ul>

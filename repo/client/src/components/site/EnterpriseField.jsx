@@ -20,7 +20,10 @@ export function FieldBox({ shape, bleed, className = '' }) {
    The canvas lies on the page and scrolls with it, so a sculpture never trails
    its section, however fast the scroll. It is a little taller than the screen and
    moves up or down only when that spare height runs low; the move and the matching
-   drawing reach the screen in the same frame. */
+   drawing reach the screen in the same frame.
+
+   On a phone the words run the full width, so grains flying between sections would
+   cross them. There each sculpture gathers and dissolves within its own box. */
 export function EnterpriseField() {
   const still = useReducedMotion()
   const [paused] = useMotionPause()
@@ -41,7 +44,8 @@ export function EnterpriseField() {
     let at = null // where we are: 1.4 is 40% of the way from stop 1 to stop 2
     let drawn = ''
     const frozen = still || paused
-    const stops = () => [...page.querySelectorAll('[data-field]')]
+    const phone = window.matchMedia('(max-width: 60rem)')
+    const stops = () => [...page.querySelectorAll('[data-field]')].filter((b) => b.getClientRects().length)
 
     /* The next stop starts to form as its section enters, and is whole once the
        section is well up the screen. */
@@ -72,6 +76,35 @@ export function EnterpriseField() {
       }
     }
 
+    const clamp = (v) => Math.min(1, Math.max(0, v))
+    const inPlace = (boxes, top) => {
+      const dust = grains('dust', count)
+      const shown = []
+      boxes.forEach((box, i) => {
+        const r = box.getBoundingClientRect()
+        if (r.bottom < 0 || r.top > h) return
+        const small = box.dataset.field.includes(':')
+        const come = i ? clamp((h * 0.98 - r.top) / (h * (small ? 0.22 : 0.36))) : gather
+        const go = clamp((r.bottom - 60) / Math.min(160, r.height * 0.6))
+        shown.push({ box, r, small, mix: frozen ? 1 : Math.min(come, go) })
+      })
+      const state = shown.map(({ box, r }) => `${box.dataset.field}${grains(box.dataset.field, count).data ? 1 : 0}|${Math.round(r.top - top)}`).join() + w + tall
+      if (frozen && state === drawn) return
+      drawn = state
+      let over = false
+      for (const { box, r, small, mix } of shown) {
+        const to = scene(box, top)
+        if (!to.grains.data || !dust.data) continue
+        const y = r.top - top
+        to.keep = small ? [r.left - 8, y, r.right, y + r.height] : [r.left - 40, y, r.right + 40, y + r.height]
+        if (small) to.share = 0.16
+        const from = mix < 1 ? { ...to, grains: dust, light: 0.5 } : to
+        field.draw({ from, to: mix < 1 ? to : null, mix, time: clock.current, share: to.share, loose: small ? 9 : 26, fade: 12, over })
+        over = true
+      }
+      if (!over) field.clear()
+    }
+
     const tick = (dt) => {
       const boxes = stops()
       if (!boxes.length || !w || !h) return
@@ -83,6 +116,12 @@ export function EnterpriseField() {
         if (next !== lie) { lie = next; el.style.transform = `translate3d(0, ${lie}px, 0)` }
       }
       const top = pageBox.top + lie
+      if (phone.matches) {
+        if (!frozen) clock.current += dt
+        if (boxes[0] && grains(boxes[0].dataset.field, count).data) gather = frozen ? 1 : Math.min(1, gather + dt / GATHER)
+        inPlace(boxes, top)
+        return
+      }
 
       const goal = where(boxes)
       if (frozen) at = Math.round(goal)
