@@ -143,7 +143,7 @@ body:has(.hm) footer button { white-space: nowrap; }
 /* The whole row opens the sector's page */
 .hm-sector { position: relative; }
 .hm-sector a { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-sm); }
-.hm-sector a::after { content: ''; position: absolute; inset: 0; }
+.hm-sector a::after { content: ''; position: absolute; inset: 0; z-index: 1; } /* above the list, also while it fades in */
 .hm-sector svg { flex: none; align-self: center; color: var(--color-ember-lite); transition: transform 250ms var(--ease-out); }
 .hm-sector:hover a, .hm-sector a:focus-visible { color: var(--color-ember-lite); }
 .hm-sector:hover svg { transform: translateX(4px); }
