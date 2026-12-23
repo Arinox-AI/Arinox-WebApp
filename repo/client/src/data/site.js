@@ -192,7 +192,7 @@ export const home = {
       { q: 'Does our data leave our building?', a: 'Only if you choose a cloud. On CommandCore™, our own appliance, models, prompts and data stay on your premises with no internet connection. In your own cloud or a private cloud we host for you, the environment is dedicated to you.' },
       { q: 'Do we have to replace the systems we already run?', a: 'No. Agents connect to the ERP, CRM, HRMS and other tools your teams already use, and every system stays where it is.' },
       { q: 'What is KOGO OS?', a: 'KOGO OS is our flagship agentic operating system, the platform our agents are built and run on. It supports 250+ AI models and 500+ native tools, comes with 100+ ready-made agents, and logs every step an agent takes.' },
-      { q: 'How do we start?', a: 'With one free working session. We map the workflows worth transforming first, by cost, risk and payback speed, and you keep the map whether or not you go further.' },
+      { q: 'How do we start?', a: 'With one AI roadmap call. We map the workflows worth transforming first, by cost, risk and payback speed, and you keep the map whether or not you go further.' },
     ],
   },
   method: {
@@ -200,7 +200,7 @@ export const home = {
     title: 'Three moves. That’s the whole method.',
     note: 'You focus on your business. We carry the technical weight, from your first working session to workflows running in production.',
     steps: [
-      { n: '01', t: 'Map', d: 'One free working session. We find the workflows worth transforming first, by cost, risk, and payback speed. You keep the map either way.', tag: 'One session', image: '/images/method/map.svg' },
+      { n: '01', t: 'Map', d: 'One AI roadmap call. We find the workflows worth transforming first, by cost, risk, and payback speed. You keep the map either way.', tag: 'One session', image: '/images/method/map.svg' },
       { n: '02', t: 'Build', d: 'We assemble agents on a proven agentic OS (documents, voice, vision, decisions), wired into the tools your teams already use.', tag: 'Built on KOGO OS', image: '/images/method/build.svg' },
       { n: '03', t: 'Run', d: 'You choose where it lives: your cloud, your infrastructure, or a CommandCore appliance in your building. Governed end to end.', tag: 'Inside your perimeter', image: '/images/method/run.svg' },
     ],

@@ -58,11 +58,11 @@ const Contact = () => {
             {mode === 'book' ? (
               <>
                 <h1 className="font-display text-[2.5rem] leading-[1.06] tracking-[-0.025em] md:text-[3.875rem]">
-                  Book a <span className="italic text-ember">discovery session.</span>
+                  Book an <span className="italic text-ember">AI roadmap call.</span>
                 </h1>
                 <p className="mx-auto mt-6 max-w-[560px] text-lg leading-relaxed text-ink-soft">
                   One focused call. We map where intelligent AI fits your operations, strategy, and
-                  compliance needs, free, and the map is yours whatever you decide.
+                  compliance needs, and the map is yours whatever you decide.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 font-mono text-[0.71875rem] text-ink-faint">
                   <Pill>zero jargon</Pill>

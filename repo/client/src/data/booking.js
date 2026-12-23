@@ -1,4 +1,4 @@
-/* Copy for the discovery-session booking widget (Step 3 of /get-started). Edit here,
+/* Copy for the AI roadmap call booking widget (Step 3 of /get-started). Edit here,
    not in the component. Times are shown in the visitor's own timezone. */
 export const booking = {
   /* The contact page opens on the calendar; one text link switches to the
@@ -6,7 +6,7 @@ export const booking = {
   switchToMessage: { lead: 'Rather write to us?', link: 'Send a message' },
   switchToBook: { lead: 'Rather talk it through?', link: 'Book a time' },
   messageLead: 'Tell us what you need and the team will come back to you.',
-  eyebrow: '30-minute discovery session',
+  eyebrow: '30-minute AI roadmap call',
   bookingAs: 'Booking as',
   topicLabel: 'What would you like to talk about?',
   topics: [

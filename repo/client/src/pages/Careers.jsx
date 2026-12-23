@@ -267,7 +267,7 @@ const Careers = () => {
         offer={
           <>
             We deploy sovereign AI for enterprises and governments.{' '}
-            <b className="font-medium text-ink">Start with a discovery session.</b>
+            <b className="font-medium text-ink">Start with an AI roadmap call.</b>
           </>
         }
       />

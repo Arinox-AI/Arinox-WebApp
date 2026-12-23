@@ -60,7 +60,7 @@ const routes = [
   { path: '/blog', heading: /from inside/i },
   { path: '/blog/aks-workshop-global-sovereign-ai', heading: /aks workshop global/i },
   { path: '/careers', heading: /build systems that/i },
-  { path: '/contact', heading: /discovery session/i },
+  { path: '/contact', heading: /AI roadmap call/i },
   { path: '/privacy', heading: /privacy policy/i },
   { path: '/terms', heading: /terms of service/i },
 ];

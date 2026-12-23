@@ -179,7 +179,7 @@ export const pricingFaq = {
     },
     {
       q: 'Do we have to commit before we see value?',
-      a: 'No. The first working session is free, and you keep the map of where AI fits either way.',
+      a: 'No. We start with an AI roadmap call, and you keep the map of where AI fits either way.',
     },
   ],
 };
